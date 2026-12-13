@@ -5,44 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <title>Kyiv, Interrupted — The Sound of the Sirens</title>
-<meta name="description" content="A numbered hourly record of Kyiv City air-alert time, October 1 to December 12, 2026.">
+<meta name="description" content="A chronological, hour-by-hour record of Kyiv City air-alert time, October 1 to December 12, 2026.">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--paper:#000;--field:#000;--ink:#f0eee9;--yellow:#d7b64a;--red:#b9272e;--unknown:#77736b;--muted:#aaa49b}
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink)}
+:root{color-scheme:dark;--paper:#000;--ink:#f0eee9;--yellow:#d7b64a;--red:#b9272e;--unknown:#e2ded4;--muted:#aaa49b}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
 body{font-family:Georgia,"Times New Roman",serif}
-main{position:relative;height:calc(100vh - 44px);height:calc(100svh - 44px);width:100%;overflow:hidden}
-#art{width:100%;height:100%;display:block;background:#000}
-footer{height:44px;width:100%;padding:5px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#000;color:var(--muted);font:10px/1.35 Arial,sans-serif;letter-spacing:.02em}
+header{padding:12px 12px 9px;background:#000}
+h1{margin:0;font:normal 17px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em}
+#summary{margin:5px 0 0;color:#aaa49b;font:11px/1.45 Arial,sans-serif}
+main{width:100%;padding:4px 8px 16px}
+#art{display:block;width:100%;height:auto;overflow:visible;background:#000}
+#field .hour{cursor:pointer;outline:none}
+#field .hour:hover{stroke:#aaa;stroke-width:1.1}
+#field .hour:focus{stroke:#fff;stroke-width:2}
+#message{position:sticky;bottom:0;z-index:2;max-width:100%;margin:0 8px 8px;padding:8px 10px;background:#111;color:#eee;border:1px solid #444;font:11px/1.5 Arial,sans-serif}
+#message[hidden]{display:none}
+footer{padding:10px 12px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#000;color:var(--muted);font:10px/1.5 Arial,sans-serif;letter-spacing:.01em}
 footer a{color:inherit;text-decoration:none;border-bottom:1px solid #555}
 footer a:hover{color:var(--ink);border-color:var(--ink)}
-.key{display:flex;align-items:center;gap:10px;white-space:nowrap}
-.key span{display:inline-flex;align-items:center;gap:4px}
-.swatch{width:8px;height:8px;display:inline-block}
-#message{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);margin:0;padding:7px 11px;background:#111;color:#eee;border:1px solid #333;font:11px/1.45 Arial,sans-serif;text-align:center}
-#field .hour{cursor:pointer;outline:none}
-#field .hour:hover{stroke:#aaa;stroke-width:1.2}
-#field .hour:focus{stroke:#fff;stroke-width:2}
-.hour-number{font-family:Arial,sans-serif;font-weight:500;user-select:none;pointer-events:none}
-@media(max-width:600px){footer{height:44px;padding:4px 8px;font-size:9px;gap:3px}.key{gap:7px}}
+.key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.key span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.swatch{width:9px;height:9px;display:inline-block;flex:none}
+@media(max-width:600px){header{padding:10px 8px 7px}h1{font-size:15px}#summary{font-size:10px}main{padding:3px 5px 12px}footer{padding:9px 8px 12px;font-size:9px;gap:6px}.key{gap:8px}}
 </style>
 </head>
 <body>
+<header>
+<h1>Kyiv, Interrupted — The Sound of the Sirens</h1>
+<p id="summary">1 October–12 December 2026 · Kyiv City · 475 alerts · approximately 385–386 hours under alert (about 22% of the period)</p>
+</header>
 <main>
-<svg id="art" role="group" aria-label="Numbered hourly squares in chronological serpentine order. Yellow, red and grey show the fraction of each hour under air alert. Black shows no alert." xmlns="http://www.w3.org/2000/svg">
+<svg id="art" role="group" aria-label="A day-by-day field of hourly cells, with the 25-hour day shown on the clock-change date. Alert segments are placed at their actual positions within each hour. Black indicates no alert." xmlns="http://www.w3.org/2000/svg">
 <g id="field"></g>
 </svg>
-<div id="message" role="status" hidden></div>
 </main>
+<p id="method" style="margin:0;padding:0 12px 10px;color:#8f8a82;font:10px/1.45 Arial,sans-serif">The source gives local timestamps without UTC offsets. One alert falls in the repeated 03:00 hour on 25 October, so its elapsed duration is uncertain by one hour.</p>
+<div id="message" role="status" aria-live="polite" hidden></div>
 <footer>
-<span>1 OCT — 12 DEC 2026 · KYIV CITY</span>
 <span class="key" aria-label="Colour key">
-<span><i class="swatch" style="background:#d7b64a"></i>yellow</span>
-<span><i class="swatch" style="background:#b9272e"></i>red</span>
-<span><i class="swatch" style="background:#77736b"></i>level unrecorded</span>
+<span><i class="swatch" style="background:#d7b64a"></i>yellow-level alert</span>
+<span><i class="swatch" style="background:#b9272e"></i>red-level alert</span>
+<span><i class="swatch" style="background:#000;border:1px solid #e2ded4"></i>level not recorded</span>
 <span><i class="swatch" style="background:#000;border:1px solid #555"></i>no alert</span>
 </span>
-<span><a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi">Kyiv City Open Data Portal · archive through 12 Dec 2026, 11:35:51</a></span>
+<span><a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi">Source: Kyiv City Open Data Portal · archive through 12 Dec 2026, 11:35:51</a></span>
 </footer>
 <script>
 (async function(){
@@ -50,69 +57,65 @@ footer a:hover{color:var(--ink);border-color:var(--ink)}
 const periodStart=Date.parse("2026-10-01T00:00:00+03:00");
 const periodEnd=Date.parse("2026-12-12T11:35:51+02:00");
 const hour=3600000,field=document.getElementById("field"),message=document.getElementById("message"),art=document.getElementById("art");
-const colors={yellow:"#d7b64a",red:"#b9272e",unknown:"#77736b"};
-const timeFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Kyiv",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short",hourCycle:"h23"});
+const colors={yellow:"#d7b64a",red:"#b9272e",unknown:"#e2ded4"};
+const dayFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Kyiv",day:"2-digit",month:"short",year:"numeric"});
+const timeFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Kyiv",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZoneName:"short",hourCycle:"h23"});
+const hmFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Kyiv",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 function duration(ms){const mins=Math.round(ms/60000);return mins>=60?Math.floor(mins/60)+" h "+(mins%60)+" min":mins+" min"}
-function makeSlots(){
- const slots=[];
- for(let t=periodStart;t<periodEnd;t+=hour)slots.push({start:t,end:Math.min(t+hour,periodEnd),yellow:0,red:0,unknown:0,segments:[]});
- return slots;
+function localDayKey(ms){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(ms));const o={};for(const x of p)o[x.type]=x.value;return o.year+"-"+o.month+"-"+o.day}
+function makeDays(){
+ const days=[];
+ for(let t=periodStart;t<periodEnd;t+=hour){
+  const end=Math.min(t+hour,periodEnd),key=localDayKey(t);
+  let day=days[days.length-1];
+  if(!day||day.key!==key){day={key,start:t,slots:[]};days.push(day)}
+  day.slots.push({start:t,end,segments:[]});
+ }
+ return days;
 }
-function draw(slots,intervals){
+function draw(days,intervals){
  field.replaceChildren();
- const w=Math.max(1,art.clientWidth),h=Math.max(1,art.clientHeight),n=slots.length;
- let best=null;
- for(let cols=2;cols<=Math.min(n,160);cols++){
-  const rows=Math.ceil(n/cols);
-  if(rows%2!==0)continue;
-  const gap=1;
-  const size=Math.min((w-16-gap*(cols-1))/cols,(h-16-gap*(rows-1))/rows);
-  if(size>0&&(!best||size>best.size))best={cols,rows,size,gap};
- }
- if(!best)throw new Error("Could not fit the hourly field in this viewport.");
- const {cols,rows,size:cell,gap}=best,step=cell+gap,gridW=cols*cell+(cols-1)*gap,gridH=rows*cell+(rows-1)*gap;
- const left=(w-gridW)/2,top=(h-gridH)/2,topRow=rows-1,countTop=n-topRow*cols;
- art.setAttribute("viewBox",`0 0 ${w} ${h}`);
- const byHour=Array.from({length:n},()=>[]);
- for(const v of intervals){
-  let first=Math.max(0,Math.floor((v.start-periodStart)/hour));
-  let last=Math.min(n-1,Math.floor((Math.min(v.end,periodEnd)-1-periodStart)/hour));
-  for(let i=first;i<=last;i++){
-   const a=Math.max(slots[i].start,v.start),b=Math.min(slots[i].end,v.end);
-   if(b>a)byHour[i].push({level:v.level,ms:b-a,start:a});
+ const w=Math.max(1,art.clientWidth||window.innerWidth),pad=5,labelH=12,cellH=17,rowGap=6;
+ const maxHours=25,cellW=(w-pad*2)/maxHours;
+ const rowH=labelH+cellH+rowGap,svgH=days.length*rowH+8;
+ art.setAttribute("viewBox",`0 0 ${w} ${svgH}`);art.setAttribute("height",svgH);
+ const ns="http://www.w3.org/2000/svg";
+ const add=(tag,attrs,parent=field)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));parent.appendChild(e);return e};
+ for(const day of days){
+  for(const slot of day.slots){
+   for(const v of intervals){
+    const a=Math.max(slot.start,v.start),b=Math.min(slot.end,v.end);
+    if(b>a)slot.segments.push({level:v.level,start:a,end:b,ms:b-a,ambiguous:v.ambiguous||false});
+   }
+   slot.segments.sort((a,b)=>a.start-b.start);
   }
  }
- slots.forEach((slot,i)=>{
-  const row=Math.floor(i/cols),offset=i%cols;
-  const col=row%2===0?cols-1-offset:(row===topRow?cols-countTop+offset:offset);
-  const x=left+col*step,y=top+(rows-1-row)*step;
-  slot.segments=byHour[i].sort((a,b)=>a.start-b.start);
-  for(const seg of slot.segments)slot[seg.level]+=seg.ms;
-  const base=document.createElementNS("http://www.w3.org/2000/svg","rect");
-  base.setAttribute("x",x);base.setAttribute("y",y);base.setAttribute("width",cell);base.setAttribute("height",cell);
-  base.setAttribute("fill","#000");base.setAttribute("stroke","#171717");base.setAttribute("stroke-width",".45");
-  base.setAttribute("class","hour");base.setAttribute("role","button");base.setAttribute("tabindex","0");
-  const label="Hour "+(i+1)+". "+timeFmt.format(new Date(slot.start))+" to "+timeFmt.format(new Date(slot.end))+". "+duration(slot.yellow)+" yellow alert, "+duration(slot.red)+" red alert, "+duration(slot.unknown)+" alert with level unrecorded.";
-  base.setAttribute("aria-label",label);
-  const activate=()=>{message.hidden=false;message.textContent="Hour "+(i+1)+" · "+timeFmt.format(new Date(slot.start))+" – "+timeFmt.format(new Date(slot.end))+" · "+(slot.segments.length?slot.segments.map(s=>duration(s.ms)+" "+(s.level==="unknown"?"level unrecorded":s.level)).join(" + "):"No recorded air-alert time")};
-  base.addEventListener("click",activate);
-  base.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}});
-  field.appendChild(base);
-  let used=0;
-  for(const seg of slot.segments){
-   const width=cell*seg.ms/hour;
-   if(width<=0)continue;
-   const rect=document.createElementNS("http://www.w3.org/2000/svg","rect");
-   rect.setAttribute("x",x+used);rect.setAttribute("y",y);rect.setAttribute("width",width);rect.setAttribute("height",cell);
-   rect.setAttribute("fill",colors[seg.level]);rect.setAttribute("pointer-events","none");field.appendChild(rect);
-   used+=width;
-  }
-  const text=document.createElementNS("http://www.w3.org/2000/svg","text");
-  text.setAttribute("x",x+cell/2);text.setAttribute("y",y+cell/2);text.setAttribute("text-anchor","middle");text.setAttribute("dominant-baseline","central");
-  text.setAttribute("font-size",Math.max(4,Math.min(10,cell*.34)));
-  const darkText=slot.yellow>slot.red+slot.unknown;
-  text.setAttribute("fill",darkText?"#17140b":"#f0eee9");
-  text.setAttribute("class","hour-number");text.textContent=String(i+1);field.appendChild(text);
+ days.forEach((day,di)=>{
+  const y=4+di*rowH;
+  add("text",{x:pad,y:y+9,fill:"#aaa49b","font-family":"Arial,sans-serif","font-size":9,"letter-spacing":".02em"},field).textContent=dayFmt.format(new Date(day.start)).toUpperCase();
+  day.slots.forEach((slot,si)=>{
+   const x=pad+si*cellW,cy=y+labelH;
+   const base=add("rect",{x,y:cy,width:cellW,height:cellH,fill:"#000",stroke:"#282828","stroke-width":".55",class:"hour",role:"button",tabindex:"0"});
+   const segs=slot.segments;
+   const localStart=hmFmt.format(new Date(slot.start)),localEnd=hmFmt.format(new Date(slot.end));
+   const label=dayFmt.format(new Date(slot.start))+", "+timeFmt.format(new Date(slot.start))+" to "+timeFmt.format(new Date(slot.end))+". "+(segs.length?segs.map(s=>duration(s.ms)+" "+(s.level==="unknown"?"level not recorded":s.level+" alert")+(s.ambiguous?" (clock-change time ambiguous)":"")).join("; "):"No recorded air-alert time.");
+   base.setAttribute("aria-label",label);
+   const activate=()=>{
+    message.hidden=false;
+    message.textContent=dayFmt.format(new Date(slot.start))+" · "+localStart+"–"+localEnd+" · "+(segs.length?segs.map(s=>timeFmt.format(new Date(s.start))+"–"+timeFmt.format(new Date(s.end))+", "+duration(s.ms)+", "+(s.level==="unknown"?"level not recorded":s.level+" alert")+(s.ambiguous?" (the source timestamp falls in the repeated clock hour; elapsed duration is uncertain)":"")).join(" · "):"No recorded air-alert time");
+   };
+   base.addEventListener("click",activate);
+   base.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}});
+   for(const seg of segs){
+    const x1=x+cellW*(seg.start-slot.start)/(slot.end-slot.start);
+    const ww=cellW*(seg.end-seg.start)/(slot.end-slot.start);
+    if(seg.level==="unknown"){
+     add("rect",{x:x1,y:cy+1,width:Math.max(.7,ww),height:cellH-2,fill:"none",stroke:colors.unknown,"stroke-width":"1.2","pointer-events":"none"});
+    }else{
+     add("rect",{x:x1,y:cy,width:ww,height:cellH,fill:colors[seg.level],stroke:seg.ambiguous?"#f0eee9":"none","stroke-width":seg.ambiguous?".8":"0","pointer-events":"none"});
+    }
+   }
+  });
  });
 }
 try{
@@ -126,16 +129,17 @@ try{
  if(data.project_start!=="2026-10-01T00:00:00+03:00"||data.interval_count!==475||!Array.isArray(data.records)||data.records.length!==475)throw new Error("The interval snapshot failed its source-count check.");
  let cursor=periodStart;
  const levels={y:"yellow",r:"red",u:"unknown"};
- const intervals=data.records.map(r=>{cursor+=r[0]*1000;const start=cursor;cursor+=r[1]*1000;return {start,end:cursor,level:levels[r[2]]}}).sort((a,b)=>a.start-b.start);
- if(Math.ceil((periodEnd-periodStart)/hour)!==1741)throw new Error("The chronological hour count failed validation.");
+ const intervals=data.records.map(r=>{cursor+=r[0]*1000;const start=cursor;cursor+=r[1]*1000;return {start,end:cursor,level:levels[r[2]],ambiguous:r[3]===2730}}).sort((a,b)=>a.start-b.start);
  for(let i=0;i<intervals.length;i++){
   const v=intervals[i];
   if(!Number.isFinite(v.start)||!Number.isFinite(v.end)||v.end<=v.start||!colors[v.level])throw new Error("An alert interval is malformed.");
   if(i&&v.start<intervals[i-1].end)throw new Error("Overlapping source intervals require review.");
  }
- const slots=makeSlots();
- draw(slots,intervals);
- window.addEventListener("resize",()=>draw(slots,intervals),{passive:true});
+ const days=makeDays();
+ if(days.length!==73||Math.max(...days.map(d=>d.slots.length))!==25)throw new Error("The local calendar-day structure failed validation.");
+ draw(days,intervals);
+ let resizeFrame=0;
+ window.addEventListener("resize",()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>draw(days,intervals))},{passive:true});
 }catch(error){message.hidden=false;message.textContent="The Kyiv Digital record could not be read. "+error.message}
 })();
 </script>
