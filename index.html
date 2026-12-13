@@ -53,7 +53,7 @@ footer a{color:inherit;text-decoration:none;border-bottom:1px solid #555}
 <svg id="example" role="group" aria-label="Air-alert intervals across the day of 10 November, positioned on a 24-hour line" xmlns="http://www.w3.org/2000/svg"></svg>
 </section>
 <section aria-labelledby="days-title">
-<div class="section-head"><h2 id="days-title">72 days and a morning</h2><span class="section-note">Each line is one local calendar day · 00:00–24:00</span></div>
+<div class="section-head"><h2 id="days-title">72 days and a morning</h2><span class="section-note">One line per local day · the final line ends at the archive cutoff</span></div>
 <svg id="days" role="group" aria-label="Seventy-two full daily timelines and one partial day showing the exact positions of Kyiv City air alerts" xmlns="http://www.w3.org/2000/svg"></svg>
 </section>
 <section aria-labelledby="nights-title">
@@ -169,7 +169,8 @@ try{
  const data=await new Response(stream).json();
  if(data.project_start!=="2026-10-01T00:00:00+03:00"||data.interval_count!==475||!Array.isArray(data.records)||data.records.length!==475)throw new Error("The interval snapshot failed its source-count check.");
  let cursor=periodStart;const levels={y:"yellow",r:"red",u:"unknown"};
- const intervals=data.records.map(r=>{cursor+=r[0]*1000;const rawStart=cursor,rawEnd=rawStart+r[1]*1000,ambiguous=r[3]===2730;cursor=rawEnd;return {start:ambiguous?rawStart+H:rawStart,end:rawEnd,level:levels[r[2]],ambiguous}}).sort((a,b)=>a.start-b.start);
+ const intervals=data.records.map(r=>{cursor+=r[0]*1000;const rawStart=cursor,rawEnd=rawStart+r[1]*1000,ambiguous=r[3]===2730; // 25 October 03:38:32: event order places the start in the second 03:00 hour.
+ cursor=rawEnd;return {start:ambiguous?rawStart+H:rawStart,end:rawEnd,level:levels[r[2]],ambiguous}}).sort((a,b)=>a.start-b.start);
  for(let i=0;i<intervals.length;i++){const v=intervals[i];if(!Number.isFinite(v.start)||!Number.isFinite(v.end)||v.end<=v.start||!colors[v.level])throw new Error("An alert interval is malformed.");if(i&&v.start<intervals[i-1].end)throw new Error("Overlapping source intervals require review.")}
  const total=intervals.reduce((s,v)=>s+v.end-v.start,0),yellow=intervals.filter(v=>v.level==="yellow").length,red=intervals.filter(v=>v.level==="red").length,unknown=intervals.filter(v=>v.level==="unknown").length;
  document.getElementById("summary").textContent="1 October–12 December 2026 · Kyiv City · "+intervals.length+" alerts · "+dur(total)+" under alert · 72 days and a morning";
