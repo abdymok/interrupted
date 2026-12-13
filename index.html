@@ -3,47 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff">
+<meta name="theme-color" content="#000000">
 <title>Kyiv, Interrupted</title>
 <meta name="description" content="A chronological field of hourly Kyiv City air-alert records, drawn from the official Kyiv City Open Data Portal.">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--paper:#fff;--ink:#171514;--quiet:#e9e5df;--red:#b9272e;--muted:#77716b}
-html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
+:root{color-scheme:dark;--paper:#000;--field:#080808;--ink:#f0eee9;--yellow:#d7b64a;--red:#b9272e;--unknown:#77736b;--muted:#aaa49b;--gap:#111}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink)}
 body{font-family:Georgia,"Times New Roman",serif}
-main{height:calc(100vh - 38px);height:calc(100svh - 38px);width:100%;padding:0;display:block;overflow:hidden}
-#art{width:100%;height:100%;display:block;overflow:visible}
-footer{height:38px;width:100%;margin:0;padding:5px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font:10px/1.35 Arial,sans-serif;letter-spacing:.035em}
-footer a{color:inherit;text-decoration:none;border-bottom:1px solid #c8c2bb}
+main{position:relative;height:calc(100vh - 42px);height:calc(100svh - 42px);width:100%;padding:0;display:block;overflow:hidden}
+#art{width:100%;height:100%;display:block;overflow:visible;background:var(--field)}
+footer{height:42px;width:100%;margin:0;padding:5px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#000;color:var(--muted);font:10px/1.35 Arial,sans-serif;letter-spacing:.025em}
+footer a{color:inherit;text-decoration:none;border-bottom:1px solid #555}
 footer a:hover{color:var(--ink);border-color:var(--ink)}
-#message{width:min(100% - 32px,1100px);margin:18px auto 0;color:var(--muted);font:12px/1.5 Arial,sans-serif;text-align:center}
-@media(max-width:600px){footer{height:38px;padding:4px 10px;font-size:9px;gap:4px}}
-@media(prefers-reduced-motion:no-preference){.mark{transition:opacity .18s ease}}
+.key{display:flex;align-items:center;gap:11px;white-space:nowrap}
+.key span{display:inline-flex;align-items:center;gap:4px}
+.swatch{width:8px;height:8px;display:inline-block}
+#message{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);margin:0;padding:7px 11px;background:#111;color:#eee;border:1px solid #333;font:11px/1.45 Arial,sans-serif;text-align:center}
 #field .mark{cursor:pointer;outline:none}
-#field .mark:hover{stroke:#171514;stroke-width:1.5}
-#field .mark:focus{stroke:#171514;stroke-width:2}
+#field .mark:hover{stroke:#888;stroke-width:1.5}
+#field .mark:focus{stroke:#eee;stroke-width:2}
+@media(max-width:600px){footer{height:42px;padding:4px 9px;font-size:9px;gap:4px}.key{gap:8px}}
+@media(prefers-reduced-motion:no-preference){.mark{transition:opacity .15s ease}}
 </style>
 </head>
 <body>
 <main>
-<svg id="art" viewBox="0 0 1600 560" role="img" aria-label="A chronological field of hourly squares. Red indicates time under Kyiv air alert. Pale squares indicate other time in the supplied Kyiv City record." xmlns="http://www.w3.org/2000/svg">
-<defs>
-  <pattern id="unreported" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-    <rect width="5" height="5" fill="#f5f3f0"/>
-    <path d="M0 0V5" stroke="#c9c2ba" stroke-width="1"/>
-  </pattern>
-  <filter id="smear" x="-100%" y="-100%" width="300%" height="300%">
-    <feGaussianBlur stdDeviation="4"/>
-  </filter>
-</defs>
+<svg id="art" viewBox="0 0 1600 560" role="img" aria-label="A chronological field of hourly squares. Yellow indicates a yellow-level Kyiv air alert, red indicates a red-level alert, grey indicates an alert whose level is not recorded, and black indicates no alert." xmlns="http://www.w3.org/2000/svg">
 <g id="field"></g>
-<g id="smudges"></g>
 </svg>
-<div id="message" role="status">Loading the official Kyiv City record…</div>
+<div id="message" role="status" hidden></div>
 </main>
 <footer>
 <span>10 OCT — 12 DEC 2026 · KYIV CITY</span>
-<span><a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75">Kyiv City Open Data Portal · airAlertHistory.json · through 12 Dec 2026, 11:35:51</a></span>
+<span class="key" aria-label="Colour key">
+<span><i class="swatch" style="background:#d7b64a"></i>yellow</span>
+<span><i class="swatch" style="background:#b9272e"></i>red</span>
+<span><i class="swatch" style="background:#77736b"></i>level unrecorded</span>
+<span><i class="swatch" style="background:#000;border:1px solid #555"></i>no alert</span>
+</span>
+<span><a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi">Kyiv City Open Data Portal · archive through 12 Dec 2026, 11:35:51</a></span>
 </footer>
 <script>
 (async function(){
@@ -51,10 +50,11 @@ const periodStart=Date.parse("2026-10-10T00:00:00+03:00");
 const publishedThrough=Date.parse("2026-12-12T11:35:51+02:00");
 const periodEnd=publishedThrough;
 const hour=3600000,dayMs=86400000;
-const field=document.getElementById("field"),smudges=document.getElementById("smudges"),message=document.getElementById("message");
+const field=document.getElementById("field"),message=document.getElementById("message"),art=document.getElementById("art");
 const fmt=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"});
 function kyivParts(ms){const p=Object.fromEntries(fmt.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return {date:p.year+"-"+p.month+"-"+p.day,hour:Number(p.hour)}}
 function toElapsed(dayIndex,seconds){
+  // Retains the established source-snapshot mapping for the repeated local hour on 25 October.
   const repeatedHour=dayIndex===15&&seconds>=3.5*3600;
   const postChange=dayIndex>15;
   return periodStart+dayIndex*dayMs+seconds+((repeatedHour||postChange)?hour:0);
@@ -62,39 +62,41 @@ function toElapsed(dayIndex,seconds){
 function extractIntervals(data){
   if(!data||!Array.isArray(data.records)||data.base_date!=="2026-10-10")throw new Error("The local interval snapshot has an unexpected structure.");
   return data.records.map(row=>{
-    if(!Array.isArray(row)||row.length!==5)throw new Error("An interval row is malformed.");
+    if(!Array.isArray(row)||row.length!==6)throw new Error("An interval row is malformed.");
     const start=toElapsed(row[1],row[2]);
     const end=toElapsed(row[1]+row[3],row[4]);
-    return [Math.max(periodStart,start),Math.min(periodEnd,end)];
-  }).filter(x=>x[1]>x[0]).sort((a,b)=>a[0]-b[0]);
+    return {start:Math.max(periodStart,start),end:Math.min(periodEnd,end),level:row[5]};
+  }).filter(x=>x.end>x.start).sort((a,b)=>a.start-b.start);
 }
 function makeDays(){
  const days=[];
  for(let t=periodStart;t<periodEnd;t+=hour){
   const p=kyivParts(t);let d=days[days.length-1];
-  if(!d||d.date!==p.date){d={date:p.date,slots:[],alertMs:0};days.push(d)}
-  d.slots.push({start:t,end:Math.min(t+hour,periodEnd),hour:p.hour,red:0,unknown:0});
+  if(!d||d.date!==p.date){d={date:p.date,slots:[]};days.push(d)}
+  d.slots.push({start:t,end:Math.min(t+hour,periodEnd),hour:p.hour,yellow:0,red:0,unknown:0});
  }
  return days;
 }
 function overlap(a,b,c,d){return Math.max(0,Math.min(b,d)-Math.max(a,c))}
-const clickTime=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Kyiv",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const clickTime=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Kyiv",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short",hourCycle:"h23"});
+function duration(ms){const m=Math.round(ms/60000);return m>=60?Math.floor(m/60)+" h "+(m%60)+" min":m+" min"}
 function describeSlot(s){
  const start=clickTime.format(new Date(s.start)),end=clickTime.format(new Date(s.end));
- const minutes=Math.round(s.red/60000),unknownMinutes=Math.round(s.unknown/60000);
- let detail=minutes===0?"No recorded air-alert time":minutes>=60?Math.floor(minutes/60)+" h "+(minutes%60)+" min under air alert":minutes+" min under air alert";
- if(unknownMinutes>0)detail+=" · "+(unknownMinutes>=60?Math.floor(unknownMinutes/60)+" h "+(unknownMinutes%60)+" min":unknownMinutes+" min")+" not covered by this snapshot";
- message.hidden=false;
- message.textContent=start+" – "+end+" · "+detail;
+ const total=s.yellow+s.red+s.unknown;
+ let detail=total===0?"No recorded air-alert time":[
+  s.yellow?duration(s.yellow)+" yellow":null,
+  s.red?duration(s.red)+" red":null,
+  s.unknown?duration(s.unknown)+" alert · level unrecorded":null
+ ].filter(Boolean).join(" · ");
+ message.hidden=false;message.textContent=start+" – "+end+" · "+detail;
 }
 function draw(days,intervals){
- const NS="http://www.w3.org/2000/svg",art=document.getElementById("art");
- field.replaceChildren();smudges.replaceChildren();
+ field.replaceChildren();
  const slots=days.flatMap(d=>d.slots),w=Math.max(1,art.clientWidth),h=Math.max(1,art.clientHeight);
  let best={size:0,cols:1,rows:slots.length,gap:1};
  for(let cols=1;cols<=slots.length;cols++){
   const rows=Math.ceil(slots.length/cols),gap=1;
-  const size=Math.min((w-32-gap*(cols-1))/cols,(h-28-gap*(rows-1))/rows);
+  const size=Math.min((w-24-gap*(cols-1))/cols,(h-24-gap*(rows-1))/rows);
   if(size>best.size)best={size,cols,rows,gap};
  }
  const cell=best.size,step=cell+best.gap,gridW=best.cols*cell+(best.cols-1)*best.gap,gridH=best.rows*cell+(best.rows-1)*best.gap;
@@ -102,34 +104,32 @@ function draw(days,intervals){
  art.setAttribute("viewBox",`0 0 ${w} ${h}`);
  slots.forEach((slot,i)=>{
   const col=i%best.cols,row=Math.floor(i/best.cols),x=left+col*step,y=top+row*step;
-  const observedEnd=Math.min(slot.end,publishedThrough),observedMs=Math.max(0,observedEnd-slot.start);
-  slot.unknown=Math.max(0,slot.end-Math.max(slot.start,publishedThrough));
-  let red=0;
-  if(observedMs>0)for(const [a,b] of intervals)red+=overlap(slot.start,observedEnd,a,b);
-  slot.red=Math.min(observedMs,red);
-  const base=document.createElementNS(NS,"rect");
+  const observedEnd=Math.min(slot.end,publishedThrough);
+  const base=document.createElementNS("http://www.w3.org/2000/svg","rect");
   base.setAttribute("x",x);base.setAttribute("y",y);base.setAttribute("width",cell);base.setAttribute("height",cell);
-  base.setAttribute("fill","#e9e5df");base.setAttribute("class","mark");base.setAttribute("role","button");base.setAttribute("tabindex","0");
-  base.setAttribute("aria-label",clickTime.format(new Date(slot.start))+" to "+clickTime.format(new Date(slot.end))+". "+Math.round(slot.red/60000)+" minutes under air alert.");
+  base.setAttribute("fill","#000");base.setAttribute("stroke","#111");base.setAttribute("stroke-width",".35");
+  base.setAttribute("class","mark");base.setAttribute("role","button");base.setAttribute("tabindex","0");
+  const segments=intervals.filter(v=>v.start<observedEnd&&v.end>slot.start);
+  for(const v of segments){
+   const a=Math.max(slot.start,v.start),b=Math.min(observedEnd,v.end),ms=b-a;
+   if(ms<=0)continue;
+   if(v.level==="yellow")slot.yellow+=ms;else if(v.level==="red")slot.red+=ms;else slot.unknown+=ms;
+  }
+  base.setAttribute("aria-label",clickTime.format(new Date(slot.start))+" to "+clickTime.format(new Date(slot.end))+". "+duration(slot.yellow)+" yellow alert, "+duration(slot.red)+" red alert, "+duration(slot.unknown)+" alert with level unrecorded.");
   base.addEventListener("click",()=>describeSlot(slot));
   base.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();describeSlot(slot)}});
   field.appendChild(base);
-  if(slot.red>0){
-   const redRect=document.createElementNS(NS,"rect");redRect.setAttribute("x",x);redRect.setAttribute("y",y);redRect.setAttribute("width",cell*slot.red/hour);redRect.setAttribute("height",cell);redRect.setAttribute("fill","#b9272e");redRect.setAttribute("pointer-events","none");field.appendChild(redRect);
+  for(const v of segments){
+   const a=Math.max(slot.start,v.start),b=Math.min(observedEnd,v.end),ms=b-a;
+   if(ms<=0)continue;
+   const rect=document.createElementNS("http://www.w3.org/2000/svg","rect");
+   rect.setAttribute("x",x+cell*(a-slot.start)/hour);rect.setAttribute("y",y);
+   rect.setAttribute("width",cell*ms/hour);rect.setAttribute("height",cell);
+   rect.setAttribute("fill",v.level==="yellow"?"#d7b64a":v.level==="red"?"#b9272e":"#77736b");
+   rect.setAttribute("pointer-events","none");field.appendChild(rect);
   }
-  if(slot.unknown>0){
-   const unknownRect=document.createElementNS(NS,"rect");unknownRect.setAttribute("x",x+cell*(observedMs/hour));unknownRect.setAttribute("y",y);unknownRect.setAttribute("width",cell*slot.unknown/hour);unknownRect.setAttribute("height",cell);unknownRect.setAttribute("fill","url(#unreported)");unknownRect.setAttribute("pointer-events","none");field.appendChild(unknownRect);
-  }
- });
- const weeklyMarks=[];
- let cumulative=0;
- days.forEach((day,index)=>{cumulative+=day.slots.length;if((index+1)%7===0&&cumulative<slots.length)weeklyMarks.push(cumulative)});
- weeklyMarks.forEach(n=>{
-  const col=n%best.cols,row=Math.floor(n/best.cols),x=left+col*step;
-  if(row<best.rows){const mark=document.createElementNS(NS,"path");mark.setAttribute("d",`M${x-1} ${top+row*step-3}v${Math.min(10,gridH-(row*step))}`);mark.setAttribute("stroke","#bdb6ae");mark.setAttribute("stroke-width","1");mark.setAttribute("opacity",".7");mark.setAttribute("pointer-events","none");smudges.appendChild(mark)}
  });
 }
-
 try{
  const response=await fetch("data/intervals.json",{cache:"no-store"});
  if(!response.ok)throw new Error("The local Kyiv Digital snapshot returned HTTP "+response.status+".");
@@ -139,7 +139,6 @@ try{
  const days=makeDays();
  draw(days,intervals);
  window.addEventListener("resize",()=>draw(days,intervals),{passive:true});
- message.hidden=true;
 }catch(error){
  message.hidden=false;message.textContent="The local Kyiv Digital record could not be read. "+error.message;
 }
