@@ -11,7 +11,7 @@ Kyiv City open-data portal, dataset **Статистика повітряних 
 - Original ZIP SHA-256: `62918f0345c074953e26f646acaff66270ac45b49884e0f2d97b7f3dc40e62dc`.
 - Original `airAlert.json` SHA-256: `4b5e16a605d1eed130ad85fbfd426f9f109e3696325f26caa87083cc436c0326`.
 
-The archive contains both `airAlert.json` and `airAlertHistory.json`. The latter has an XML payload despite its `.json` filename. Its `state` field uses 1 for alert start and 0 for alert end, with a `created_at` timestamp.
+The archive contains both `airAlert.json` and `airAlertHistory.json`. The latter has an XML payload despite its `.json` filename. Its `state` field uses 1 for alert start and 0 for alert end, with a `created_at` timestamp. The parser uses only outer event items with `created_at`; nested `<causes><item>` values are cause labels, not separate events. The 53 irregular start/end state sequences in the archive occur in older 2022 data, outside this score's period. The selected 2026 sequence has no such irregularities.
 
 ## Scope and results
 
