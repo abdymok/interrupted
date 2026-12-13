@@ -119,7 +119,7 @@ function drawDays(intervals){
   });
  });
 }
-function nightBounds(key){const next=nextKey(key);return {start:Date.parse(key+"T23:00:00"+offsetFor(key)),end:Date.parse(next+"T07:00:00"+offsetFor(next))}}
+function nightBounds(key){const next=nextKey(key),lateOffset=key>="2026-10-25"?"+02:00":"+03:00",endOffset=next>="2026-10-25"?"+02:00":"+03:00";return {start:Date.parse(key+"T23:00:00"+lateOffset),end:Date.parse(next+"T07:00:00"+endOffset)}}
 function maxQuietGap(start,end,intervals){
  const hits=intervals.filter(v=>v.start<end&&v.end>start).map(v=>[Math.max(start,v.start),Math.min(end,v.end)]).sort((a,b)=>a[0]-b[0]);
  let cursor=start,max=0;for(const [a,b] of hits){if(a>cursor)max=Math.max(max,a-cursor);cursor=Math.max(cursor,b)}return Math.max(max,end-cursor);
