@@ -76,7 +76,7 @@ function makeDays(){
 function draw(days,intervals){
  field.replaceChildren();
  const w=Math.max(1,art.clientWidth||window.innerWidth),pad=5,labelH=12,rowGap=6;
- const maxHours=25,cellW=(w-pad*2)/maxHours,cellH=cellW;
+ const maxHours=25,cellW=(w-pad*2)/maxHours,cellH=3;
  const rowH=labelH+cellH+rowGap,svgH=days.length*rowH+8;
  art.setAttribute("viewBox",`0 0 ${w} ${svgH}`);art.setAttribute("height",svgH);
  const ns="http://www.w3.org/2000/svg";
