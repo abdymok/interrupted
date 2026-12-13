@@ -18,19 +18,16 @@ The October 31 method-audit baseline is **217 tracker intervals** and approximat
 
 Using 184:23:00 as the rounded October tracker duration for an indicative decomposition, the remaining-period durations are 188:37:53 for the tracker and 190:09:21 for Kyiv Digital, a further difference of 1:31:28. This is approximate because the October tracker baseline is stated in rounded hours and minutes.
 
-## What the first daily crosswalk establishes
+## What the first tracker table actually establishes
 
-The method page's “Recent interval reconciliation” table gives daily tracker counts and source-reported minutes for 5 November–4 December. Those 30 daily rows sum to **182 intervals** and **7,448 reported minutes**.
+The method page's “Recent interval reconciliation” table contains rows dated 5 November–4 December. It is a historical audit snapshot, not a complete, consistently cut-off daily export. Its rows cannot safely be summed and compared with the complete Kyiv Digital calendar-day totals.
 
-The Kyiv Digital history has **186 intervals** and **7,806.18 minutes** over the same start-date window. This daily table is not an interval-by-interval export, so the comparison is diagnostic rather than a final event match.
+Two examples show why:
 
-- On 28 of the 30 dates, the daily counts match.
-- On 30 November, the tracker table gives 2 intervals and 133 minutes. Kyiv Digital has 3 intervals and 282 minutes.
-- On 4 December, the tracker table gives 1 interval and 40 minutes. Kyiv Digital has 4 intervals and 178 minutes.
-- Those two dates account for all four count differences in this 30-day slice.
-- Across the 30 dates, tracker source-reported durations total 7,448 minutes. Kyiv Digital local endpoint differences total 7,806 minutes and 11 seconds. The tracker total is 358 minutes and 11 seconds lower. This includes both rounding differences and the two large daily divergences.
+- **30 November:** the table's 2 intervals and 133 minutes are the additions after a previously established 06:05 all-clear baseline. The earlier 03:37–06:05 interval is already included in the cumulative baseline. Kyiv Digital has 3 intervals starting on 30 November. The apparent one-event difference disappears when the baseline is respected.
+- **4 December:** the table's 1 interval and 40 minutes corresponds to 03:12–03:52. The later method narrative then lists three more intervals at 10:07, 19:43 and 21:20, but labels them as December 5. Kyiv Digital timestamps those three intervals on December 4. This is a one-day dating discrepancy that needs interval-level source verification, not an extra-alert count.
 
-See [the daily crosswalk CSV](data/tracker-crosswalk-nov05-dec04.csv). Positive duration differences in that file mean the tracker total is longer; negative values mean Kyiv Digital is longer.
+The raw table values have been preserved in [the tracker audit-table snapshot](data/tracker-audit-table-snapshot-nov05-dec04.csv). The CSV includes the Kyiv Digital full-day values alongside the historical table values for reference only. Its naïve differences are deliberately labelled as invalid daily comparisons.
 
 ## Known structural causes of non-equivalence
 
@@ -42,7 +39,7 @@ The method audit explicitly documents several types of divergence:
 4. **History refresh/cutoff differences.** The official Kyiv Digital public history was sometimes behind tracker updates. Intervals were added from tracker evidence and later checked against the official history.
 5. **Unresolved older events.** The method says older intervals with unresolved boundaries or uncertain duration are excluded rather than estimated.
 
-These are documented practices, not a complete event-by-event explanation of the remaining-period duration difference. The seven-event count gap is localized to the October 31 cumulative baseline; the November 1–December 12 cumulative count additions are equal, although daily differences within that later period offset one another.
+These are documented practices, not a complete event-by-event explanation of the duration difference. The method's October 31 cumulative baseline is 217 tracker alerts, against 224 in Kyiv Digital. From that baseline to December 12, both records add 251 intervals, so the seven-event gap is already present by October 31. The dashboard's stated October 10 start remains inconsistent with the method's October 1 baseline.
 
 ## Current conclusion
 
