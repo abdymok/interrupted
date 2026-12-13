@@ -4,7 +4,7 @@
 
 Kyiv, Interrupted began keeping its own record of Kyiv City air alerts on **10 October 2026**. By then, the alerts had become a persistent interruption to daily life. The project does not claim a complete contemporaneous record for 1–9 October.
 
-The score covers 10 October–31 December 2026. It records Kyiv City only, not Kyiv Oblast or nationwide alerts.
+The calendar covers 10 October–31 December 2026. It records Kyiv City only, not Kyiv Oblast or nationwide alerts.
 
 ## Sources acknowledged
 
@@ -29,13 +29,13 @@ The live alerts.in.ua history API has a rolling historical window, so it cannot 
 
 ## Current working snapshot
 
-The score and compact interval file are now filtered to the agreed 10 October start. The supplied Kyiv Digital archive yields **404 intervals** through **12 December 2026 at 11:35:51 Kyiv time**, with an endpoint-derived duration of **13 days, 14 hours, 35 minutes and 9 seconds**. These are provisional figures from one source snapshot, not the final reconciled count or duration.
+The calendar and compact interval file are filtered to the agreed 10 October start. The supplied Kyiv Digital archive yields **404 intervals** through **12 December 2026 at 11:35:51 Kyiv time**, with an endpoint-derived duration of **13 days, 14 hours, 35 minutes and 9 seconds**. These are provisional figures from one source snapshot, not the final reconciled count or duration.
 
 The earlier 475-interval snapshot began on 1 October and included 71 intervals before the project's start. It is retained here only as a record of the exploratory stage. Its total must not be used as the project's measure.
 
 ## Publication standard
 
-The published score should state its coverage dates, Kyiv City scope, source acknowledgements and measurement cutoff. Its final count and duration must be calculated from the validated interval set for 10 October–31 December. The present graphic is a working visualisation of the filtered Kyiv Digital snapshot and remains provisional pending comparison with contemporaneous notes, alerts.in.ua and KCSA records.
+The published calendar should state its coverage dates, Kyiv City scope, source acknowledgements and measurement cutoff. Its final count and duration must be calculated from the validated interval set for 10 October–31 December. The current calendar is a working visualisation of the filtered Kyiv Digital snapshot and remains provisional pending comparison with contemporaneous notes, alerts.in.ua and KCSA records.
 
 No source series is treated as infallible. No source series is silently blended into another. The purpose is a clear, honest and auditable record.
 
