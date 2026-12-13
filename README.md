@@ -2,12 +2,12 @@
 
 ## The Sound of the Sirens
 
-A data-driven calendar of Kyiv City air-alert intervals, 10 October–12 December 2026.
+A wordless chronological field of hourly air-alert records for Kyiv City.
 
-The calendar is generated from the compact interval dataset. Each red square represents one alert, placed on the date it began. Select a square to inspect its recorded start and end times. Cross-midnight alerts remain one event and appear on their starting date.
+The homepage draws from the official `airAlert.json` resource published by the [Kyiv City Open Data Portal](https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75). The dataset is administered by the Department of Municipal Safety and sourced from the Kyiv Digital information system. Each record contains an identifier, territorial code, event type and start/end timestamps.
 
-The current view uses the supplied Kyiv Digital archive through 12 December 2026 at 11:35:51 Kyiv time. It contains 404 intervals: 379 with archive UIDs and 25 reconstructed from alert-history events. These are provisional source-specific figures, not the final reconciled project totals.
+The graphic covers 63 elapsed days from 10 October to 12 December 2026. Each square represents one elapsed hour. Red marks the portion of that hour covered by an alert. Kyiv's autumn clock change is retained as an additional elapsed hour. Hatched marks indicate time beyond the portal's 7 December 2026 publication update; they are not treated as alert-free time.
 
-Only Kyiv City is in scope. Kyiv Oblast and nationwide alerts are excluded.
+Only Kyiv City is in scope. The page filters territorial codes for Kyiv where the source provides them. It does not combine the official resource with other alert trackers or reconstructed records.
 
-See the [calendar](index.html), [data and method](DATA.md), [source note](RECONCILIATION.md), [compact interval data](data/intervals.json) and [exception ledger](data/exceptions.csv). The earlier static score illustration is retained as [score.svg](score.svg).
+The previous interval calendar is preserved as [calendar.html](calendar.html). Background documentation from the earlier working dataset remains in [DATA.md](DATA.md) and [RECONCILIATION.md](RECONCILIATION.md).
