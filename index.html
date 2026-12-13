@@ -84,19 +84,30 @@ const midnight=key=>Date.parse(key+"T00:00:00"+offsetFor(key));
 const nextKey=key=>new Date(Date.parse(key+"T00:00:00Z")+86400000).toISOString().slice(0,10);
 const days=dateKeys().map(key=>({key,start:midnight(key),end:midnight(nextKey(key))}));
 const show=(text)=>{message.hidden=false;message.textContent=text};
-function svgEl(svg,tag,attrs={},text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;svg.appendChild(e);return e}
+function svgEl(svg,tag,attrs={},text,parent=svg){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;parent.appendChild(e);return e}
 function axis(svg,left,top,pxHour,maxHours,labels){const ticks=labels||[0,6,12,18,24];ticks.forEach(h=>{const x=left+h*pxHour;svgEl(svg,"line",{x1:x,y1:top-5,x2:x,y2:top+2,stroke:"#514d47","stroke-width":".7"});svgEl(svg,"text",{x,y:top-10,"text-anchor":h===0?"start":h===maxHours?"end":"middle","font-size":"9"},String((h%24+24)%24).padStart(2,"0")+":00")})}
-function segment(svg,v,a,b,x,y,pxHour,height,fullLabel){
+function segment(svg,v,a,b,x,y,pxHour,height,fullLabel,parent=svg){
  const startX=x+(a-v.start)/H*pxHour,endX=x+(b-v.start)/H*pxHour,w=Math.max(0,endX-startX);
  if(w<=0)return;
- const attrs={x:startX,y,width:w,height,fill:v.level==="unknown"?"none":colors[v.level],stroke:v.level==="unknown"?colors.unknown:"none","stroke-width":v.level==="unknown"?1:0,class:"alert",tabindex:"0",role:"button","aria-label":fullLabel};
- const r=svgEl(svg,"rect",attrs);
- const activate=()=>show(fullLabel);
- r.addEventListener("click",activate);r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}});
+ const attrs={x:startX,y,width:w,height,fill:v.level==="unknown"?"#000":colors[v.level],stroke:v.level==="unknown"?colors.unknown:"none","stroke-width":v.level==="unknown"?1:0,class:"alert","aria-hidden":"true"};
+ svgEl(svg,"rect",attrs,undefined,parent);
+}
+function rowTarget(group,label,details){
+ group.setAttribute("tabindex","0");group.setAttribute("role","button");group.setAttribute("aria-label",label);
+ const activate=()=>show(details);group.addEventListener("click",activate);
+ group.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}
+  else if(e.key==="Escape"){message.hidden=true;group.blur()}
+  else if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+   e.preventDefault();const rows=[...group.ownerSVGElement.querySelectorAll('[role="button"][tabindex="0"]')];
+   const i=rows.indexOf(group),next=rows[i+(e.key==="ArrowDown"?1:-1)];if(next)next.focus();
+  }
+ });
 }
 function intervalLabel(v){return timeFmt.format(new Date(v.start))+" – "+timeFmt.format(new Date(v.end))+" · "+dur(v.end-v.start)+" · "+(v.level==="unknown"?"level not recorded":v.level+" alert")+(v.ambiguous?" · source timestamp falls in the repeated clock hour":"")}
 function drawExample(intervals){
- const svg=document.getElementById("example"),w=Math.max(300,svg.clientWidth||window.innerWidth),left=43,right=9,plot=w-left-right,px=plot/24,top=34,y=31;
+ const svg=document.getElementById("example");svg.replaceChildren();
+ const w=Math.max(300,svg.clientWidth||window.innerWidth),left=43,right=9,plot=w-left-right,px=plot/24,top=34,y=31;
  const day=days.find(d=>d.key==="2026-11-10"),items=intervals.filter(v=>v.start<day.end&&v.end>day.start);
  const height=70;svg.setAttribute("viewBox",`0 0 ${w} ${height}`);svg.setAttribute("height",height);
  svgEl(svg,"line",{x1:left,y1:y+8,x2:left+plot,y2:y+8,stroke:"#8c877e","stroke-width":"2"});
@@ -105,7 +116,8 @@ function drawExample(intervals){
  document.getElementById("example-note").textContent=items.length+" alerts · "+dur(items.reduce((s,v)=>s+Math.max(0,Math.min(v.end,day.end)-Math.max(v.start,day.start)),0))+" under alert";
 }
 function drawDays(intervals){
- const svg=document.getElementById("days"),w=Math.max(300,svg.clientWidth||window.innerWidth),left=43,right=8,plot=w-left-right,px=plot/25,row=10,top=24;
+ const svg=document.getElementById("days");svg.replaceChildren();
+ const w=Math.max(300,svg.clientWidth||window.innerWidth),left=43,right=8,plot=w-left-right,px=plot/25,row=10,top=24;
  const height=top+days.length*row+5;svg.setAttribute("viewBox",`0 0 ${w} ${height}`);svg.setAttribute("height",height);
  axis(svg,left,top-1,px,24);
  days.forEach((d,i)=>{
@@ -126,7 +138,8 @@ function maxQuietGap(start,end,intervals){
 }
 function drawNights(intervals){
  const nights=days.slice(0,-1).map(d=>({key:d.key,...nightBounds(d.key)}));
- const svg=document.getElementById("nights"),w=Math.max(300,svg.clientWidth||window.innerWidth),left=43,right=8,plot=w-left-right,px=plot/9,row=9,top=23;
+ const svg=document.getElementById("nights");svg.replaceChildren();
+ const w=Math.max(300,svg.clientWidth||window.innerWidth),left=43,right=8,plot=w-left-right,px=plot/9,row=9,top=23;
  const height=top+nights.length*row+5;svg.setAttribute("viewBox",`0 0 ${w} ${height}`);svg.setAttribute("height",height);
  [0,2,4,6,8].forEach(h=>{const x=left+h*px;svgEl(svg,"line",{x1:x,y1:top-4,x2:x,y2:top,"stroke":"#514d47","stroke-width":".7"});svgEl(svg,"text",{x,y:top-9,"text-anchor":h===0?"start":"middle","font-size":"9"},h===0?"23:00":String((23+h)%24).padStart(2,"0")+":00")});
  let noSix=0,noFour=0;
@@ -152,7 +165,7 @@ try{
  const data=await new Response(stream).json();
  if(data.project_start!=="2026-10-01T00:00:00+03:00"||data.interval_count!==475||!Array.isArray(data.records)||data.records.length!==475)throw new Error("The interval snapshot failed its source-count check.");
  let cursor=periodStart;const levels={y:"yellow",r:"red",u:"unknown"};
- const intervals=data.records.map(r=>{cursor+=r[0]*1000;const start=cursor;cursor+=r[1]*1000;return {start,end:cursor,level:levels[r[2]],ambiguous:r[3]===2730}}).sort((a,b)=>a.start-b.start);
+ const intervals=data.records.map(r=>{cursor+=r[0]*1000;const start=cursor,rawEnd=start+r[1]*1000,ambiguous=r[3]===2730;cursor=rawEnd;return {start,end:ambiguous?rawEnd-H:rawEnd,level:levels[r[2]],ambiguous}}).sort((a,b)=>a.start-b.start);
  for(let i=0;i<intervals.length;i++){const v=intervals[i];if(!Number.isFinite(v.start)||!Number.isFinite(v.end)||v.end<=v.start||!colors[v.level])throw new Error("An alert interval is malformed.");if(i&&v.start<intervals[i-1].end)throw new Error("Overlapping source intervals require review.")}
  const total=intervals.reduce((s,v)=>s+v.end-v.start,0),yellow=intervals.filter(v=>v.level==="yellow").length,red=intervals.filter(v=>v.level==="red").length,unknown=intervals.filter(v=>v.level==="unknown").length;
  document.getElementById("summary").textContent="1 October–12 December 2026 · Kyiv City · "+intervals.length+" alerts · "+dur(total)+" under alert · 73 days";
