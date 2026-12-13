@@ -35,6 +35,10 @@ Use exact start and end times where the source provides them. Count a continuous
 
 Where sources split or merge an event differently, retain the best-supported interval and note only material differences. Do not spend time resolving immaterial one-minute variations. State clearly which source and cutoff support any published aggregate.
 
+## 25 October clock change
+
+Kyiv's clocks moved back on 25 October, repeating the local 03:00 hour. The Kyiv Digital archive stores local wall-clock timestamps without UTC offsets. Its sequence contains intervals at 03:06–03:26 and 03:38–04:04 on that date, but the raw timestamps alone do not identify which occurrence of 03:00 each belongs to. Preserve the source times and event order. Do not invent UTC offsets or claim that the score resolves the repeated hour. The limitation is recorded in [the exception ledger](data/exceptions.csv).
+
 ## Status
 
 This is a working branch, not a publication. The score now reflects the correct project start and a clearly labelled Kyiv Digital snapshot, but it remains provisional pending comparison with the project's contemporaneous notes, alerts.in.ua and KCSA records. No merge or deployment has been made.
