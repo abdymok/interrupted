@@ -83,6 +83,7 @@ function draw(days,intervals){
  const add=(tag,attrs,parent=field)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));parent.appendChild(e);return e};
  for(const day of days){
   for(const slot of day.slots){
+   slot.segments=[];
    for(const v of intervals){
     const a=Math.max(slot.start,v.start),b=Math.min(slot.end,v.end);
     if(b>a)slot.segments.push({level:v.level,start:a,end:b,ms:b-a,ambiguous:v.ambiguous||false});
