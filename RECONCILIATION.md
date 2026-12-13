@@ -20,14 +20,14 @@ Using 184:23:00 as the rounded October tracker duration for an indicative decomp
 
 ## What the first tracker table actually establishes
 
-The method page's “Recent interval reconciliation” table contains rows dated 5 November–4 December. It is a historical audit snapshot, not a complete, consistently cut-off daily export. Its rows cannot safely be summed and compared with the complete Kyiv Digital calendar-day totals.
+The method page's “Recent interval reconciliation” table contains rows dated 5 November–4 December. It is a historical audit snapshot, not a complete, consistently cut-off daily export. Some rows are additions after an earlier cumulative cutoff, while earlier intervals are already included in the baseline. Its rows cannot safely be summed and compared with the complete Kyiv Digital calendar-day totals.
 
 Two examples show why:
 
 - **30 November:** the table's 2 intervals and 133 minutes are the additions after a previously established 06:05 all-clear baseline. The earlier 03:37–06:05 interval is already included in the cumulative baseline. Kyiv Digital has 3 intervals starting on 30 November. The apparent one-event difference disappears when the baseline is respected.
 - **4 December:** the table's 1 interval and 40 minutes corresponds to 03:12–03:52. The later method narrative then lists three more intervals at 10:07, 19:43 and 21:20, but labels them as December 5. Kyiv Digital timestamps those three intervals on December 4. This is a one-day dating discrepancy that needs interval-level source verification, not an extra-alert count.
 
-The raw table values have been preserved in [the tracker audit-table snapshot](data/tracker-audit-table-snapshot-nov05-dec04.csv). The CSV includes the Kyiv Digital full-day values alongside the historical table values for reference only. Its naïve differences are deliberately labelled as invalid daily comparisons.
+The raw table values have been preserved in [the tracker audit-table snapshot](data/tracker-audit-table-snapshot-nov05-dec04.csv). The CSV includes the Kyiv Digital full-day values alongside the historical table values for reference only. Its naïve differences are deliberately labelled as invalid daily comparisons. No valid 30-day total or count difference is inferred from this table.
 
 ## Known structural causes of non-equivalence
 
@@ -43,7 +43,7 @@ These are documented practices, not a complete event-by-event explanation of the
 
 ## Current conclusion
 
-The comparison is now correctly framed as **475 Kyiv Digital intervals versus 468 ukraine@war working intervals**, with a duration difference of **12:01:51**. The first daily crosswalk identifies a small set of count mismatches in late November and early December, but the full seven-event difference and duration difference are not yet allocated event by event.
+The comparison is now correctly framed as **475 Kyiv Digital intervals versus 468 ukraine@war working intervals**, with a duration difference of **12:01:51**. The first audit-table comparison is not a valid daily crosswalk because its rows are incremental snapshots rather than complete daily totals. The full seven-event difference and duration difference are not yet allocated event by event.
 
 Do not merge the records or alter the score marks on the basis of this first pass. The score remains a faithful visualization of the Kyiv Digital history snapshot. The tracker remains a separate, reconciled working record.
 
