@@ -49,13 +49,13 @@ footer a{color:inherit;text-decoration:none;border-bottom:1px solid #555}
 <svg id="example" role="group" aria-label="Air-alert intervals across the day of 10 November, positioned on a 24-hour line" xmlns="http://www.w3.org/2000/svg"></svg>
 </section>
 <section aria-labelledby="days-title">
-<div class="section-head"><h2 id="days-title">All 73 days</h2><span class="section-note">Each line is one local calendar day · 00:00–24:00</span></div>
+<div class="section-head"><h2 id="days-title">72 days and a morning</h2><span class="section-note">Each line is one local calendar day · 00:00–24:00</span></div>
 <svg id="days" role="group" aria-label="Seventy-three daily timelines showing the exact positions of Kyiv City air alerts" xmlns="http://www.w3.org/2000/svg"></svg>
 </section>
 <section aria-labelledby="nights-title">
 <div class="section-head"><h2 id="nights-title">The broken night</h2><span class="section-note">23:00–07:00 · one row per night</span></div>
-<svg id="nights" role="group" aria-label="Seventy-two night timelines showing air alerts between 23:00 and 07:00" xmlns="http://www.w3.org/2000/svg"></svg>
 <p id="night-finding">Calculating uninterrupted stretches from the same interval record…</p>
+<svg id="nights" role="group" aria-label="Seventy-two night timelines showing air alerts between 23:00 and 07:00" xmlns="http://www.w3.org/2000/svg"></svg>
 </section>
 <p class="method">The pale line represents the passage of time. Alert segments interrupt it at their recorded start and end times. Yellow and red distinguish the recorded alert levels. Hollow segments indicate an alert whose level was not recorded. The source stores local timestamps without UTC offsets. The repeated 03:00 hour on 25 October is retained in event order, so that calendar day occupies 25 elapsed hours and the night spanning the clock change occupies nine.</p>
 </main>
@@ -110,9 +110,10 @@ function drawExample(intervals){
  const w=Math.max(300,svg.clientWidth||window.innerWidth),left=43,right=9,plot=w-left-right,px=plot/24,top=34,y=31;
  const day=days.find(d=>d.key==="2026-11-10"),items=intervals.filter(v=>v.start<day.end&&v.end>day.start);
  const height=70;svg.setAttribute("viewBox",`0 0 ${w} ${height}`);svg.setAttribute("height",height);
- svgEl(svg,"line",{x1:left,y1:y+8,x2:left+plot,y2:y+8,stroke:"#8c877e","stroke-width":"2"});
+ const g=svgEl(svg,"g",{});rowTarget(g,"10 November 2026. "+items.length+" alerts.", "10 November 2026 · "+(items.length?items.map(intervalLabel).join("\n"):"No recorded alerts"));
+ svgEl(svg,"line",{x1:left,y1:y+8,x2:left+plot,y2:y+8,stroke:"#8c877e","stroke-width":"2"},undefined,g);
  axis(svg,left,top+13,px,24);
- items.forEach(v=>{const a=Math.max(v.start,day.start),b=Math.min(v.end,day.end);if(v.start>=day.start)svgEl(svg,"line",{x1:left+(a-day.start)/H*px,y1:y+2,x2:left+(a-day.start)/H*px,y2:y+14,stroke:"#000","stroke-width":"1.5"});segment(svg,{...v,start:day.start},a,b,left,y+2,px,12,intervalLabel(v))});
+ items.forEach(v=>{const a=Math.max(v.start,day.start),b=Math.min(v.end,day.end);if(v.start>=day.start)svgEl(svg,"line",{x1:left+(a-day.start)/H*px,y1:y+2,x2:left+(a-day.start)/H*px,y2:y+14,stroke:"#000","stroke-width":"1.5"},undefined,g);segment(svg,{...v,start:day.start},a,b,left,y+2,px,12,intervalLabel(v),g)});
  document.getElementById("example-note").textContent=items.length+" alerts · "+dur(items.reduce((s,v)=>s+Math.max(0,Math.min(v.end,day.end)-Math.max(v.start,day.start)),0))+" under alert";
 }
 function drawDays(intervals){
@@ -121,14 +122,17 @@ function drawDays(intervals){
  const height=top+days.length*row+5;svg.setAttribute("viewBox",`0 0 ${w} ${height}`);svg.setAttribute("height",height);
  axis(svg,left,top-1,px,24);
  days.forEach((d,i)=>{
-  const y=top+i*row+4,elapsed=(d.end-d.start)/H,baseW=elapsed*px;
-  if(d.key.endsWith("-01")||d.key==="2026-12-12")svgEl(svg,"text",{x:left-6,y:y+3,"text-anchor":"end","font-size":"8.5"},dayFmt.format(new Date(d.start)));
-  svgEl(svg,"line",{x1:left,y1:y,x2:left+baseW,y2:y,stroke:"#8c877e","stroke-width":"1.25"});
-  intervals.forEach(v=>{
-   const a=Math.max(v.start,d.start),b=Math.min(v.end,d.end);if(b<=a)return;
-   if(v.start>=d.start)svgEl(svg,"line",{x1:left+(a-d.start)/H*px,y1:y-3,x2:left+(a-d.start)/H*px,y2:y+3,stroke:"#000","stroke-width":"1.4"});
-   segment(svg,{...v,start:d.start},a,b,left,y-2.5,px,5,intervalLabel(v));
+  const y=top+i*row+4,visibleEnd=Math.min(d.end,periodEnd),elapsed=Math.max(0,(visibleEnd-d.start)/H),baseW=elapsed*px;
+  const hits=intervals.filter(v=>v.start<visibleEnd&&v.end>d.start),g=svgEl(svg,"g",{});
+  rowTarget(g,dayFmt.format(new Date(d.start))+" "+d.key+". "+hits.length+" alerts.",d.key+" · "+(hits.length?hits.map(intervalLabel).join("\n"):"No recorded alerts"));
+  if(d.key.endsWith("-01")||d.key==="2026-12-12")svgEl(svg,"text",{x:left-6,y:y+3,"text-anchor":"end","font-size":"8.5"},dayFmt.format(new Date(d.start)),g);
+  svgEl(svg,"line",{x1:left,y1:y,x2:left+baseW,y2:y,stroke:"#8c877e","stroke-width":"1.25"},undefined,g);
+  hits.forEach(v=>{
+   const a=Math.max(v.start,d.start),b=Math.min(v.end,visibleEnd);if(b<=a)return;
+   if(v.start>=d.start)svgEl(svg,"line",{x1:left+(a-d.start)/H*px,y1:y-3,x2:left+(a-d.start)/H*px,y2:y+3,stroke:"#000","stroke-width":"1.4"},undefined,g);
+   segment(svg,{...v,start:d.start},a,b,left,y-2.5,px,5,intervalLabel(v),g);
   });
+  if(d.key==="2026-12-12")svgEl(svg,"text",{x:left+baseW+3,y:y+3,"font-size":"8","text-anchor":"start"},"archive ends 11:35",g);
  });
 }
 function nightBounds(key){const next=nextKey(key),lateOffset=key>="2026-10-25"?"+02:00":"+03:00",endOffset=next>="2026-10-25"?"+02:00":"+03:00";return {start:Date.parse(key+"T23:00:00"+lateOffset),end:Date.parse(next+"T07:00:00"+endOffset)}}
@@ -146,13 +150,14 @@ function drawNights(intervals){
  nights.forEach((n,i)=>{
   const y=top+i*row+4,elapsed=(n.end-n.start)/H,baseW=elapsed*px,gap=maxQuietGap(n.start,n.end,intervals);
   if(gap<6*H)noSix++;if(gap<4*H)noFour++;
-  if(n.key.endsWith("-01"))svgEl(svg,"text",{x:left-6,y:y+3,"text-anchor":"end","font-size":"8.5"},dayFmt.format(new Date(n.start)));
-  svgEl(svg,"line",{x1:left,y1:y,x2:left+baseW,y2:y,stroke:"#8c877e","stroke-width":"1.25"});
-  intervals.forEach(v=>{
+  const hits=intervals.filter(v=>v.start<n.end&&v.end>n.start),g=svgEl(svg,"g",{});
+  rowTarget(g,"Night of "+n.key+". "+hits.length+" alerts.","Night of "+n.key+" · "+(hits.length?hits.map(intervalLabel).join("\n"):"No recorded alerts"));
+  if(n.key.endsWith("-01"))svgEl(svg,"text",{x:left-6,y:y+3,"text-anchor":"end","font-size":"8.5"},dayFmt.format(new Date(n.start)),g);
+  svgEl(svg,"line",{x1:left,y1:y,x2:left+baseW,y2:y,stroke:"#8c877e","stroke-width":"1.25"},undefined,g);
+  hits.forEach(v=>{
    const a=Math.max(v.start,n.start),b=Math.min(v.end,n.end);if(b<=a)return;
-   if(v.start>=n.start)svgEl(svg,"line",{x1:left+(a-n.start)/H*px,y1:y-3,x2:left+(a-n.start)/H*px,y2:y+3,stroke:"#000","stroke-width":"1.4"});
-   const label="Night of "+n.key+" · "+intervalLabel(v);
-   segment(svg,{...v,start:n.start},a,b,left,y-2.5,px,5,label);
+   if(v.start>=n.start)svgEl(svg,"line",{x1:left+(a-n.start)/H*px,y1:y-3,x2:left+(a-n.start)/H*px,y2:y+3,stroke:"#000","stroke-width":"1.4"},undefined,g);
+   segment(svg,{...v,start:n.start},a,b,left,y-2.5,px,5,intervalLabel(v),g);
   });
  });
  document.getElementById("night-finding").textContent="On "+noSix+" of "+nights.length+" nights, the alert record left no uninterrupted six-hour stretch between 23:00 and 07:00. On "+noFour+" nights, it left no uninterrupted four-hour stretch. This describes the alert record, not how anyone slept.";
