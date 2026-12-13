@@ -104,6 +104,7 @@ function draw(days,intervals){
  art.setAttribute("viewBox",`0 0 ${w} ${h}`);
  slots.forEach((slot,i)=>{
   const col=i%best.cols,row=Math.floor(i/best.cols),x=left+col*step,y=top+row*step;
+  slot.yellow=0;slot.red=0;slot.unknown=0;
   const observedEnd=Math.min(slot.end,publishedThrough);
   const base=document.createElementNS("http://www.w3.org/2000/svg","rect");
   base.setAttribute("x",x);base.setAttribute("y",y);base.setAttribute("width",cell);base.setAttribute("height",cell);
