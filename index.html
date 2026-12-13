@@ -169,7 +169,7 @@ try{
  const data=await new Response(stream).json();
  if(data.project_start!=="2026-10-01T00:00:00+03:00"||data.interval_count!==475||!Array.isArray(data.records)||data.records.length!==475)throw new Error("The interval snapshot failed its source-count check.");
  let cursor=periodStart;const levels={y:"yellow",r:"red",u:"unknown"};
- const intervals=data.records.map(r=>{cursor+=r[0]*1000;const start=cursor,rawEnd=start+r[1]*1000,ambiguous=r[3]===2730;cursor=rawEnd;return {start,end:ambiguous?rawEnd-H:rawEnd,level:levels[r[2]],ambiguous}}).sort((a,b)=>a.start-b.start);
+ const intervals=data.records.map(r=>{cursor+=r[0]*1000;const rawStart=cursor,rawEnd=rawStart+r[1]*1000,ambiguous=r[3]===2730;cursor=rawEnd;return {start:ambiguous?rawStart+H:rawStart,end:rawEnd,level:levels[r[2]],ambiguous}}).sort((a,b)=>a.start-b.start);
  for(let i=0;i<intervals.length;i++){const v=intervals[i];if(!Number.isFinite(v.start)||!Number.isFinite(v.end)||v.end<=v.start||!colors[v.level])throw new Error("An alert interval is malformed.");if(i&&v.start<intervals[i-1].end)throw new Error("Overlapping source intervals require review.")}
  const total=intervals.reduce((s,v)=>s+v.end-v.start,0),yellow=intervals.filter(v=>v.level==="yellow").length,red=intervals.filter(v=>v.level==="red").length,unknown=intervals.filter(v=>v.level==="unknown").length;
  document.getElementById("summary").textContent="1 October–12 December 2026 · Kyiv City · "+intervals.length+" alerts · "+dur(total)+" under alert · 72 days and a morning";
