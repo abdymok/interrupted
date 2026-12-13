@@ -2,7 +2,7 @@
 
 ## Scope
 
-The project began keeping its own air-alert record on **10 October 2026**, when alerts had become a persistent interruption to daily life. The score covers Kyiv City from that date through 31 December. It does not claim to reconstruct a complete project record for 1–9 October.
+The project began keeping its own air-alert record on **10 October 2026**, when alerts had become a persistent interruption to daily life. The calendar covers Kyiv City from that date through 31 December. It does not claim to reconstruct a complete project record for 1–9 October.
 
 Kyiv City only is included. Kyiv Oblast and nationwide alerts are excluded. Cross-midnight intervals continue across the day rows but count once. The 25 October clock change is retained in the local-date presentation; the source event order is used where timestamps do not carry an explicit UTC offset.
 
@@ -21,7 +21,7 @@ These sources have different coverage, update schedules and counting conventions
 
 ## Current working snapshot
 
-The score and compact interval file have now been filtered to the agreed project start of **10 October 2026**. This working snapshot contains **404 intervals** from the supplied Kyiv Digital archive through **12 December 2026 at 11:35:51 Kyiv time**. The endpoint-derived total is **13 days, 14 hours, 35 minutes and 9 seconds**. This is a source-specific working figure, not the final reconciled project count or duration.
+The calendar and compact interval file have been filtered to the agreed project start of **10 October 2026**. This working snapshot contains **404 intervals** from the supplied Kyiv Digital archive through **12 December 2026 at 11:35:51 Kyiv time**. The endpoint-derived total is **13 days, 14 hours, 35 minutes and 9 seconds**. This is a source-specific working figure, not the final reconciled project count or duration.
 
 The earlier, unfiltered Kyiv Digital snapshot contained 475 intervals from 1 October through the same cutoff. Filtering out the 71 intervals that began before 10 October leaves 404. The earlier 475-interval total and its 16-day, 1-hour, 2-minute, 44-second duration must not be presented as the project's figures.
 
@@ -41,4 +41,4 @@ Kyiv's clocks moved back on 25 October, repeating the local 03:00 hour. The Kyiv
 
 ## Status
 
-This is a working branch, not a publication. The score now reflects the correct project start and a clearly labelled Kyiv Digital snapshot, but it remains provisional pending comparison with the project's contemporaneous notes, alerts.in.ua and KCSA records. No merge or deployment has been made.
+This is a working branch, not a publication. The calendar reflects the agreed project start and a clearly labelled Kyiv Digital snapshot, but it remains provisional pending comparison with the project's contemporaneous notes, alerts.in.ua and KCSA records. No merge or deployment has been made.
