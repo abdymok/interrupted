@@ -49,8 +49,16 @@ Where sources split or merge an event differently, retain the best-supported int
 
 ## 25 October clock change
 
-Kyiv's clocks moved back on 25 October, repeating the local 03:00 hour. The Kyiv Digital archive stores local wall-clock timestamps without UTC offsets. Its sequence contains intervals at 03:06–03:26 and 03:38–04:04 on that date, but the raw timestamps alone do not identify which occurrence of 03:00 each belongs to. Preserve the source times and event order. Do not invent UTC offsets or claim that the score resolves the repeated hour. The limitation is recorded in [the exception ledger](data/exceptions.csv).
+Kyiv's clocks moved back on 25 October, repeating the local 03:00 hour. The archive stores local wall-clock timestamps without UTC offsets. In the supplied history sequence, the 03:06–03:20 interval precedes the rollback and the 03:38–04:04 interval follows it. The graphic places those two intervals in the first and second 03:00 hours respectively, preserving their source order and original displayed times. This is a limited disambiguation of those two records, not a general conversion of the archive's timestamps to UTC. The limitation is recorded in [the exception ledger](data/exceptions.csv).
 
 ## Status
 
 This is a working branch, not a publication. The calendar reflects the agreed project start and a clearly labelled Kyiv Digital snapshot, but it remains provisional pending comparison with the project's contemporaneous notes, alerts.in.ua and KCSA records. No merge or deployment has been made.
+
+
+## Supplied source-file fingerprints
+
+- `airAlert.json`: `4b5e16a605d1eed130ad85fbfd426f9f109e3696325f26caa87083cc436c0326`
+- `airAlertHistory.json`: `ffa276ed13a2971096676562a902dcd29208de615f6c9932025c9f8cb897ef09`
+
+These hashes identify the two resource files in the supplied 13 December 2026 Kyiv City Open Data archive. The homepage consumes the compact derived interval snapshot, not a browser-side request to the portal.
