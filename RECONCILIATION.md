@@ -27,14 +27,16 @@ Where the sources differ slightly in start/end times, split/continuous represent
 
 The live alerts.in.ua history API has a rolling historical window, so it cannot by itself recover the whole October–December period once older dates fall outside that window. Preserve snapshots and contemporaneous notes for earlier periods. Do not imply that a later API request can reconstruct data it no longer serves.
 
-## Earlier exploratory Kyiv Digital snapshot
+## Current working snapshot
 
-An earlier working version of the score used a Kyiv Digital archive beginning on 1 October. It contained 475 intervals through 12 December 2026 at 11:35:51 and summed their displayed endpoints to 16 days, 1 hour, 2 minutes and 44 seconds. Those figures belong to that source snapshot and its wider date range. They are not the count or duration for the project's 10 October start and must not be used as the final score totals.
+The score and compact interval file are now filtered to the agreed 10 October start. The supplied Kyiv Digital archive yields **404 intervals** through **12 December 2026 at 11:35:51 Kyiv time**, with an endpoint-derived duration of **13 days, 14 hours, 35 minutes and 9 seconds**. These are provisional figures from one source snapshot, not the final reconciled count or duration.
 
-The earlier comparison work found small aggregate and interval differences among the public datasets. Those are expected given source coverage, update timing and counting conventions. The project will flag material differences, not turn every minor variation into a separate investigation.
+The earlier 475-interval snapshot began on 1 October and included 71 intervals before the project's start. It is retained here only as a record of the exploratory stage. Its total must not be used as the project's measure.
 
 ## Publication standard
 
-The published score should state its coverage dates, Kyiv City scope, source acknowledgements and measurement cutoff. Its count and duration must be calculated from the final interval set for 10 October–31 December. The graphic remains provisional until that data update is complete.
+The published score should state its coverage dates, Kyiv City scope, source acknowledgements and measurement cutoff. Its final count and duration must be calculated from the validated interval set for 10 October–31 December. The present graphic is a working visualisation of the filtered Kyiv Digital snapshot and remains provisional pending comparison with contemporaneous notes, alerts.in.ua and KCSA records.
 
 No source series is treated as infallible. No source series is silently blended into another. The purpose is a clear, honest and auditable record.
+
+No merge or deployment has been made.
