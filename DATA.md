@@ -23,11 +23,13 @@ The 450 intervals in `airAlert.json` all match the paired start/end transitions 
 
 ## Comparison with the ukraine@war tracker
 
-The first comparison has been corrected. The 468-event tracker total is cumulative from the October 1 baseline in the method audit, despite the dashboard caption currently saying “since Oct. 10”. See [the first reconciliation pass](RECONCILIATION.md).
+The first comparison is an aggregate comparison only. Kyiv Digital records **475 intervals** and **16 days, 1 hour, 2 minutes and 44 seconds** from October 1 through December 12, 11:35:51. The ukraine@war Method page records **468 completed intervals** and **15 days, 13 hours, 0 minutes and 53 seconds** through the December 12, 11:35 all-clear. The arithmetic difference is **7 intervals** and **12 hours, 1 minute and 51 seconds**.
 
-For October 1–December 12, Kyiv Digital records **475 intervals** and **16 days, 1 hour, 2 minutes and 44 seconds** under alert. The ukraine@war method page records **468 completed intervals** and **15 days, 13 hours, 0 minutes and 53 seconds** through the December 12, 11:35 all-clear. On the method audit's October 1 start, the difference is **7 intervals** and **12 hours, 1 minute and 51 seconds**. The tracker caption's stated October 10 start must be checked before publication.
+The start-date scope of the 468 tracker total is not yet settled. The live chronology labels the count “completed since Oct. 10”, and the Method page says the air-alert series begins on October 10, when the dashboard was first published. The same Method page's historical notes describe an October 1–31 working baseline of 217 alerts and then add 251 alerts to reach 468. The relationship between the dashboard launch date and this retrospective monthly baseline is not explained. Do not claim that the two totals are demonstrably like-for-like until dated October snapshots or a clear scope statement resolve this.
 
-The method page's November 5–December 4 table is a historical audit snapshot with incremental rows, not a complete daily export. Its values are preserved for reference in [the tracker audit-table snapshot](data/tracker-audit-table-snapshot-nov05-dec04.csv), but they cannot be summed as daily totals or treated as a valid 30-day count comparison. See [RECONCILIATION.md](RECONCILIATION.md). Keep both records separate.
+The live chronology dashboard currently displays 467 alerts and 15 days, 11 hours, 46 minutes and 53 seconds through December 11, 22:07. The Method page's later December 13 update adds the December 12, 10:21–11:35 interval and reaches 468. The public chronology page has not yet incorporated that update.
+
+The method page's November 5–December 4 table is a historical audit snapshot with incremental rows, not a complete daily export. Its values are preserved in [the tracker audit-table snapshot](data/tracker-audit-table-snapshot-nov05-dec04.csv), but they cannot be summed as daily totals or treated as a valid 30-day count comparison. See [the reconciliation status](RECONCILIATION.md) and [the exception ledger](data/exceptions.csv). Keep both source series separate.
 
 ## Clock change and duration method
 
