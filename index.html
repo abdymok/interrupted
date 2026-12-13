@@ -19,6 +19,9 @@ footer a:hover{color:var(--ink);border-color:var(--ink)}
 #message{width:min(100% - 32px,1100px);margin:18px auto 0;color:var(--muted);font:12px/1.5 Arial,sans-serif;text-align:center}
 @media(max-width:600px){main{padding:14px 0 18px}#art{max-height:none}footer{font-size:9px}}
 @media(prefers-reduced-motion:no-preference){.mark{transition:opacity .18s ease}}
+#field .mark{cursor:pointer;outline:none}
+#field .mark:hover{stroke:#171514;stroke-width:1.5}
+#field .mark:focus{stroke:#171514;stroke-width:2}
 </style>
 </head>
 <body>
@@ -75,6 +78,15 @@ function makeDays(){
  return days;
 }
 function overlap(a,b,c,d){return Math.max(0,Math.min(b,d)-Math.max(a,c))}
+const clickTime=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Kyiv",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+function describeSlot(s){
+ const start=clickTime.format(new Date(s.start)),end=clickTime.format(new Date(s.end));
+ const minutes=Math.round(s.red/60000),unknownMinutes=Math.round(s.unknown/60000);
+ let detail=minutes===0?"No recorded air-alert time":minutes>=60?Math.floor(minutes/60)+" h "+(minutes%60)+" min under air alert":minutes+" min under air alert";
+ if(unknownMinutes>0)detail+=" · "+(unknownMinutes>=60?Math.floor(unknownMinutes/60)+" h "+(unknownMinutes%60)+" min":unknownMinutes+" min")+" not covered by this snapshot";
+ message.hidden=false;
+ message.textContent=start+" – "+end+" · "+detail;
+}
 function draw(days,intervals){
  const NS="http://www.w3.org/2000/svg",cell=14,step=18,left=(1600-days.length*step)/2,top=48;
  const dayTotals=[];
@@ -90,12 +102,12 @@ function draw(days,intervals){
    const x=left+di*step,y=top+si*step;
    const base=document.createElementNS(NS,"rect");
    base.setAttribute("x",x);base.setAttribute("y",y);base.setAttribute("width",cell);base.setAttribute("height",cell);
-   base.setAttribute("fill","#e9e5df");base.setAttribute("class","mark");field.appendChild(base);
+   base.setAttribute("fill","#e9e5df");base.setAttribute("class","mark");base.setAttribute("role","button");base.setAttribute("tabindex","0");base.setAttribute("aria-label",clickTime.format(new Date(s.start))+" to "+clickTime.format(new Date(s.end))+". "+Math.round(s.red/60000)+" minutes under air alert.");base.addEventListener("click",()=>describeSlot(s));base.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();describeSlot(s)}});field.appendChild(base);
    if(s.red>0){
-    const r=document.createElementNS(NS,"rect");r.setAttribute("x",x);r.setAttribute("y",y);r.setAttribute("width",cell*s.red/hour);r.setAttribute("height",cell);r.setAttribute("fill","#b9272e");field.appendChild(r);
+    const r=document.createElementNS(NS,"rect");r.setAttribute("x",x);r.setAttribute("y",y);r.setAttribute("width",cell*s.red/hour);r.setAttribute("height",cell);r.setAttribute("fill","#b9272e");r.setAttribute("pointer-events","none");field.appendChild(r);
    }
    if(s.unknown>0){
-    const u=document.createElementNS(NS,"rect");u.setAttribute("x",x+cell*(observedMs/hour));u.setAttribute("y",y);u.setAttribute("width",cell*s.unknown/hour);u.setAttribute("height",cell);u.setAttribute("fill","url(#unreported)");field.appendChild(u);
+    const u=document.createElementNS(NS,"rect");u.setAttribute("x",x+cell*(observedMs/hour));u.setAttribute("y",y);u.setAttribute("width",cell*s.unknown/hour);u.setAttribute("height",cell);u.setAttribute("fill","url(#unreported)");u.setAttribute("pointer-events","none");field.appendChild(u);
    }
   });
   d.alertMs=total;dayTotals.push({index:di,total});
