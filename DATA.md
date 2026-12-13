@@ -21,13 +21,13 @@ The combined Kyiv Digital snapshot contains 475 intervals: 224 beginning in Octo
 
 The 450 intervals in `airAlert.json` all match the paired start/end transitions in `airAlertHistory.json`. The history resource supplies 25 later intervals not present in the weekly chronology file. These are two resources from the same Kyiv Digital platform, not independent sources.
 
-## Important discrepancy with the ukraine@war tracker
+## Comparison with the ukraine@war tracker
 
-For a like-for-like period beginning 10 October and ending 12 December at 11:35:51, the Kyiv Digital history yields **404 intervals** and **13 days, 14 hours, 35 minutes and 9 seconds** under alert.
+The first comparison has been corrected. The 468-event tracker total is cumulative from the October 1 baseline in the method audit, despite the dashboard caption currently saying “since Oct. 10”. See [the first reconciliation pass](RECONCILIATION.md).
 
-The ukraine@war chronology dashboard records **468 completed intervals** and **15 days, 13 hours, 0 minutes and 53 seconds** through the 12 December, 11:35 all-clear. The difference is **64 intervals** and **1 day, 22 hours, 25 minutes and 44 seconds**.
+For October 1–December 12, Kyiv Digital records **475 intervals** and **16 days, 1 hour, 2 minutes and 44 seconds** under alert. The ukraine@war method page records **468 completed intervals** and **15 days, 13 hours, 0 minutes and 53 seconds** through the December 12, 11:35 all-clear. On the method audit's October 1 start, the difference is **7 intervals** and **12 hours, 1 minute and 51 seconds**. The tracker caption's stated October 10 start must be checked before publication.
 
-This is substantial and unresolved. The dashboard is a separate compiler/tracker reconciliation using alerts.in.ua and source-reported durations in some cases. The two totals must remain separate until the interval-level differences are reconciled. This score currently visualizes the Kyiv Digital record, not the ukraine@war dashboard total.
+A first daily comparison for November 5–December 4 finds 182 tracker intervals against 186 Kyiv Digital intervals. The detailed daily crosswalk and its limitations are in [RECONCILIATION.md](RECONCILIATION.md) and [the CSV](data/tracker-crosswalk-nov05-dec04.csv). The discrepancy is not yet reconciled event by event. Keep both records separate.
 
 ## Clock change and duration method
 
