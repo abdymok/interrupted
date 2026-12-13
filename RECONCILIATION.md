@@ -43,6 +43,14 @@ The Method page states that the October 1–31 working baseline was **217 alerts
 
 The separate Kyiv Digital archive used for this score contains 224 October intervals with endpoint-derived duration of **194 hours, 53 minutes and 23 seconds**. The apparent duration difference depends on which Kyiv Digital duration representation is used: the Method page cites a 196-hour API aggregate, while this score sums individual interval endpoints. These are not interchangeable duration measures. Retain all three figures with their source/method labels.
 
+## Additional external comparator: Air Alert Stat
+
+A further public dataset is available from [Air Alert Stat's Kyiv October 2026 archive](https://air-alert-stat.com/en/stats/kyiv/2026-10) and its [open daily CSV](https://air-alert-stat.com/open-data/kyiv-city-daily.csv). Its October page reports **226 alerts** and **196 hours, 28 minutes**. It publishes daily counts and durations and says it combines Kyiv Digital open data with alerts.in.ua from 16 September 2026, merging overlapping reports of the same alert.
+
+This is useful as a third reconciliation series, but it is not an independent primary source: it reuses the same Kyiv Digital data and adds alerts.in.ua as an additional source. Its October total is two alerts above the Kyiv Digital 224-interval archive and nine above the ukraine@war 217-alert October working baseline. Its duration (196h28m) is also distinct from the 194h53m23s endpoint sum in this score and the approximately 184h23m tracker working duration. Do not blend these values. The 226 count suggests that source merging or inclusion rules may add events beyond the Kyiv Digital file, but the public monthly page alone does not identify which two events differ.
+
+The CSV's daily schema is `date, alert_count, alert_seconds, alert_hours`. It is a valuable lead for a daily count/duration crosswalk, but it is not an interval-level event export. Its methodology defines count by interval start date and duration by the union of alert time split at midnight. Those rules differ from a simple sum of completed intervals and must be kept in view when comparing daily durations.
+
 ## December cutoff and current publication lag
 
 The live chronology dashboard currently displays 467 alerts and 15 days, 11 hours, 46 minutes and 53 seconds through December 11 at 22:07. The Method page contains a later December 13, 01:49 update adding the December 12 interval from 10:21 to 11:35, reported as 1 hour 14 minutes. That produces 468 alerts and 15 days, 13 hours, 0 minutes and 53 seconds. The Method page and live chronology dashboard are therefore at different cutoffs. The 468 figure should not be described as the current visible dashboard figure until the chronology page is updated.
