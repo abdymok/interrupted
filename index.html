@@ -138,14 +138,14 @@ function draw(days,intervals){
  });
  for(let i=7;i<days.length;i+=7){
   const line=document.createElementNS(NS,"path");const x=left+i*step-2;
-  line.setAttribute("d","M"+x+" "+(top-12)+"v"+(24*step+28));line.setAttribute("stroke","#cfc9c2");line.setAttribute("stroke-width","1");line.setAttribute("opacity",".65");field.appendChild(line);
+  line.setAttribute("d","M"+x+" "+(top-12)+"v"+(25*step+28));line.setAttribute("stroke","#cfc9c2");line.setAttribute("stroke-width","1");line.setAttribute("opacity",".65");field.appendChild(line);
  }
  const densest=dayTotals.filter(x=>x.total>0).sort((a,b)=>b.total-a.total).slice(0,2);
  densest.forEach((d,i)=>{
   const x=left+d.index*step+cell/2;
   const slots=days[d.index].slots.filter(s=>s.red>0);
   if(!slots.length)return;
-  const y=top+(slots[Math.floor(slots.length/2)].hour)*step+cell/2;
+  const y=top+(Math.floor(days[d.index].slots.indexOf(slots[Math.floor(slots.length/2)])))*step+cell/2;
   const e=document.createElementNS(NS,"ellipse");
   e.setAttribute("cx",x);e.setAttribute("cy",y);e.setAttribute("rx",i===0?24:17);e.setAttribute("ry",i===0?11:8);
   e.setAttribute("fill",i===0?"#77171d":"#231d1b");e.setAttribute("opacity",i===0?".24":".17");e.setAttribute("filter","url(#smear)");smudges.appendChild(e);
