@@ -25,6 +25,8 @@ The score and compact interval file have now been filtered to the agreed project
 
 The earlier, unfiltered Kyiv Digital snapshot contained 475 intervals from 1 October through the same cutoff. Filtering out the 71 intervals that began before 10 October leaves 404. The earlier 475-interval total and its 16-day, 1-hour, 2-minute, 44-second duration must not be presented as the project's figures.
 
+Basic structural checks on the filtered set find 11 intervals crossing midnight and no overlapping intervals. Twenty-five history-derived intervals have no matching airAlert UID and remain explicitly marked as such in the compact file.
+
 The Kyiv Digital archive included airAlert.json and airAlertHistory.json. The latter has an XML payload despite its .json filename. Its outer event items use state 1 for alert start and 0 for alert end, with a created_at timestamp. Nested cause labels are not separate events. The original archive and source-file hashes are retained in the working research notes.
 
 ## Counting and duration
