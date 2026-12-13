@@ -14,17 +14,21 @@ The ukraine@war method page records **468 completed intervals** and **15 days, 1
 
 The last source interval ends at 11:35:51; the tracker reports its all-clear at 11:35 and rounds the interval to 1 hour 14 minutes. The exact cutoffs therefore differ by 51 seconds.
 
+The October 31 method-audit baseline is **217 tracker intervals** and approximately **184 hours, 23 minutes**. Kyiv Digital has **224 intervals** and **194 hours, 53 minutes, 23 seconds** in October. The October count gap is therefore 7 intervals, and the duration gap is approximately 10 hours, 30 minutes. From November 1 through December 12, both cumulative records add 251 intervals (468−217 for the tracker; 475−224 for Kyiv Digital). The total seven-event difference is therefore already present at the October 31 baseline, although daily differences later in the period offset one another.
+
+Using 184:23:00 as the rounded October tracker duration for an indicative decomposition, the remaining-period durations are 188:37:53 for the tracker and 190:09:21 for Kyiv Digital, a further difference of 1:31:28. This is approximate because the October tracker baseline is stated in rounded hours and minutes.
+
 ## What the first daily crosswalk establishes
 
 The method page's “Recent interval reconciliation” table gives daily tracker counts and source-reported minutes for 5 November–4 December. Those 30 daily rows sum to **182 intervals** and **7,448 reported minutes**.
 
 The Kyiv Digital history has **186 intervals** and **7,806.18 minutes** over the same start-date window. This daily table is not an interval-by-interval export, so the comparison is diagnostic rather than a final event match.
 
-- On 26 of the 30 dates, the daily counts match.
+- On 28 of the 30 dates, the daily counts match.
 - On 30 November, the tracker table gives 2 intervals and 133 minutes. Kyiv Digital has 3 intervals and 282 minutes.
 - On 4 December, the tracker table gives 1 interval and 40 minutes. Kyiv Digital has 4 intervals and 178 minutes.
 - Those two dates account for all four count differences in this 30-day slice.
-- On the other 28 dates, counts match, but durations still differ because the tracker uses source-reported rounded minutes and, in some cases, a different source or interval interpretation.
+- Across the 30 dates, tracker source-reported durations total 7,448 minutes. Kyiv Digital local endpoint differences total 7,806 minutes and 11 seconds. The tracker total is 358 minutes and 11 seconds lower. This includes both rounding differences and the two large daily divergences.
 
 See [the daily crosswalk CSV](data/tracker-crosswalk-nov05-dec04.csv). Positive duration differences in that file mean the tracker total is longer; negative values mean Kyiv Digital is longer.
 
@@ -38,7 +42,7 @@ The method audit explicitly documents several types of divergence:
 4. **History refresh/cutoff differences.** The official Kyiv Digital public history was sometimes behind tracker updates. Intervals were added from tracker evidence and later checked against the official history.
 5. **Unresolved older events.** The method says older intervals with unresolved boundaries or uncertain duration are excluded rather than estimated.
 
-These are documented practices, not a full explanation of the seven-event / 12-hour difference.
+These are documented practices, not a complete event-by-event explanation of the remaining-period duration difference. The seven-event count gap is localized to the October 31 cumulative baseline; the November 1–December 12 cumulative count additions are equal, although daily differences within that later period offset one another.
 
 ## Current conclusion
 
