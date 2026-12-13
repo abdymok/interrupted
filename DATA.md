@@ -2,9 +2,9 @@
 
 ## Scope
 
-The project began keeping its own air-alert record on **10 October 2026**, when alerts had become a persistent interruption to daily life. The score covers Kyiv City from that date through 31 December 2026. It does not claim to reconstruct a complete project record for 1–9 October.
+The project began keeping its own air-alert record on **10 October 2026**, when alerts had become a persistent interruption to daily life. The score covers Kyiv City from that date through 31 December. It does not claim to reconstruct a complete project record for 1–9 October.
 
-Kyiv City only is included. Kyiv Oblast and nationwide alerts are excluded. Cross-midnight intervals continue across the day rows but count once. The 25 October clock change is handled using Europe/Kyiv local time and the source's event order where timestamps do not carry an explicit UTC offset.
+Kyiv City only is included. Kyiv Oblast and nationwide alerts are excluded. Cross-midnight intervals continue across the day rows but count once. The 25 October clock change is retained in the local-date presentation; the source event order is used where timestamps do not carry an explicit UTC offset.
 
 ## Sources and credit
 
@@ -19,20 +19,20 @@ The project also credits its own contemporaneous record-keeping. Its notes and s
 
 These sources have different coverage, update schedules and counting conventions. Their totals need not match exactly. The aim is a faithful, traceable account, not artificial agreement.
 
-## Current working data snapshot
+## Current working snapshot
 
-The current data/intervals.json and score.svg were initially assembled from the Kyiv Digital archive supplied for the project. That exploratory snapshot begins on 1 October and therefore does **not** define the project's coverage period. It must be filtered/rebuilt from 10 October and checked against the agreed sources before the score is treated as the measured project record.
+The score and compact interval file have now been filtered to the agreed project start of **10 October 2026**. This working snapshot contains **404 intervals** from the supplied Kyiv Digital archive through **12 December 2026 at 11:35:51 Kyiv time**. The endpoint-derived total is **13 days, 14 hours, 35 minutes and 9 seconds**. This is a source-specific working figure, not the final reconciled project count or duration.
 
-The earlier Kyiv Digital snapshot contained 475 intervals through 12 December 2026 at 11:35:51, with an endpoint-derived duration of 16 days, 1 hour, 2 minutes and 44 seconds. Those figures describe that source snapshot only. They are not the project's final count or duration and should not be presented as such.
+The earlier, unfiltered Kyiv Digital snapshot contained 475 intervals from 1 October through the same cutoff. Filtering out the 71 intervals that began before 10 October leaves 404. The earlier 475-interval total and its 16-day, 1-hour, 2-minute, 44-second duration must not be presented as the project's figures.
 
 The Kyiv Digital archive included airAlert.json and airAlertHistory.json. The latter has an XML payload despite its .json filename. Its outer event items use state 1 for alert start and 0 for alert end, with a created_at timestamp. Nested cause labels are not separate events. The original archive and source-file hashes are retained in the working research notes.
 
 ## Counting and duration
 
-Use exact start and end times where the source provides them. Count a continuous alert once even if it crosses midnight. Where sources split or merge an event differently, retain the source representation used for the score and note only material differences. Do not spend time resolving immaterial one-minute variations.
+Use exact start and end times where the source provides them. Count a continuous alert once even if it crosses midnight. For daily visualisation, divide the display at local midnight without counting a cross-midnight event twice. Use the actual elapsed duration represented by the source timestamps.
 
-Use the alert interval's actual elapsed duration. For daily visualisation, divide the display at local midnight without counting a cross-midnight event twice. State clearly which source and cutoff support any published aggregate.
+Where sources split or merge an event differently, retain the best-supported interval and note only material differences. Do not spend time resolving immaterial one-minute variations. State clearly which source and cutoff support any published aggregate.
 
 ## Status
 
-This is a working branch, not a publication. The current graphic and interval file remain provisional until the 10 October start and the source hierarchy above are reflected in the data. No merge or deployment has been made.
+This is a working branch, not a publication. The score now reflects the correct project start and a clearly labelled Kyiv Digital snapshot, but it remains provisional pending comparison with the project's contemporaneous notes, alerts.in.ua and KCSA records. No merge or deployment has been made.
