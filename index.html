@@ -93,7 +93,6 @@ function draw(days,intervals){
  }
  days.forEach((day,di)=>{
   const y=4+di*rowH;
-  add("text",{x:pad,y:y+9,fill:"#aaa49b","font-family":"Arial,sans-serif","font-size":9,"letter-spacing":".02em"},field).textContent=dayFmt.format(new Date(day.start)).toUpperCase();
   day.slots.forEach((slot,si)=>{
    const x=pad+si*cellW,cy=y;
    const base=add("rect",{x,y:cy,width:cellW,height:cellH,fill:"#000",stroke:"#282828","stroke-width":".55",class:"hour",role:"button",tabindex:"0"});
