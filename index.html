@@ -40,7 +40,7 @@ footer a:hover{color:var(--ink);border-color:var(--ink)}
 </main>
 <footer>
 <span>10 OCT — 12 DEC 2026 · KYIV CITY</span>
-<span>Source: <a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75">Kyiv City Open Data Portal · airAlert.json</a></span>
+<span><a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75">Kyiv City Open Data Portal · airAlert.json · updated 7 Dec 2026</a></span>
 </footer>
 <script>
 (async function(){
@@ -159,10 +159,9 @@ try{
  const intervals=mergeIntervals(extractIntervals(json));
  if(!intervals.length)throw new Error("The downloaded JSON did not expose recognizable Kyiv alert start/end fields.");
  const days=makeDays();const slots=draw(days,intervals);
- const hours=days.reduce((n,d)=>n+d.slots.reduce((m,s)=>m+s.red,0),0)/hour;
- message.textContent=slots+" hourly marks · "+Math.round(hours*10)/10+" hours under alert in the published record. Hatched time is beyond the portal's 7 December 2026 update.";
+ message.hidden=true;
 }catch(error){
- message.textContent="The official JSON could not be read here. "+error.message+" Open the source file directly.";
+ message.hidden=false;message.textContent="The official JSON could not be read here. "+error.message+" Open the source file directly.";
  const a=document.createElement("a");a.href=sourceUrl;a.textContent="Open airAlert.json";a.style.color="inherit";a.style.marginLeft="6px";message.appendChild(a);
 }
 })();
