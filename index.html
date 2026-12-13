@@ -75,8 +75,12 @@ function makeDays(){
 }
 function draw(days,intervals){
  field.replaceChildren();
- const w=Math.max(1,art.clientWidth||window.innerWidth),pad=5,rowGap=2;
+ const w=Math.max(1,art.clientWidth||window.innerWidth),pad=5;
  const maxHours=25,cellW=(w-pad*2)/maxHours,cellH=3;
+ const method=document.getElementById("method"),footer=document.querySelector("footer");
+ const reserved=method.offsetHeight+footer.offsetHeight+30;
+ const available=Math.max(days.length*cellH,window.innerHeight-art.getBoundingClientRect().top-reserved);
+ const rowGap=Math.max(0,(available-8)/days.length-cellH);
  const rowH=cellH+rowGap,svgH=days.length*rowH+8;
  art.setAttribute("viewBox",`0 0 ${w} ${svgH}`);art.setAttribute("height",svgH);
  const ns="http://www.w3.org/2000/svg";
