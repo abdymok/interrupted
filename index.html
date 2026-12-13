@@ -16,7 +16,7 @@ h1{margin:0;font:normal clamp(21px,3vw,30px)/1.1 Georgia,serif;letter-spacing:.0
 .dek{margin:5px 0 0;color:var(--muted);font:12px/1.5 Arial,sans-serif}
 #summary{margin:9px 0 0;color:var(--muted);font:11px/1.5 Arial,sans-serif}
 main{width:100%;padding:8px 12px 28px}
-section{margin:0 auto 30px;max-width:1500px}
+section{margin:0 auto 30px;max-width:1100px}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 7px}
 h2{margin:0;font:normal 16px/1.3 Georgia,serif}
 .section-note{color:var(--muted);font:10px/1.4 Arial,sans-serif}
@@ -25,13 +25,15 @@ svg text{fill:var(--muted);font-family:Arial,sans-serif}
 #days .alert,#nights .alert{cursor:pointer;outline:none}
 #days .alert:focus,#nights .alert:focus{stroke:#fff;stroke-width:1.5}
 #days .alert:hover,#nights .alert:hover{stroke:#fff;stroke-width:1}
-#message{position:sticky;bottom:8px;z-index:2;max-width:calc(100% - 24px);margin:0 auto 10px;padding:8px 11px;background:#111;color:#eee;border:1px solid #444;font:11px/1.5 Arial,sans-serif}
+#message{position:sticky;bottom:8px;z-index:2;max-width:calc(100% - 24px);max-height:35vh;overflow:auto;white-space:pre-line;margin:0 auto 10px;padding:8px 11px;background:#111;color:#eee;border:1px solid #444;font:11px/1.5 Arial,sans-serif}
 #message[hidden]{display:none}
 #night-finding{margin:12px 0 0;padding:10px 0 0;border-top:1px solid #555;color:var(--ink);font:14px/1.5 Georgia,serif}
 .method{max-width:1100px;margin:20px auto 0;padding:0 4px;color:#8f8a82;font:10px/1.55 Arial,sans-serif}
 footer{padding:12px 18px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#000;color:var(--muted);font:10px/1.5 Arial,sans-serif}
 footer a{color:inherit;text-decoration:none;border-bottom:1px solid #555}
 .key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:7px;color:#e2ded4;font:10px/1.5 Arial,sans-serif}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .swatch{width:9px;height:9px;display:inline-block;flex:none}
 @media(max-width:600px){header{padding:13px 9px 9px}main{padding:5px 5px 20px}.section-head{align-items:flex-start;flex-direction:column;gap:2px}h2{font-size:14px}.section-note{font-size:9px}.method{padding:0 3px}footer{padding:10px 9px 14px;font-size:9px}.key{gap:8px}}
@@ -42,6 +44,7 @@ footer a{color:inherit;text-decoration:none;border-bottom:1px solid #555}
 <h1>Kyiv, Interrupted</h1>
 <p class="dek">The Sound of the Sirens</p>
 <p id="summary">1 October–12 December 2026 · Kyiv City · loading the interval record…</p>
+<div class="legend" aria-label="Colour key"><span><i class="swatch" style="background:#d7b64a"></i>Yellow: drone danger</span><span><i class="swatch" style="background:#b9272e"></i>Red: missile, ballistic or mass-drone threat</span><span><i class="swatch" style="background:#000;border:1px solid #e2ded4"></i>Level not recorded</span></div>
 </header>
 <main>
 <section aria-labelledby="example-title">
@@ -57,15 +60,10 @@ footer a{color:inherit;text-decoration:none;border-bottom:1px solid #555}
 <p id="night-finding">Calculating uninterrupted stretches from the same interval record…</p>
 <svg id="nights" role="group" aria-label="Seventy-two night timelines showing air alerts between 23:00 and 07:00" xmlns="http://www.w3.org/2000/svg"></svg>
 </section>
-<p class="method">The pale line represents the passage of time. Alert segments interrupt it at their recorded start and end times. Yellow and red distinguish the recorded alert levels. Hollow segments indicate an alert whose level was not recorded. The source stores local timestamps without UTC offsets. The repeated 03:00 hour on 25 October is retained in event order, so that calendar day occupies 25 elapsed hours and the night spanning the clock change occupies nine.</p>
+<p class="method">The pale line represents the passage of time. Alert segments interrupt it at their recorded start and end times. Yellow marks drone danger. Red marks missile, ballistic or mass-drone threat. Black segments with a pale outline mark alerts whose level was not recorded. The source stores local timestamps without UTC offsets. On 25 October, the 03:38–04:04 interval is interpreted as occurring in the second 03:00 hour, making it 26 minutes. The source does not resolve the repeated hour independently. The calendar day occupies 25 elapsed hours and the night spanning the clock change occupies nine. The final day ends at the archive cutoff, 11:35:51, not midnight.</p>
 </main>
 <p id="message" role="status" aria-live="polite" hidden></p>
 <footer>
-<span class="key" aria-label="Colour key">
-<span><i class="swatch" style="background:#d7b64a"></i>yellow-level alert</span>
-<span><i class="swatch" style="background:#b9272e"></i>red-level alert</span>
-<span><i class="swatch" style="background:#000;border:1px solid #e2ded4"></i>level not recorded</span>
-</span>
 <span><a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi">Source: Kyiv City Open Data Portal · archive through 12 Dec 2026, 11:35:51</a></span>
 </footer>
 <script>
