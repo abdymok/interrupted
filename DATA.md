@@ -27,7 +27,7 @@ The first comparison has been corrected. The 468-event tracker total is cumulati
 
 For October 1–December 12, Kyiv Digital records **475 intervals** and **16 days, 1 hour, 2 minutes and 44 seconds** under alert. The ukraine@war method page records **468 completed intervals** and **15 days, 13 hours, 0 minutes and 53 seconds** through the December 12, 11:35 all-clear. On the method audit's October 1 start, the difference is **7 intervals** and **12 hours, 1 minute and 51 seconds**. The tracker caption's stated October 10 start must be checked before publication.
 
-A first daily comparison for November 5–December 4 finds 182 tracker intervals against 186 Kyiv Digital intervals. The detailed daily crosswalk and its limitations are in [RECONCILIATION.md](RECONCILIATION.md) and [the preserved tracker audit-table snapshot](data/tracker-audit-table-snapshot-nov05-dec04.csv). The discrepancy is not yet reconciled event by event. Keep both records separate.
+The method page's November 5–December 4 table is a historical audit snapshot with incremental rows, not a complete daily export. Its values are preserved for reference in [the tracker audit-table snapshot](data/tracker-audit-table-snapshot-nov05-dec04.csv), but they cannot be summed as daily totals or treated as a valid 30-day count comparison. See [RECONCILIATION.md](RECONCILIATION.md). Keep both records separate.
 
 ## Clock change and duration method
 
