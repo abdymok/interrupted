@@ -25,6 +25,7 @@ svg text{fill:var(--muted);font-family:Arial,sans-serif}
 #days .alert,#nights .alert{cursor:pointer;outline:none}
 #days .alert:focus,#nights .alert:focus{stroke:#fff;stroke-width:1.5}
 #days .alert:hover,#nights .alert:hover{stroke:#fff;stroke-width:1}
+svg g[role="button"]:focus{filter:drop-shadow(0 0 2px #fff)}
 #message{position:sticky;bottom:8px;z-index:2;max-width:calc(100% - 24px);max-height:35vh;overflow:auto;white-space:pre-line;margin:0 auto 10px;padding:8px 11px;background:#111;color:#eee;border:1px solid #444;font:11px/1.5 Arial,sans-serif}
 #message[hidden]{display:none}
 #night-finding{margin:12px 0 0;padding:10px 0 0;border-top:1px solid #555;color:var(--ink);font:14px/1.5 Georgia,serif}
@@ -53,14 +54,14 @@ footer a{color:inherit;text-decoration:none;border-bottom:1px solid #555}
 </section>
 <section aria-labelledby="days-title">
 <div class="section-head"><h2 id="days-title">72 days and a morning</h2><span class="section-note">Each line is one local calendar day · 00:00–24:00</span></div>
-<svg id="days" role="group" aria-label="Seventy-three daily timelines showing the exact positions of Kyiv City air alerts" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="days" role="group" aria-label="Seventy-two full daily timelines and one partial day showing the exact positions of Kyiv City air alerts" xmlns="http://www.w3.org/2000/svg"></svg>
 </section>
 <section aria-labelledby="nights-title">
 <div class="section-head"><h2 id="nights-title">The broken night</h2><span class="section-note">23:00–07:00 · one row per night</span></div>
 <p id="night-finding">Calculating uninterrupted stretches from the same interval record…</p>
 <svg id="nights" role="group" aria-label="Seventy-two night timelines showing air alerts between 23:00 and 07:00" xmlns="http://www.w3.org/2000/svg"></svg>
 </section>
-<p class="method">The pale line represents the passage of time. Alert segments interrupt it at their recorded start and end times. Yellow marks drone danger. Red marks missile, ballistic or mass-drone threat. Black segments with a pale outline mark alerts whose level was not recorded. The source stores local timestamps without UTC offsets. On 25 October, the 03:38–04:04 interval is interpreted as occurring in the second 03:00 hour, making it 26 minutes. The source does not resolve the repeated hour independently. The calendar day occupies 25 elapsed hours and the night spanning the clock change occupies nine. The final day ends at the archive cutoff, 11:35:51, not midnight.</p>
+<p class="method">The pale line represents the passage of time. Alert segments interrupt it at their recorded start and end times. Yellow marks drone danger. Red marks missile, ballistic or mass-drone threat. Black segments with a pale outline mark alerts whose level was not recorded. A check of the state history found no direct alert-to-alert transitions during this period. The 450 intervals matched to the level resource retain their recorded colours, while 25 history-only intervals remain unclassified. The source stores local timestamps without UTC offsets. On 25 October, the 03:38–04:04 interval is interpreted as occurring in the second 03:00 hour, making it 26 minutes. The source does not resolve the repeated hour independently. The calendar day occupies 25 elapsed hours and the night spanning the clock change occupies nine. The final day ends at the archive cutoff, 11:35:51, not midnight.</p>
 </main>
 <p id="message" role="status" aria-live="polite" hidden></p>
 <footer>
