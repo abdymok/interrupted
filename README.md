@@ -2,14 +2,12 @@
 
 ## The Sound of the Sirens
 
-A measured score of Kyiv City air-alert interruptions, 10 October–31 December 2026.
+A data-driven calendar of Kyiv City air-alert intervals, 10 October–12 December 2026.
 
-The project began keeping its own record on 10 October, when air alerts had become a persistent interruption to daily life. The period runs through 31 December. The score is being built from the project's contemporaneous record and four complementary public sources.
+The calendar is generated from the compact interval dataset. Each red square represents one alert, placed on the date it began. Select a square to inspect its recorded start and end times. Cross-midnight alerts remain one event and appear on their starting date.
 
-The current graphic is a provisional working snapshot, filtered to the agreed 10 October start. It uses the supplied Kyiv Digital archive through 12 December 2026 at 11:35:51 Kyiv time. Its figures are not the final reconciled project totals.
-
-The project acknowledges [alerts.in.ua](https://alerts.in.ua/), the Kyiv City Military Administration (KCSA), [Kyiv Digital / Kyiv City open data](https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi) and [Air Alert Stat](https://air-alert-stat.com/en/), as well as its own contemporaneous record-keeping. These sources are complementary checks, not competing totals that must be made identical.
-
-See [the measured score](score.svg), [data and method](DATA.md), [the source note](RECONCILIATION.md) and the [compact interval data](data/intervals.json).
+The current view uses the supplied Kyiv Digital archive through 12 December 2026 at 11:35:51 Kyiv time. It contains 404 intervals: 379 with archive UIDs and 25 reconstructed from alert-history events. These are provisional source-specific figures, not the final reconciled project totals.
 
 Only Kyiv City is in scope. Kyiv Oblast and nationwide alerts are excluded.
+
+See the [calendar](index.html), [data and method](DATA.md), [source note](RECONCILIATION.md), [compact interval data](data/intervals.json) and [exception ledger](data/exceptions.csv). The earlier static score illustration is retained as [score.svg](score.svg).
