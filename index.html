@@ -11,13 +11,13 @@
 :root{color-scheme:light;--paper:#fff;--ink:#171514;--quiet:#e9e5df;--red:#b9272e;--muted:#77716b}
 html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
 body{font-family:Georgia,"Times New Roman",serif}
-main{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,3vw,44px) 0 22px}
-#art{width:100%;display:block;height:auto;max-height:calc(100vh - 90px);overflow:visible}
-footer{width:min(100% - 32px,1100px);margin:14px auto 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font:10px/1.5 Arial,sans-serif;letter-spacing:.035em}
+main{height:calc(100vh - 38px);height:calc(100svh - 38px);width:100%;padding:0;display:block;overflow:hidden}
+#art{width:100%;height:100%;display:block;overflow:visible}
+footer{height:38px;width:100%;margin:0;padding:5px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font:10px/1.35 Arial,sans-serif;letter-spacing:.035em}
 footer a{color:inherit;text-decoration:none;border-bottom:1px solid #c8c2bb}
 footer a:hover{color:var(--ink);border-color:var(--ink)}
 #message{width:min(100% - 32px,1100px);margin:18px auto 0;color:var(--muted);font:12px/1.5 Arial,sans-serif;text-align:center}
-@media(max-width:600px){main{padding:14px 0 18px}#art{max-height:none}footer{font-size:9px}}
+@media(max-width:600px){footer{height:38px;padding:4px 10px;font-size:9px;gap:4px}}
 @media(prefers-reduced-motion:no-preference){.mark{transition:opacity .18s ease}}
 #field .mark{cursor:pointer;outline:none}
 #field .mark:hover{stroke:#171514;stroke-width:1.5}
@@ -88,52 +88,57 @@ function describeSlot(s){
  message.textContent=start+" – "+end+" · "+detail;
 }
 function draw(days,intervals){
- const NS="http://www.w3.org/2000/svg",cell=14,step=18,left=(1600-days.length*step)/2,top=48;
- const dayTotals=[];
- days.forEach((d,di)=>{
-  let total=0;
-  d.slots.forEach((s,si)=>{
-   const observedEnd=Math.min(s.end,publishedThrough);
-   const observedMs=Math.max(0,observedEnd-s.start);
-   s.unknown=Math.max(0,s.end-Math.max(s.start,publishedThrough));
-   let red=0;
-   if(observedMs>0)for(const [a,b] of intervals)red+=overlap(s.start,observedEnd,a,b);
-   s.red=Math.min(observedMs,red);total+=s.red;
-   const x=left+di*step,y=top+si*step;
-   const base=document.createElementNS(NS,"rect");
-   base.setAttribute("x",x);base.setAttribute("y",y);base.setAttribute("width",cell);base.setAttribute("height",cell);
-   base.setAttribute("fill","#e9e5df");base.setAttribute("class","mark");base.setAttribute("role","button");base.setAttribute("tabindex","0");base.setAttribute("aria-label",clickTime.format(new Date(s.start))+" to "+clickTime.format(new Date(s.end))+". "+Math.round(s.red/60000)+" minutes under air alert.");base.addEventListener("click",()=>describeSlot(s));base.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();describeSlot(s)}});field.appendChild(base);
-   if(s.red>0){
-    const r=document.createElementNS(NS,"rect");r.setAttribute("x",x);r.setAttribute("y",y);r.setAttribute("width",cell*s.red/hour);r.setAttribute("height",cell);r.setAttribute("fill","#b9272e");r.setAttribute("pointer-events","none");field.appendChild(r);
-   }
-   if(s.unknown>0){
-    const u=document.createElementNS(NS,"rect");u.setAttribute("x",x+cell*(observedMs/hour));u.setAttribute("y",y);u.setAttribute("width",cell*s.unknown/hour);u.setAttribute("height",cell);u.setAttribute("fill","url(#unreported)");u.setAttribute("pointer-events","none");field.appendChild(u);
-   }
-  });
-  d.alertMs=total;dayTotals.push({index:di,total});
- });
- for(let i=7;i<days.length;i+=7){
-  const line=document.createElementNS(NS,"path");const x=left+i*step-2;
-  line.setAttribute("d","M"+x+" "+(top-12)+"v"+(25*step+28));line.setAttribute("stroke","#cfc9c2");line.setAttribute("stroke-width","1");line.setAttribute("opacity",".65");field.appendChild(line);
+ const NS="http://www.w3.org/2000/svg",art=document.getElementById("art");
+ field.replaceChildren();smudges.replaceChildren();
+ const slots=days.flatMap(d=>d.slots),w=Math.max(1,art.clientWidth),h=Math.max(1,art.clientHeight);
+ let best={size:0,cols:1,rows:slots.length,gap:1};
+ for(let cols=1;cols<=slots.length;cols++){
+  const rows=Math.ceil(slots.length/cols),gap=1;
+  const size=Math.min((w-32-gap*(cols-1))/cols,(h-28-gap*(rows-1))/rows);
+  if(size>best.size)best={size,cols,rows,gap};
  }
- const densest=dayTotals.filter(x=>x.total>0).sort((a,b)=>b.total-a.total).slice(0,2);
- densest.forEach((d,i)=>{
-  const x=left+d.index*step+cell/2;
-  const slots=days[d.index].slots.filter(s=>s.red>0);
-  if(!slots.length)return;
-  const y=top+(days[d.index].slots.indexOf(slots[Math.floor(slots.length/2)]))*step+cell/2;
-  const e=document.createElementNS(NS,"ellipse");
-  e.setAttribute("cx",x);e.setAttribute("cy",y);e.setAttribute("rx",i===0?24:17);e.setAttribute("ry",i===0?11:8);
-  e.setAttribute("fill",i===0?"#77171d":"#231d1b");e.setAttribute("opacity",i===0?".24":".17");e.setAttribute("filter","url(#smear)");smudges.appendChild(e);
+ const cell=best.size,step=cell+best.gap,gridW=best.cols*cell+(best.cols-1)*best.gap,gridH=best.rows*cell+(best.rows-1)*best.gap;
+ const left=(w-gridW)/2,top=(h-gridH)/2;
+ art.setAttribute("viewBox",`0 0 ${w} ${h}`);
+ slots.forEach((slot,i)=>{
+  const col=i%best.cols,row=Math.floor(i/best.cols),x=left+col*step,y=top+row*step;
+  const observedEnd=Math.min(slot.end,publishedThrough),observedMs=Math.max(0,observedEnd-slot.start);
+  slot.unknown=Math.max(0,slot.end-Math.max(slot.start,publishedThrough));
+  let red=0;
+  if(observedMs>0)for(const [a,b] of intervals)red+=overlap(slot.start,observedEnd,a,b);
+  slot.red=Math.min(observedMs,red);
+  const base=document.createElementNS(NS,"rect");
+  base.setAttribute("x",x);base.setAttribute("y",y);base.setAttribute("width",cell);base.setAttribute("height",cell);
+  base.setAttribute("fill","#e9e5df");base.setAttribute("class","mark");base.setAttribute("role","button");base.setAttribute("tabindex","0");
+  base.setAttribute("aria-label",clickTime.format(new Date(slot.start))+" to "+clickTime.format(new Date(slot.end))+". "+Math.round(slot.red/60000)+" minutes under air alert.");
+  base.addEventListener("click",()=>describeSlot(slot));
+  base.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();describeSlot(slot)}});
+  field.appendChild(base);
+  if(slot.red>0){
+   const redRect=document.createElementNS(NS,"rect");redRect.setAttribute("x",x);redRect.setAttribute("y",y);redRect.setAttribute("width",cell*slot.red/hour);redRect.setAttribute("height",cell);redRect.setAttribute("fill","#b9272e");redRect.setAttribute("pointer-events","none");field.appendChild(redRect);
+  }
+  if(slot.unknown>0){
+   const unknownRect=document.createElementNS(NS,"rect");unknownRect.setAttribute("x",x+cell*(observedMs/hour));unknownRect.setAttribute("y",y);unknownRect.setAttribute("width",cell*slot.unknown/hour);unknownRect.setAttribute("height",cell);unknownRect.setAttribute("fill","url(#unreported)");unknownRect.setAttribute("pointer-events","none");field.appendChild(unknownRect);
+  }
+ });
+ const weeklyMarks=[];
+ let cumulative=0;
+ days.forEach((day,index)=>{cumulative+=day.slots.length;if((index+1)%7===0&&cumulative<slots.length)weeklyMarks.push(cumulative)});
+ weeklyMarks.forEach(n=>{
+  const col=n%best.cols,row=Math.floor(n/best.cols),x=left+col*step;
+  if(row<best.rows){const mark=document.createElementNS(NS,"path");mark.setAttribute("d",`M${x-1} ${top+row*step-3}v${Math.min(10,gridH-(row*step))}`);mark.setAttribute("stroke","#bdb6ae");mark.setAttribute("stroke-width","1");mark.setAttribute("opacity",".7");mark.setAttribute("pointer-events","none");smudges.appendChild(mark)}
  });
 }
+
 try{
  const response=await fetch("data/intervals.json",{cache:"no-store"});
  if(!response.ok)throw new Error("The local Kyiv Digital snapshot returned HTTP "+response.status+".");
  const data=await response.json();
  const intervals=extractIntervals(data);
  if(intervals.length!==404)throw new Error("Expected 404 source intervals, found "+intervals.length+".");
- draw(makeDays(),intervals);
+ const days=makeDays();
+ draw(days,intervals);
+ window.addEventListener("resize",()=>draw(days,intervals),{passive:true});
  message.hidden=true;
 }catch(error){
  message.hidden=false;message.textContent="The local Kyiv Digital record could not be read. "+error.message;
