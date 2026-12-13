@@ -2,11 +2,11 @@
 
 ## Homepage graphic: official source
 
-The current homepage reads the downloadable `airAlert.json` resource directly from the [Kyiv City Open Data Portal](https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75). The dataset is administered by the Department of Municipal Safety and sourced from the Kyiv Digital information system. The resource describes each alert with an identifier, territorial code, event type and start/end timestamps.
+The homepage loads the local `data/intervals.json` snapshot. It was derived from the archive supplied in this conversation, downloaded from the [Kyiv City Open Data Portal](https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi). The archive contains `airAlert.json` (3,002 interval records, latest ending 6 December) and `airAlertHistory.json` (6,107 state changes, latest at 11:35:51 on 12 December). The history resource has an XML payload despite its .json filename. The dataset is administered by the Department of Municipal Safety and sourced from the Kyiv Digital information system.
 
-The graphic covers the 63-day interval from 10 October 2026 at 00:00 Kyiv time to 12 December 2026 at 00:00 Kyiv time. It contains **1,513 elapsed hourly positions**, not 1,512, because Kyiv's clocks moved back on 25 October and that date contained a repeated hour. Each square represents one elapsed hour. Red is proportional to the part of that hour covered by an alert. The two soft smudges are placed over the two days with the greatest alert duration in this source.
+The graphic runs from 10 October 2026 at 00:00 Kyiv time to the latest history state change, 12 December at 11:35:51. The first 63 calendar days contain **1,513 elapsed hours**, not 1,512, because Kyiv's clocks moved back on 25 October and that date contained a repeated hour. The additional 11 hours, 35 minutes and 51 seconds bring the full span to **1,524 hours, 35 minutes and 51 seconds**. The final hourly position is partial. Red is proportional to the part of each position covered by an alert. The two soft smudges are placed over the two days with the greatest alert duration in this source.
 
-The portal listed the resource as updated at **08:00 on 7 December 2026**. The graphic hatches time after that publication point. Those marks mean that this release does not report the later period; they do not mean that the city was free of alerts. The page does not combine this resource with alerts.in.ua, Air Alert Stat, the project's reconstructed interval file, nationwide data or fatality figures.
+The history snapshot ends at **11:35:51 on 12 December 2026**. The final mark stops at that cutoff. The page does not combine this resource with alerts.in.ua, Air Alert Stat, nationwide data or fatality figures.
 
 ## Earlier research notes
 
@@ -39,7 +39,7 @@ The earlier, unfiltered Kyiv Digital snapshot contained 475 intervals from 1 Oct
 
 Basic structural checks on the filtered set find 11 intervals crossing midnight and no overlapping intervals. Twenty-five history-derived intervals have no matching airAlert UID and remain explicitly marked as such in the compact file.
 
-The Kyiv Digital archive included airAlert.json and airAlertHistory.json. The latter has an XML payload despite its .json filename. Its outer event items use state 1 for alert start and 0 for alert end, with a created_at timestamp. Nested cause labels are not separate events. The original archive and source-file hashes are retained in the working research notes.
+The supplied archive's history items use state 1 for alert start and 0 for alert end, with a created_at timestamp. Nested cause labels are not separate events. The compact `data/intervals.json` file retains the 404 paired intervals used for the graphic, including the 25 history-derived periods without a matching airAlert UID. Source-local timestamps do not carry UTC offsets. On 25 October, the source event order places the 03:06 interval in the first 03:00 hour and the 03:38 interval in the repeated second 03:00 hour; the graphic preserves that ordering when positioning the marks.
 
 ## Counting and duration
 
