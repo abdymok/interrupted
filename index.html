@@ -75,9 +75,9 @@ function makeDays(){
 }
 function draw(days,intervals){
  field.replaceChildren();
- const w=Math.max(1,art.clientWidth||window.innerWidth),pad=5,labelH=12,rowGap=6;
+ const w=Math.max(1,art.clientWidth||window.innerWidth),pad=5,rowGap=2;
  const maxHours=25,cellW=(w-pad*2)/maxHours,cellH=3;
- const rowH=labelH+cellH+rowGap,svgH=days.length*rowH+8;
+ const rowH=cellH+rowGap,svgH=days.length*rowH+8;
  art.setAttribute("viewBox",`0 0 ${w} ${svgH}`);art.setAttribute("height",svgH);
  const ns="http://www.w3.org/2000/svg";
  const add=(tag,attrs,parent=field)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));parent.appendChild(e);return e};
@@ -95,7 +95,7 @@ function draw(days,intervals){
   const y=4+di*rowH;
   add("text",{x:pad,y:y+9,fill:"#aaa49b","font-family":"Arial,sans-serif","font-size":9,"letter-spacing":".02em"},field).textContent=dayFmt.format(new Date(day.start)).toUpperCase();
   day.slots.forEach((slot,si)=>{
-   const x=pad+si*cellW,cy=y+labelH;
+   const x=pad+si*cellW,cy=y;
    const base=add("rect",{x,y:cy,width:cellW,height:cellH,fill:"#000",stroke:"#282828","stroke-width":".55",class:"hour",role:"button",tabindex:"0"});
    const segs=slot.segments;
    const localStart=hmFmt.format(new Date(slot.start)),localEnd=hmFmt.format(new Date(slot.end));
