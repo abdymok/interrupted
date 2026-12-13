@@ -3,177 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Kyiv, Interrupted — The Sound of the Sirens</title>
-<meta name="description" content="A data-driven calendar of Kyiv City air alerts, 10 October–12 December 2026.">
+<meta name="theme-color" content="#fff">
+<title>Kyiv, Interrupted</title>
+<meta name="description" content="A chronological field of hourly Kyiv City air-alert records, drawn from the official Kyiv City Open Data Portal.">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--ink:#171717;--muted:#707070;--rule:#d8d8d8;--red:#c62828}
-body{margin:0;background:#fff;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
-main{width:min(100%,1240px);margin:0 auto;padding:30px clamp(14px,3.5vw,44px) 56px}
-header{max-width:850px;margin:0 auto 28px}
-h1{font-size:clamp(2rem,4vw,3.15rem);font-weight:400;letter-spacing:-.035em;line-height:1.04;margin:0}
-.dek{font-size:1.08rem;margin:8px 0 20px;color:#444}
-.summary{display:flex;flex-wrap:wrap;gap:7px 22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0;font-size:.9rem;line-height:1.4}
-.summary strong{font-weight:400;font-variant-numeric:tabular-nums}
-.status{color:var(--muted);font-size:.88rem;line-height:1.5;margin:12px 0 0}
-.legend{display:flex;align-items:center;gap:9px;margin:25px 0 12px;font-size:.9rem}
-.legend-mark{width:7px;height:7px;background:var(--red);display:inline-block}
-.month{margin:0 0 28px}
-.month h2{font-size:1rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin:0 0 9px;padding-bottom:7px;border-bottom:1px solid var(--ink)}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
-.weekday,.day,.empty{min-width:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.weekday{padding:5px 6px;color:var(--muted);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
-.day,.empty{min-height:83px;padding:6px 5px 5px}
-.day-top{display:flex;align-items:baseline;justify-content:space-between;gap:3px;margin-bottom:5px}
-.day-number{font-size:.84rem;font-variant-numeric:tabular-nums}
-.day-count{font: .68rem/1 Georgia,serif;color:var(--muted);font-variant-numeric:tabular-nums}
-.marks{display:flex;flex-wrap:wrap;align-content:flex-start;gap:2px;min-height:9px}
-.mark{appearance:none;border:0;background:transparent;width:11px;height:11px;padding:2px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:0}
-.mark::before{content:"";display:block;width:7px;height:7px;background:var(--red)}
-.mark:hover::before,.mark:focus-visible::before{background:#861b1b}
-.mark:focus-visible{outline:1px solid var(--ink);outline-offset:1px}
-.day.selected{background:#faf7f7}
-.detail{min-height:54px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0;margin:20px 0 30px;font-size:.92rem;line-height:1.55}
-.detail strong{font-weight:400}
-.detail .hint{color:var(--muted)}
-.notes{max-width:850px;margin:0 auto;border-top:1px solid var(--ink);padding-top:16px}
-.notes p{font-size:.96rem;line-height:1.62;margin:0 0 12px}
-.notes h2{font-size:.9rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin:23px 0 8px}
-.notes a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
-.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:.9rem}
-.loading,.error{font-size:.95rem;color:var(--muted);padding:20px 0}
-@media(max-width:600px){
-main{padding:19px 10px 38px}
-header{margin-bottom:20px}
-.dek{font-size:1rem}
-.summary{gap:6px 13px;font-size:.82rem}
-.month{margin-bottom:22px}
-.month h2{margin-bottom:7px}
-.weekday{padding:5px 2px;text-align:center;font-size:.62rem}
-.day,.empty{min-height:67px;padding:5px 2px 4px}
-.day-top{margin-bottom:4px}
-.day-number{font-size:.78rem}
-.day-count{font-size:.62rem}
-.marks{gap:1px}
-.mark{width:9px;height:9px;padding:1px}
-.mark::before{width:6px;height:6px}
-.legend{margin-top:20px}
-.detail{margin:16px 0 24px}
-}
+:root{color-scheme:light;--paper:#fff;--ink:#171514;--quiet:#e9e5df;--red:#b9272e;--muted:#77716b}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
+body{font-family:Georgia,"Times New Roman",serif}
+main{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,3vw,44px) 0 22px}
+#art{width:100%;display:block;height:auto;max-height:calc(100vh - 90px);overflow:visible}
+footer{width:min(100% - 32px,1100px);margin:14px auto 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font:10px/1.5 Arial,sans-serif;letter-spacing:.035em}
+footer a{color:inherit;text-decoration:none;border-bottom:1px solid #c8c2bb}
+footer a:hover{color:var(--ink);border-color:var(--ink)}
+#message{width:min(100% - 32px,1100px);margin:18px auto 0;color:var(--muted);font:12px/1.5 Arial,sans-serif;text-align:center}
+@media(max-width:600px){main{padding:14px 0 18px}#art{max-height:none}footer{font-size:9px}}
+@media(prefers-reduced-motion:no-preference){.mark{transition:opacity .18s ease}}
 </style>
 </head>
 <body>
 <main>
-<header>
-<h1>Kyiv, Interrupted</h1>
-<p class="dek">The Sound of the Sirens</p>
-<div class="summary" id="summary" aria-live="polite"><span>Loading interval data…</span></div>
-<p class="status" id="status">A source-specific working snapshot. The interval count is not the final reconciled project total.</p>
-</header>
-<div class="legend"><span class="legend-mark" aria-hidden="true"></span><span>One red square represents one air-alert interval.</span></div>
-<div id="calendar" aria-label="Calendar of Kyiv City air alerts"><p class="loading">Loading the calendar…</p></div>
-<div class="detail" id="detail" aria-live="polite"><span class="hint">Select a red square to see the recorded start and end times.</span></div>
-<section class="notes" aria-label="About this record">
-<p><em>Kyiv, Interrupted</em> is a day-by-day record of air-alert interruptions in Kyiv City. Each red square represents one interval, placed on the date the alert began. Alerts that continued past midnight remain a single square on their starting date.</p>
-<p>The project period begins on 10 October 2026. Kyiv Oblast and nationwide alerts are excluded. The calendar is generated directly from the compact interval data, rather than drawn as a static illustration.</p>
-<h2>Sources and method</h2>
-<p>This view uses the supplied Kyiv Digital archive, including 379 intervals with an archive UID and 25 reconstructed from its alert-history events. The repeated 03:00 hour on 25 October remains ambiguous because the source stores local wall-clock times without UTC offsets. Original times and event order are preserved. The page does not invent an offset or claim to resolve that hour.</p>
-<p>The project acknowledges <a href="https://alerts.in.ua/">alerts.in.ua</a>, the Kyiv City Military Administration, <a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi">Kyiv Digital / Kyiv City open data</a> and <a href="https://air-alert-stat.com/en/">Air Alert Stat</a>, as well as its own contemporaneous record-keeping. These sources have different coverage and counting conventions. They are not silently blended into one total.</p>
-<nav class="links" aria-label="Project documentation">
-<a href="DATA.md">Data and method</a>
-<a href="RECONCILIATION.md">Source note and reconciliation</a>
-<a href="data/intervals.json">Interval data</a>
-<a href="data/exceptions.csv">Exception ledger</a>
-<a href="score.svg">Earlier score illustration</a>
-</nav>
-</section>
+<svg id="art" viewBox="0 0 1600 560" role="img" aria-label="A chronological field of hourly squares. Red indicates time under Kyiv air alert. Hatched squares indicate time beyond the latest publication in the official dataset." xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="unreported" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="5" height="5" fill="#f5f3f0"/>
+    <path d="M0 0V5" stroke="#c9c2ba" stroke-width="1"/>
+  </pattern>
+  <filter id="smear" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur stdDeviation="4"/>
+  </filter>
+</defs>
+<g id="field"></g>
+<g id="smudges"></g>
+</svg>
+<div id="message" role="status">Loading the official Kyiv City record…</div>
 </main>
+<footer>
+<span>10 OCT — 12 DEC 2026 · KYIV CITY</span>
+<span>Source: <a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75">Kyiv City Open Data Portal · airAlert.json</a></span>
+</footer>
 <script>
 (async function(){
-const calendar=document.getElementById("calendar");
-const summary=document.getElementById("summary");
-const detail=document.getElementById("detail");
-const status=document.getElementById("status");
-const weekdays=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
-const pad=n=>String(n).padStart(2,"0");
-const dateAt=(base,offset)=>{const d=new Date(base+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+offset);return d};
-const timeOf=seconds=>pad(Math.floor(seconds/3600))+":"+pad(Math.floor(seconds%3600/60))+":"+pad(seconds%60);
+const sourceUrl="https://data.kyivcity.gov.ua/dataset/bb0f27d3-00e2-414a-9d6e-a8b6633f8a2a/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75/download/airalerts.json";
+const publishedThrough=Date.parse("2026-12-07T08:00:00+02:00");
+const periodStart=Date.parse("2026-10-10T00:00:00+03:00");
+const periodEnd=Date.parse("2026-12-12T00:00:00+02:00");
+const hour=3600000,dayMs=86400000;
+const field=document.getElementById("field"),smudges=document.getElementById("smudges"),message=document.getElementById("message");
+const fmt=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"});
+function kyivParts(ms){const p=Object.fromEntries(fmt.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return {date:p.year+"-"+p.month+"-"+p.day,hour:Number(p.hour)}}
+function parseTime(v){
+ if(typeof v==="number")return new Date(v<100000000000? v*1000:v).getTime();
+ if(typeof v!=="string")return NaN;
+ const s=v.trim();if(!s)return NaN;
+ const t=Date.parse(s);return Number.isFinite(t)?t:NaN;
+}
+function findArray(root){
+ const found=[];
+ function walk(v,depth){
+  if(depth>7||v==null)return;
+  if(Array.isArray(v)){
+   const objects=v.filter(x=>x&&typeof x==="object"&&!Array.isArray(x));
+   if(objects.length)found.push(objects);
+   if(!objects.length)v.forEach(x=>walk(x,depth+1));
+  }else if(typeof v==="object")Object.values(v).forEach(x=>walk(x,depth+1));
+ }
+ walk(root,0);return found.sort((a,b)=>b.length-a.length)[0]||[];
+}
+function pick(o,kind){
+ const keys=Object.keys(o);
+ const patterns=kind==="start"?[/start/i,/begin/i,/from/i,/commenced/i]:[/end/i,/finish/i,/until/i,/stop/i,/completed/i];
+ const candidates=keys.filter(k=>patterns.some(re=>re.test(k))).sort((a,b)=>{
+  const score=k=>(/alert|time|date|timestamp/i.test(k)?2:0)+(/start|end/i.test(k)?2:0);
+  return score(b)-score(a);
+ });
+ for(const k of candidates){const t=parseTime(o[k]);if(Number.isFinite(t))return t}
+ return NaN;
+}
+function inKyiv(o){
+ const keys=Object.keys(o).filter(k=>/katottg|koatuu|territory|area.?code|admin.?code/i.test(k));
+ if(!keys.length)return true;
+ return keys.some(k=>{
+  const v=String(o[k]??"").toUpperCase().replace(/\s/g,"");
+  return v.startsWith("UA800")||v.startsWith("8000000000")||v==="KYIV"||v==="КИЇВ";
+ });
+}
+function extractIntervals(json){
+ return findArray(json).map(o=>({start:pick(o,"start"),end:pick(o,"end"),raw:o}))
+  .filter(x=>Number.isFinite(x.start)&&Number.isFinite(x.end)&&x.end>x.start&&inKyiv(x.raw))
+  .map(x=>[Math.max(periodStart,x.start),Math.min(periodEnd,x.end)])
+  .filter(x=>x[1]>x[0])
+  .sort((a,b)=>a[0]-b[0]);
+}
+function mergeIntervals(list){
+ const out=[];
+ for(const v of list){const last=out[out.length-1];if(last&&v[0]<=last[1])last[1]=Math.max(last[1],v[1]);else out.push(v.slice())}
+ return out;
+}
+function makeDays(){
+ const days=[];
+ for(let t=periodStart;t<periodEnd;t+=hour){
+  const p=kyivParts(t);let d=days[days.length-1];
+  if(!d||d.date!==p.date){d={date:p.date,slots:[],alertMs:0};days.push(d)}
+  d.slots.push({start:t,end:Math.min(t+hour,periodEnd),hour:p.hour,red:0,unknown:0});
+ }
+ return days;
+}
+function overlap(a,b,c,d){return Math.max(0,Math.min(b,d)-Math.max(a,c))}
+function draw(days,intervals){
+ const NS="http://www.w3.org/2000/svg",cell=14,step=18,left=(1600-days.length*step)/2,top=48;
+ const totalSlots=days.reduce((n,d)=>n+d.slots.length,0);
+ const dayTotals=[];
+ days.forEach((d,di)=>{
+  let total=0;
+  d.slots.forEach((s,si)=>{
+   const observedEnd=Math.min(s.end,publishedThrough);
+   const observedMs=Math.max(0,observedEnd-s.start);
+   s.unknown=Math.max(0,s.end-Math.max(s.start,publishedThrough));
+   let red=0;
+   if(observedMs>0)for(const [a,b] of intervals)red+=overlap(s.start,observedEnd,a,b);
+   s.red=Math.min(observedMs,red);total+=s.red;
+   const x=left+di*step,y=top+si*step;
+   const base=document.createElementNS(NS,"rect");
+   base.setAttribute("x",x);base.setAttribute("y",y);base.setAttribute("width",cell);base.setAttribute("height",cell);
+   base.setAttribute("fill","#e9e5df");base.setAttribute("class","mark");field.appendChild(base);
+   if(s.red>0){
+    const r=document.createElementNS(NS,"rect");r.setAttribute("x",x);r.setAttribute("y",y);r.setAttribute("width",cell*s.red/hour);r.setAttribute("height",cell);r.setAttribute("fill","#b9272e");field.appendChild(r);
+   }
+   if(s.unknown>0){
+    const u=document.createElementNS(NS,"rect");u.setAttribute("x",x+cell*(observedMs/hour));u.setAttribute("y",y);u.setAttribute("width",cell*s.unknown/hour);u.setAttribute("height",cell);u.setAttribute("fill","url(#unreported)");field.appendChild(u);
+   }
+  });
+  d.alertMs=total;dayTotals.push({index:di,total});
+ });
+ for(let i=7;i<days.length;i+=7){
+  const line=document.createElementNS(NS,"path");const x=left+i*step-2;
+  line.setAttribute("d","M"+x+" "+(top-12)+"v"+(24*step+28));line.setAttribute("stroke","#cfc9c2");line.setAttribute("stroke-width","1");line.setAttribute("opacity",".65");field.appendChild(line);
+ }
+ const densest=dayTotals.filter(x=>x.total>0).sort((a,b)=>b.total-a.total).slice(0,2);
+ densest.forEach((d,i)=>{
+  const x=left+d.index*step+cell/2;
+  const slots=days[d.index].slots.filter(s=>s.red>0);
+  if(!slots.length)return;
+  const y=top+(slots[Math.floor(slots.length/2)].hour)*step+cell/2;
+  const e=document.createElementNS(NS,"ellipse");
+  e.setAttribute("cx",x);e.setAttribute("cy",y);e.setAttribute("rx",i===0?24:17);e.setAttribute("ry",i===0?11:8);
+  e.setAttribute("fill",i===0?"#77171d":"#231d1b");e.setAttribute("opacity",i===0?".24":".17");e.setAttribute("filter","url(#smear)");smudges.appendChild(e);
+ });
+ return totalSlots;
+}
 try{
-const response=await fetch("data/intervals.json",{cache:"no-store"});
-if(!response.ok)throw new Error("The interval data could not be loaded.");
-const data=await response.json();
-const byDate=new Map();
-data.records.forEach((r,index)=>{
-const [uidOffset,startDay,startSeconds,endDayOffset,endSeconds]=r;
-const day=dateAt(data.base_date,startDay);
-const key=day.toISOString().slice(0,10);
-if(!byDate.has(key))byDate.set(key,[]);
-byDate.get(key).push({index,uidOffset,startDay,startSeconds,endDayOffset,endSeconds});
-});
-const uidCount=data.records.filter(r=>r[0]!==-1).length;
-const historyCount=data.records.length-uidCount;
-const crossCount=data.records.filter(r=>r[3]>0).length;
-summary.innerHTML="<span><strong>"+data.records.length+"</strong> intervals</span><span><strong>"+data.days+"</strong> days</span><span>Kyiv City only</span><span>Through <strong>"+data.cutoff_local.replace("T"," ")+"</strong> Kyiv time</span>";
-status.textContent="Working snapshot from Kyiv Digital. "+uidCount+" intervals have archive UIDs; "+historyCount+" are history-derived. "+crossCount+" continue across midnight. These figures are provisional, not the final reconciled project totals.";
-calendar.innerHTML="";
-let selectedDay=null;
-const first=dateAt(data.base_date,0);
-const last=dateAt(data.base_date,data.days-1);
-let cursor=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),1));
-while(cursor<=last){
-const year=cursor.getUTCFullYear(),month=cursor.getUTCMonth();
-const section=document.createElement("section");
-section.className="month";
-const heading=document.createElement("h2");
-heading.textContent=months[month]+" "+year;
-section.appendChild(heading);
-const grid=document.createElement("div");
-grid.className="calendar";
-grid.setAttribute("role","group");
-grid.setAttribute("aria-label",months[month]+" "+year);
-weekdays.forEach(w=>{const el=document.createElement("div");el.className="weekday";el.textContent=w;grid.appendChild(el)});
-const offset=(new Date(Date.UTC(year,month,1)).getUTCDay()+6)%7;
-for(let i=0;i<offset;i++){const blank=document.createElement("div");blank.className="empty";grid.appendChild(blank)}
-const daysInMonth=new Date(Date.UTC(year,month+1,0)).getUTCDate();
-for(let n=1;n<=daysInMonth;n++){
-const d=new Date(Date.UTC(year,month,n));
-if(d<first||d>last){const blank=document.createElement("div");blank.className="empty";grid.appendChild(blank);continue}
-const key=d.toISOString().slice(0,10);
-const events=byDate.get(key)||[];
-const cell=document.createElement("div");
-cell.className="day";
-cell.dataset.date=key;
-const top=document.createElement("div");top.className="day-top";
-const number=document.createElement("span");number.className="day-number";number.textContent=n;
-const count=document.createElement("span");count.className="day-count";count.textContent=events.length?String(events.length):"";
-top.append(number,count);cell.appendChild(top);
-const marks=document.createElement("div");marks.className="marks";
-events.forEach(ev=>{
-const startDate=dateAt(data.base_date,ev.startDay).toISOString().slice(0,10);
-const endDate=dateAt(data.base_date,ev.startDay+ev.endDayOffset).toISOString().slice(0,10);
-const label="Alert began "+startDate+" at "+timeOf(ev.startSeconds)+" and ended "+endDate+" at "+timeOf(ev.endSeconds)+(ev.endDayOffset?" (continued across midnight)":"")+(ev.uidOffset===-1?". Reconstructed from alert history.":". Archive UID "+(data.uid_base+ev.uidOffset)+".");
-const button=document.createElement("button");
-button.type="button";button.className="mark";button.title=label;button.setAttribute("aria-label",label);
-button.addEventListener("click",()=>{
-document.querySelectorAll(".day.selected").forEach(el=>el.classList.remove("selected"));
-cell.classList.add("selected");
-detail.innerHTML="<strong>"+startDate+"</strong> · "+timeOf(ev.startSeconds)+" – "+(ev.endDayOffset?endDate+" ":"")+timeOf(ev.endSeconds)+(ev.endDayOffset?" · continued after midnight":"")+". "+(ev.uidOffset===-1?"History-derived interval.":"Kyiv Digital archive UID "+(data.uid_base+ev.uidOffset)+".");
-});
-marks.appendChild(button);
-});
-cell.appendChild(marks);
-grid.appendChild(cell);
-}
-while(grid.children.length%7!==0){const blank=document.createElement("div");blank.className="empty";grid.appendChild(blank)}
-section.appendChild(grid);calendar.appendChild(section);
-cursor=new Date(Date.UTC(year,month+1,1));
-}
+ const response=await fetch(sourceUrl,{mode:"cors",cache:"no-store"});
+ if(!response.ok)throw new Error("The official download returned HTTP "+response.status+".");
+ const json=await response.json();
+ const intervals=mergeIntervals(extractIntervals(json));
+ if(!intervals.length)throw new Error("The downloaded JSON did not expose recognizable Kyiv alert start/end fields.");
+ const days=makeDays();const slots=draw(days,intervals);
+ const hours=days.reduce((n,d)=>n+d.slots.reduce((m,s)=>m+s.red,0),0)/hour;
+ message.textContent=slots+" hourly marks · "+Math.round(hours*10)/10+" hours under alert in the published record. Hatched time is beyond the portal's 7 December 2026 update.";
 }catch(error){
-calendar.innerHTML='<p class="error">The interval data could not be loaded. Please use the data and method link below or try again later.</p>';
-summary.textContent="Interval data unavailable";
-status.textContent=error.message;
+ message.textContent="The official JSON could not be read here. "+error.message+" Open the source file directly.";
+ const a=document.createElement("a");a.href=sourceUrl;a.textContent="Open airAlert.json";a.style.color="inherit";a.style.marginLeft="6px";message.appendChild(a);
 }
 })();
 </script>
