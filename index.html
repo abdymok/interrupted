@@ -40,65 +40,30 @@ footer a:hover{color:var(--ink);border-color:var(--ink)}
 </main>
 <footer>
 <span>10 OCT — 12 DEC 2026 · KYIV CITY</span>
-<span><a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75">Kyiv City Open Data Portal · airAlert.json · updated 7 Dec 2026</a></span>
+<span><a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75">Kyiv City Open Data Portal · airAlertHistory.json · through 12 Dec 2026, 11:35</a></span>
 </footer>
 <script>
 (async function(){
-const sourceUrl="https://data.kyivcity.gov.ua/dataset/bb0f27d3-00e2-414a-9d6e-a8b6633f8a2a/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75/download/airalerts.json";
-const publishedThrough=Date.parse("2026-12-07T08:00:00+02:00");
 const periodStart=Date.parse("2026-10-10T00:00:00+03:00");
-const periodEnd=Date.parse("2026-12-12T00:00:00+02:00");
+const publishedThrough=Date.parse("2026-12-12T11:35:51+02:00");
+const periodEnd=publishedThrough;
 const hour=3600000,dayMs=86400000;
 const field=document.getElementById("field"),smudges=document.getElementById("smudges"),message=document.getElementById("message");
 const fmt=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"});
 function kyivParts(ms){const p=Object.fromEntries(fmt.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return {date:p.year+"-"+p.month+"-"+p.day,hour:Number(p.hour)}}
-function parseTime(v){
- if(typeof v==="number")return new Date(v<100000000000? v*1000:v).getTime();
- if(typeof v!=="string")return NaN;
- const s=v.trim();if(!s)return NaN;
- const t=Date.parse(s);return Number.isFinite(t)?t:NaN;
+function toElapsed(dayIndex,seconds){
+  const repeatedHour=dayIndex===15&&seconds>=3.5*3600;
+  const postChange=dayIndex>15;
+  return periodStart+dayIndex*dayMs+seconds+((repeatedHour||postChange)?hour:0);
 }
-function findArray(root){
- const found=[];
- function walk(v,depth){
-  if(depth>7||v==null)return;
-  if(Array.isArray(v)){
-   const objects=v.filter(x=>x&&typeof x==="object"&&!Array.isArray(x));
-   if(objects.length)found.push(objects);
-   if(!objects.length)v.forEach(x=>walk(x,depth+1));
-  }else if(typeof v==="object")Object.values(v).forEach(x=>walk(x,depth+1));
- }
- walk(root,0);return found.sort((a,b)=>b.length-a.length)[0]||[];
-}
-function pick(o,kind){
- const keys=Object.keys(o);
- const patterns=kind==="start"?[/start/i,/begin/i,/from/i,/commenced/i]:[/end/i,/finish/i,/until/i,/stop/i,/completed/i];
- const candidates=keys.filter(k=>patterns.some(re=>re.test(k))).sort((a,b)=>{
-  const score=k=>(/alert|time|date|timestamp/i.test(k)?2:0)+(/start|end/i.test(k)?2:0);
-  return score(b)-score(a);
- });
- for(const k of candidates){const t=parseTime(o[k]);if(Number.isFinite(t))return t}
- return NaN;
-}
-function inKyiv(o){
- const keys=Object.keys(o).filter(k=>/katottg|koatuu|territory|area.?code|admin.?code/i.test(k));
- if(!keys.length)return true;
- return keys.some(k=>{
-  const v=String(o[k]??"").toUpperCase().replace(/\s/g,"");
-  return v.startsWith("UA800")||v.startsWith("8000000000")||v==="KYIV"||v==="КИЇВ";
- });
-}
-function extractIntervals(json){
- return findArray(json).map(o=>({start:pick(o,"start"),end:pick(o,"end"),raw:o}))
-  .filter(x=>Number.isFinite(x.start)&&Number.isFinite(x.end)&&x.end>x.start&&inKyiv(x.raw))
-  .map(x=>[Math.max(periodStart,x.start),Math.min(periodEnd,x.end)])
-  .filter(x=>x[1]>x[0])
-  .sort((a,b)=>a[0]-b[0]);
-}
-function mergeIntervals(list){
- const out=[];
- for(const v of list){const last=out[out.length-1];if(last&&v[0]<=last[1])last[1]=Math.max(last[1],v[1]);else out.push(v.slice())}
- return out;
+function extractIntervals(data){
+  if(!data||!Array.isArray(data.records)||data.base_date!=="2026-10-10")throw new Error("The local interval snapshot has an unexpected structure.");
+  return data.records.map(row=>{
+    if(!Array.isArray(row)||row.length!==5)throw new Error("An interval row is malformed.");
+    const start=toElapsed(row[1],row[2]);
+    const end=toElapsed(row[1]+row[3],row[4]);
+    return [Math.max(periodStart,start),Math.min(periodEnd,end)];
+  }).filter(x=>x[1]>x[0]).sort((a,b)=>a[0]-b[0]);
 }
 function makeDays(){
  const days=[];
@@ -112,7 +77,6 @@ function makeDays(){
 function overlap(a,b,c,d){return Math.max(0,Math.min(b,d)-Math.max(a,c))}
 function draw(days,intervals){
  const NS="http://www.w3.org/2000/svg",cell=14,step=18,left=(1600-days.length*step)/2,top=48;
- const totalSlots=days.reduce((n,d)=>n+d.slots.length,0);
  const dayTotals=[];
  days.forEach((d,di)=>{
   let total=0;
@@ -145,24 +109,22 @@ function draw(days,intervals){
   const x=left+d.index*step+cell/2;
   const slots=days[d.index].slots.filter(s=>s.red>0);
   if(!slots.length)return;
-  const y=top+(Math.floor(days[d.index].slots.indexOf(slots[Math.floor(slots.length/2)])))*step+cell/2;
+  const y=top+(days[d.index].slots.indexOf(slots[Math.floor(slots.length/2)]))*step+cell/2;
   const e=document.createElementNS(NS,"ellipse");
   e.setAttribute("cx",x);e.setAttribute("cy",y);e.setAttribute("rx",i===0?24:17);e.setAttribute("ry",i===0?11:8);
   e.setAttribute("fill",i===0?"#77171d":"#231d1b");e.setAttribute("opacity",i===0?".24":".17");e.setAttribute("filter","url(#smear)");smudges.appendChild(e);
  });
- return totalSlots;
 }
 try{
- const response=await fetch(sourceUrl,{mode:"cors",cache:"no-store"});
- if(!response.ok)throw new Error("The official download returned HTTP "+response.status+".");
- const json=await response.json();
- const intervals=mergeIntervals(extractIntervals(json));
- if(!intervals.length)throw new Error("The downloaded JSON did not expose recognizable Kyiv alert start/end fields.");
- const days=makeDays();const slots=draw(days,intervals);
+ const response=await fetch("data/intervals.json",{cache:"no-store"});
+ if(!response.ok)throw new Error("The local Kyiv Digital snapshot returned HTTP "+response.status+".");
+ const data=await response.json();
+ const intervals=extractIntervals(data);
+ if(intervals.length!==404)throw new Error("Expected 404 source intervals, found "+intervals.length+".");
+ draw(makeDays(),intervals);
  message.hidden=true;
 }catch(error){
- message.hidden=false;message.textContent="The official JSON could not be read here. "+error.message+" Open the source file directly.";
- const a=document.createElement("a");a.href=sourceUrl;a.textContent="Open airAlert.json";a.style.color="inherit";a.style.marginLeft="6px";message.appendChild(a);
+ message.hidden=false;message.textContent="The local Kyiv Digital record could not be read. "+error.message;
 }
 })();
 </script>
