@@ -22,14 +22,14 @@ footer a:hover{color:var(--ink);border-color:var(--ink)}
 #message{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);margin:0;padding:7px 11px;background:#111;color:#eee;border:1px solid #333;font:11px/1.45 Arial,sans-serif;text-align:center}
 #field .mark{cursor:pointer;outline:none}
 #field .mark:hover{stroke:#888;stroke-width:1.5}
-#field .mark:focus{stroke:#eee;stroke-width:2}
+#field .mark:focus{stroke:#eee;stroke-width:2}\n.hour-number{user-select:none}
 @media(max-width:600px){footer{height:42px;padding:4px 9px;font-size:9px;gap:4px}.key{gap:8px}}
 @media(prefers-reduced-motion:no-preference){.mark{transition:opacity .15s ease}}
 </style>
 </head>
 <body>
 <main>
-<svg id="art" viewBox="0 0 1600 560" role="img" aria-label="A chronological field of hourly squares. Yellow indicates a yellow-level Kyiv air alert, red indicates a red-level alert, grey indicates an alert whose level is not recorded, and black indicates no alert." xmlns="http://www.w3.org/2000/svg">
+<svg id="art" viewBox="0 0 1600 560" role="img" aria-label="A chronological field of numbered hourly squares. Yellow indicates a yellow-level Kyiv air alert, red indicates a red-level alert, grey indicates an alert whose level is not recorded, and black indicates no alert." xmlns="http://www.w3.org/2000/svg">
 <g id="field"></g>
 </svg>
 <div id="message" role="status" hidden></div>
@@ -103,7 +103,11 @@ function draw(days,intervals){
  const left=(w-gridW)/2,top=(h-gridH)/2;
  art.setAttribute("viewBox",`0 0 ${w} ${h}`);
  slots.forEach((slot,i)=>{
-  const col=i%best.cols,row=Math.floor(i/best.cols),x=left+col*step,y=top+row*step;
+  const row=Math.floor(i/best.cols),offset=i%best.cols;
+  const topRow=best.rows-1;
+  const countInTop=slots.length-topRow*best.cols;
+  const col=(row%2===0)?best.cols-1-offset:(row===topRow?best.cols-countInTop+offset:offset);
+  const x=left+col*step,y=top+(best.rows-1-row)*step;
   slot.yellow=0;slot.red=0;slot.unknown=0;
   const observedEnd=Math.min(slot.end,publishedThrough);
   const base=document.createElementNS("http://www.w3.org/2000/svg","rect");
@@ -116,7 +120,7 @@ function draw(days,intervals){
    if(ms<=0)continue;
    if(v.level==="yellow")slot.yellow+=ms;else if(v.level==="red")slot.red+=ms;else slot.unknown+=ms;
   }
-  base.setAttribute("aria-label",clickTime.format(new Date(slot.start))+" to "+clickTime.format(new Date(slot.end))+". "+duration(slot.yellow)+" yellow alert, "+duration(slot.red)+" red alert, "+duration(slot.unknown)+" alert with level unrecorded.");
+  base.setAttribute("aria-label","Hour "+(i+1)+". "+clickTime.format(new Date(slot.start))+" to "+clickTime.format(new Date(slot.end))+". "+duration(slot.yellow)+" yellow alert, "+duration(slot.red)+" red alert, "+duration(slot.unknown)+" alert with level unrecorded.");
   base.addEventListener("click",()=>describeSlot(slot));
   base.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();describeSlot(slot)}});
   field.appendChild(base);
