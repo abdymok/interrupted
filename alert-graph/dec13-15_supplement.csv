@@ -1,0 +1,4 @@
+date,alerts_started,alert_duration_hours_union,status,source_note
+2026-12-13,0,0,verified_zero,"abdymok/40 method/index.html alert audit, Dec. 14 08:46 check: independent Kyiv tracker and Air Alert Stat (Dec. 14 07:02) report zero alerts on Dec. 13; Dec. 12 11:35 all-clear remained latest event."
+2026-12-14,1,0.5,complete,"abdymok/40 method/index.html alert audit, Dec. 15 08:12 check: Kyiv Digital 11:55-12:25 citywide interval, 30 min; Air Alert Stat (Dec. 15 04:33) also reports one 30-minute interval on Dec. 14."
+2026-12-15,0,0,partial,"abdymok/40 method/index.html alert audit, Dec. 15 08:12 check: no alert verified on Dec. 15 as of 08:12 Kyiv time (Air Alert Stat 04:33 also zero). Day not complete; later hours unverified."
