@@ -72,7 +72,7 @@ date,alerts_started,alert_hours,alerts_7day_mean,hours_7day_mean,status,source
 2026-12-10,6,5.1333,4.571,3.647,complete,herewego.csv
 2026-12-11,7,3.4311,5.000,3.713,complete,herewego.csv
 2026-12-12,1,1.2472,4.714,3.002,verified_zero,abdymok/40 audit
-2026-12-13,0,0.0000,3.571,2.011,complete,abdymok/40 audit
+2026-12-13,0,0.0000,3.571,2.011,verified_zero,abdymok/40 audit
 2026-12-14,1,0.5000,3.000,1.906,complete,abdymok/40 audit
 2026-12-15,2,1.0167,2.857,1.763,complete,abdymok/40 audit
 2026-12-16,1,0.6333,,,partial,abdymok/40 audit
