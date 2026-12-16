@@ -1,8 +1,53 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kyiv, Interrupted — The Sound of the Sirens</title>
-<style>body{background:#fff;color:#171717;font-family:Georgia,"Times New Roman",serif;margin:0;padding:32px}main{max-width:900px;margin:10vh auto}h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:normal;margin:0 0 .3em}p{font-size:1.05rem;line-height:1.6;color:#555}a{color:#171717}</style></head><body><main>
-<h1>Kyiv, Interrupted</h1><p>The Sound of the Sirens.</p>
-<p>A measured daily record of Kyiv City air alerts, October 1–December 16, 2026. Updated December 16, 2026, 03:54 Kyiv time.</p>
-<p><a href="alert-graph/">View the air-alert graph and daily data through December 16</a>.</p>
-</main></body></html>
+<meta name="description" content="A measured score of Kyiv City air-alert interruptions, October–December 2026.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light}
+body{margin:0;background:#fff;color:#171717;font-family:Georgia,"Times New Roman",serif}
+main{width:min(100%,1360px);margin:0 auto;padding:22px clamp(14px,4vw,48px) 48px}
+figure{margin:0}
+.score{display:block;width:100%;height:auto}
+.context{max-width:920px;margin:30px auto 0;padding-top:18px;border-top:1px solid #222}
+.context p{font-size:1rem;line-height:1.65;margin:0 0 14px}
+.context h2{font-size:1.05rem;font-weight:400;letter-spacing:.04em;text-transform:uppercase;margin:24px 0 9px}
+.context a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px;font-size:.95rem}
+.status{color:#666;font-size:.9rem!important}
+.scroll-note{display:none}
+@media(max-width:600px){
+main{padding:10px 14px 36px}
+figure{margin-right:-14px;margin-left:-14px;overflow-x:auto;overscroll-behavior-x:contain}
+.score{width:820px;max-width:none}
+.scroll-note{display:block;margin:7px 14px 0;color:#666;font: .78rem/1.4 Georgia,"Times New Roman",serif}
+.context{margin-top:20px}
+.context p{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<main>
+<figure aria-label="Scrollable air-alert score">
+<img class="score" src="score.svg" alt="A day-by-day score of Kyiv City air-alert intervals from 10 October to 16 December 2026. Red segments mark alert intervals against a 24-hour timeline.">
+</figure>
+<p class="scroll-note">Swipe horizontally to read the full daily timeline.</p>
+<section class="context" aria-label="About this record">
+<p><em>Kyiv, Interrupted</em> is a measured record of the interruptions caused by air alerts in Kyiv City. Each horizontal line represents one day. Red marks show the intervals during which an alert was in force. An alert that crosses midnight continues into the next day's line but is counted only once.</p>
+<p>The project began keeping its own record on 10 October 2026. This update extends the score through the 00:50 all-clear on 16 December 2026. It uses the supplied Kyiv Digital archive through 12 December at 11:35:51, extended by four later completed intervals from alerts.in.ua and cross-checked against the independent Kyiv city tracker. It is a working snapshot, not a completed December record or a final reconciled total.</p>
+<p class="status">The repeated 03:00 hour on 25 October, when clocks moved back, cannot be resolved from the source's local timestamps alone. The original times and event order are preserved. Two later intervals have source-reported durations one minute shorter than their displayed endpoint differences. Both values are retained in the data.</p>
+<h2>Sources and method</h2>
+<p>Sources acknowledged: <a href="https://alerts.in.ua/">alerts.in.ua</a>; Kyiv City Military Administration (KCSA); <a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi">Kyiv Digital / Kyiv City open data</a>; and <a href="https://air-alert-stat.com/en/">Air Alert Stat</a>. The project also credits its own contemporaneous record-keeping. These sources have different coverage and counting conventions. Their totals are not forced into agreement.</p>
+<nav class="links" aria-label="Project documentation">
+<a href="DATA.md">Data and method</a>
+<a href="RECONCILIATION.md">Source note and reconciliation</a>
+<a href="data/intervals.json">Interval data</a>
+<a href="data/exceptions.csv">Exception ledger</a>
+</nav>
+</section>
+</main>
+</body>
+</html>
