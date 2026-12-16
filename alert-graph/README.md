@@ -5,7 +5,7 @@ Daily alert starts and time under alert, with trailing seven-day means. The dail
 - `kyiv_alerts_oct1-dec16_2026.csv` — merged daily series, with status and source per row
 - `dec13-16_supplement.csv` — Dec. 13–16 additions from the alert audit in `abdymok/40` (`method/index.html`)
 - `build_alert_graph.py` — regenerates the daily series and graph
-- `../herewego.csv` — historical Oct. 1–Dec. 12 input, unchanged
+- `../herewego.csv` — primary daily dataset, extended through Dec. 16 at 03:54 Kyiv time; Oct. 1–Dec. 12 rows retained unchanged
 
 ## Latest audited intervals
 
@@ -20,4 +20,4 @@ The audit retains alerts.in.ua's reported durations when they differ by a minute
 
 An alert is counted on the Kyiv calendar day on which it starts. Daily duration is the union of alert intervals within the day. Seven-day means use complete days only; the partial Dec. 16 row is excluded.
 
-Historical rows through Dec. 12 are carried forward unchanged from `herewego.csv`. The separate cumulative audit in `abdymok/40` reports 472 completed alerts and 15 days, 15 hours, 9 minutes and 53 seconds from its Oct. 10 baseline through the Dec. 16 00:50 all-clear. That cumulative audit is not arithmetically reconciled with the carried-forward daily CSV; the two totals must not be presented as interchangeable.
+Historical rows through Dec. 12 are carried forward unchanged. The four new daily rows are appended to the root `herewego.csv` and sourced to the `abdymok/40` audit. The separate cumulative audit in `abdymok/40` reports 472 completed alerts and 15 days, 15 hours, 9 minutes and 53 seconds from its Oct. 10 baseline through the Dec. 16 00:50 all-clear. That cumulative audit is not arithmetically reconciled with the carried-forward daily CSV; the two totals must not be presented as interchangeable.
