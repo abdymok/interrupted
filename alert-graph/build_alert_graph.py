@@ -47,7 +47,7 @@ with open(here / "kyiv_alerts_oct1-dec16_2026.csv", "w", newline="") as f:
         w.writerow([r["date"], r["a"], f'{r["h"]:.4f}', "" if np.isnan(a) else f"{a:.3f}",
                     "" if np.isnan(h) else f"{h:.3f}", r["status"], r["src"]])
 
-ink, mute, gold, bg = "#e9e6dc", "#8d8a82", "#d6b546", "#0b0b0b"
+ink, mute, gold, bg = "#171717", "#777777", "#a98200", "#ffffff"
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Gelasio", "DejaVu Serif"],
                      "text.color": ink, "axes.labelcolor": ink, "xtick.color": mute, "ytick.color": mute})
 fig, axes = plt.subplots(2, 1, figsize=(11, 8), sharex=True, facecolor=bg)
@@ -62,13 +62,13 @@ for ax, vals, rm, ylab in panels:
            linewidth=0.8, zorder=2)
     ax.plot(cdates, rm, color=gold, lw=2.2, zorder=3, solid_capstyle="round")
     ax.set_ylabel(ylab, fontsize=10)
-    ax.grid(axis="y", color="#2a2a2a", lw=0.6, zorder=0)
+    ax.grid(axis="y", color="#e3e3e3", lw=0.6, zorder=0)
     for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
-    ax.spines["bottom"].set_color("#444")
+    ax.spines["bottom"].set_color("#c8c8c8")
     ax.tick_params(length=0, labelsize=9)
     ax.set_xlim(d0 - dt.timedelta(1), d1 + dt.timedelta(1))
     ax.set_ylim(0, 15 if ylab.startswith("Alert") else 14)
-    ax.axvline(dt.date(2026, 12, 16) - dt.timedelta(0.5), color="#444", lw=0.8, ls=(0, (2, 3)), zorder=1)
+    ax.axvline(dt.date(2026, 12, 16) - dt.timedelta(0.5), color="#c8c8c8", lw=0.8, ls=(0, (2, 3)), zorder=1)
 # verified-zero / partial markers on the alert panel
 for r in rows:
     if r["a"] == 0 and r["date"] >= dt.date(2026, 12, 13):
@@ -88,13 +88,13 @@ ax.annotate(f"7-day mean\n{rH[-1]:.1f} h on Dec 15", xy=(cdates[-1], rH[-1]), xy
             ha="right", fontsize=9, color=gold, arrowprops=dict(arrowstyle="-", color=gold, lw=0.7))
 axes[0].text(dt.date(2026, 12, 16), axes[0].get_ylim()[1] * 0.97, "Dec 16\npartial", ha="center", va="top", fontsize=8, color=mute)
 
-fig.text(0.08, 0.93, "Kyiv air alerts, October 1–December 15, 2026", fontsize=19, ha="left")
+fig.text(0.08, 0.93, "Kyiv air alerts, October 1–December 16, 2026", fontsize=19, ha="left")
 fig.text(0.08, 0.885, "Daily observations (grey bars) with trailing seven-day mean (gold line). Citywide Kyiv alerts; "
          "an alert is counted on the day it starts.", fontsize=9.5, color=mute, ha="left")
 fig.text(0.08, 0.855, "Hours are the union of alert intervals within each day.", fontsize=9.5, color=mute, ha="left")
-fig.text(0.08, 0.105, "Dec 13: verified zero (filled dots). Dec 16: open dot = partial day, no alert verified as of 08:12 Kyiv time; "
+fig.text(0.08, 0.105, "Dec 13: verified zero (filled dots). Dec 16: partial day at 03:54 Kyiv time; one alert (00:11–00:50, 38 source-reported minutes); "
          "excluded from the mean.", fontsize=8.5, color=mute)
-fig.text(0.08, 0.075, "Means use complete 7-day windows only: first point Oct 7, last point Dec 15. Dec 13–15 come from the alert audit in abdymok/40; "
+fig.text(0.08, 0.075, "Means use complete 7-day windows only: first point Oct 7, last point Dec 15. Dec 13–16 come from the alert audit in abdymok/40; "
          "Oct 1–Dec 12 from herewego.csv.", fontsize=8.5, color=mute)
 fig.text(0.08, 0.045, "Source: abdymok/interrupted herewego.csv; abdymok/40 alert audit.  Kyiv time.", fontsize=8.5, color=mute)
 for ext, kw in (("png", {"dpi": 200}), ("svg", {})):
@@ -104,6 +104,6 @@ tot_a = sum(r["a"] for r in rows); tot_h = sum(r["h"] for r in rows)
 print("coverage", rows[0]["date"], rows[-1]["date"], len(rows), "days")
 print("total alerts", tot_a, "total hours", round(tot_h, 4))
 print("Oct 1-Dec 15 complete: alerts", int(A.sum()), "hours", round(H.sum(), 4))
-print("last 7d mean (Dec 8-14): alerts", round(rA[-1], 3), "hours", round(rH[-1], 3))
+print("last 7d mean (Dec 9-15): alerts", round(rA[-1], 3), "hours", round(rH[-1], 3))
 print("min 7d mean alerts", round(np.nanmin(rA), 3), cdates[int(np.nanargmin(rA))], "hours", round(np.nanmin(rH), 3), cdates[int(np.nanargmin(rH))])
 print("max 7d mean alerts", round(np.nanmax(rA), 3), cdates[int(np.nanargmax(rA))], "hours", round(np.nanmax(rH), 3), cdates[int(np.nanargmax(rH))])
