@@ -29,14 +29,14 @@ The live alerts.in.ua history API has a rolling historical window, so it cannot 
 
 ## Current working snapshot
 
-The score and compact interval file are now filtered to the agreed 10 October start. The supplied Kyiv Digital archive yields **404 intervals** through **12 December 2026 at 11:35:51 Kyiv time**, with an endpoint-derived duration of **13 days, 14 hours, 35 minutes and 9 seconds**. These are provisional figures from one source snapshot, not the final reconciled count or duration.
+The score and compact interval file are now filtered to the agreed 10 October start. The supplied Kyiv Digital archive yields 404 intervals through 12 December 2026 at 11:35:51 Kyiv time. Four later completed intervals from alerts.in.ua, cross-checked against the independent Kyiv city tracker, extend the score to **408 intervals through 16 December at 00:50**. The endpoint-derived duration is **13 days, 16 hours, 46 minutes and 9 seconds**. These remain provisional, source-specific figures.
 
 The earlier 475-interval snapshot began on 1 October and included 71 intervals before the project's start. It is retained here only as a record of the exploratory stage. Its total must not be used as the project's measure.
 
 ## Publication standard
 
-The published score should state its coverage dates, Kyiv City scope, source acknowledgements and measurement cutoff. Its final count and duration must be calculated from the validated interval set for 10 October–31 December. The present graphic is a working visualisation of the filtered Kyiv Digital snapshot and remains provisional pending comparison with contemporaneous notes, alerts.in.ua and KCSA records.
+The published score should state its coverage dates, Kyiv City scope, source acknowledgements and measurement cutoff. Its final count and duration must be calculated from the validated interval set for 10 October–31 December. The present graphic is a working visualisation of the filtered Kyiv Digital snapshot plus four later alerts.in.ua intervals. For the same period, the separate ukraine@war reconciliation records 472 completed alerts and 15 days, 15 hours, 9 minutes and 53 seconds. The difference of 64 intervals and 1 day, 22 hours, 23 minutes and 44 seconds remains unresolved; the two datasets must not be blended.
 
 No source series is treated as infallible. No source series is silently blended into another. The purpose is a clear, honest and auditable record.
 
-No merge or deployment has been made.
+The score remains a working record, not a certified registry or final quarter total.
