@@ -21,11 +21,17 @@ These sources have different coverage, update schedules and counting conventions
 
 ## Current working snapshot
 
-The score and compact interval file have now been filtered to the agreed project start of **10 October 2026**. This working snapshot contains **404 intervals** from the supplied Kyiv Digital archive through **12 December 2026 at 11:35:51 Kyiv time**. The endpoint-derived total is **13 days, 14 hours, 35 minutes and 9 seconds**. This is a source-specific working figure, not the final reconciled project count or duration.
+The score contains **408 intervals** from the agreed project start of **10 October 2026** through the **00:50 all-clear on 16 December 2026**. The base set contains 404 intervals from the supplied Kyiv Digital archive through 12 December 2026 at 11:35:51. Four later completed intervals from alerts.in.ua extend the record: Dec. 14, 11:55–12:25; Dec. 15, 10:52–11:02 and 21:19–22:11; and Dec. 16, 00:11–00:50. The later intervals are cross-checked against the independent Kyiv city tracker. No completed citywide interval is recorded on Dec. 13.
 
-The earlier, unfiltered Kyiv Digital snapshot contained 475 intervals from 1 October through the same cutoff. Filtering out the 71 intervals that began before 10 October leaves 404. The earlier 475-interval total and its 16-day, 1-hour, 2-minute, 44-second duration must not be presented as the project's figures.
+Summing displayed endpoint differences gives **13 days, 16 hours, 46 minutes and 9 seconds** under alert. The elapsed measurement window is **67 days, 1 hour and 50 minutes**, including the 25-hour day on Oct. 25. Time under alert is **20.42%** of the elapsed window. The base set has 11 intervals crossing midnight and no overlapping intervals. Twenty-five history-derived intervals have no matching airAlert UID and remain explicitly marked as such in the compact file.
 
-Basic structural checks on the filtered set find 11 intervals crossing midnight and no overlapping intervals. Twenty-five history-derived intervals have no matching airAlert UID and remain explicitly marked as such in the compact file.
+The later intervals retain both displayed endpoints and source-reported durations. For Dec. 15, 10:52–11:02, the source reports 9 minutes while the displayed endpoints span 10. For Dec. 16, 00:11–00:50, the source reports 38 minutes while the displayed endpoints span 39. The score uses endpoint differences for its cumulative duration and bar lengths. The source-reported values are retained in the interval notes.
+
+The earlier, unfiltered Kyiv Digital snapshot contained 475 intervals from 1 October through 12 December. Filtering out the 71 intervals that began before 10 October leaves the original 404-interval base. The earlier 475-interval total and its 16-day, 1-hour, 2-minute, 44-second duration must not be presented as the project's figures.
+
+## Difference from the ukraine@war working reconciliation
+
+For the same period beginning 10 October and ending at the Dec. 16, 00:50 all-clear, the score records 408 intervals and 13 days, 16 hours, 46 minutes and 9 seconds by displayed endpoint differences. The separate ukraine@war working reconciliation records 472 completed alerts and 15 days, 15 hours, 9 minutes and 53 seconds by source-reported durations. The difference is 64 intervals and 1 day, 22 hours, 23 minutes and 44 seconds. This remains unresolved. The datasets are not blended or normalized.
 
 The Kyiv Digital archive included airAlert.json and airAlertHistory.json. The latter has an XML payload despite its .json filename. Its outer event items use state 1 for alert start and 0 for alert end, with a created_at timestamp. Nested cause labels are not separate events. The original archive and source-file hashes are retained in the working research notes.
 
@@ -41,4 +47,4 @@ Kyiv's clocks moved back on 25 October, repeating the local 03:00 hour. The Kyiv
 
 ## Status
 
-This is a working branch, not a publication. The score now reflects the correct project start and a clearly labelled Kyiv Digital snapshot, but it remains provisional pending comparison with the project's contemporaneous notes, alerts.in.ua and KCSA records. No merge or deployment has been made.
+This is a working, source-specific snapshot through 16 December 2026, 00:50 Kyiv time. The four later alerts.in.ua intervals are cross-checked against the independent Kyiv city tracker. The remaining difference from the separate ukraine@war reconciliation is explicit and unresolved.
