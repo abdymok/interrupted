@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Build the Kyiv air-alert graph, Oct 1 - Dec 15, 2026.
+"""Build the Kyiv air-alert graph, Oct 1 - Dec 16, 2026.
 
 Inputs (never modified):
   ../herewego.csv              primary daily series (Oct 1 - Dec 12)
-  dec13-15_supplement.csv      Dec 13-15 from the abdymok/40 alert audit
+  dec13-16_supplement.csv      Dec 13-16 from the abdymok/40 alert audit
 Outputs (in this folder):
-  kyiv_alerts_oct1-dec15_2026.csv, .png, .svg
+  kyiv_alerts_oct1-dec16_2026.csv, .png, .svg
 Rolling means are trailing 7-day means over complete days only: they start
-Oct 7 (first full window) and end Dec 14 (last complete day).
+Oct 7 (first full window) and end Dec 15 (last complete day).
 """
 import csv, pathlib, datetime as dt
 import matplotlib
@@ -21,11 +21,11 @@ rows = []
 for r in csv.DictReader(open(here.parent / "herewego.csv")):
     rows.append(dict(date=dt.date.fromisoformat(r["date"]), a=int(r["alerts_started"]),
                      h=float(r["alert_duration_hours_union"]), status="complete", src="herewego.csv"))
-for r in csv.DictReader(open(here / "dec13-15_supplement.csv")):
+for r in csv.DictReader(open(here / "dec13-16_supplement.csv")):
     rows.append(dict(date=dt.date.fromisoformat(r["date"]), a=int(r["alerts_started"]),
                      h=float(r["alert_duration_hours_union"]), status=r["status"], src="abdymok/40 audit"))
 rows.sort(key=lambda r: r["date"])
-d0, d1 = dt.date(2026, 10, 1), dt.date(2026, 12, 15)
+d0, d1 = dt.date(2026, 10, 1), dt.date(2026, 12, 16)
 assert rows[0]["date"] == d0 and rows[-1]["date"] == d1
 assert [r["date"] for r in rows] == [d0 + dt.timedelta(i) for i in range((d1 - d0).days + 1)]
 
@@ -39,7 +39,7 @@ rA, rH = roll(A), roll(H)
 cdates = [r["date"] for r in complete]
 byd = {d: (a, h) for d, a, h in zip(cdates, rA, rH)}
 
-with open(here / "kyiv_alerts_oct1-dec15_2026.csv", "w", newline="") as f:
+with open(here / "kyiv_alerts_oct1-dec16_2026.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["date", "alerts_started", "alert_hours", "alerts_7day_mean", "hours_7day_mean", "status", "source"])
     for r in rows:
@@ -68,7 +68,7 @@ for ax, vals, rm, ylab in panels:
     ax.tick_params(length=0, labelsize=9)
     ax.set_xlim(d0 - dt.timedelta(1), d1 + dt.timedelta(1))
     ax.set_ylim(0, 15 if ylab.startswith("Alert") else 14)
-    ax.axvline(dt.date(2026, 12, 15) - dt.timedelta(0.5), color="#444", lw=0.8, ls=(0, (2, 3)), zorder=1)
+    ax.axvline(dt.date(2026, 12, 16) - dt.timedelta(0.5), color="#444", lw=0.8, ls=(0, (2, 3)), zorder=1)
 # verified-zero / partial markers on the alert panel
 for r in rows:
     if r["a"] == 0 and r["date"] >= dt.date(2026, 12, 13):
@@ -81,29 +81,29 @@ axes[1].xaxis.set_minor_locator(mdates.DayLocator())
 
 # direct labels for the rolling mean
 ax = axes[0]
-ax.annotate(f"7-day mean\n{rA[-1]:.1f} on Dec 14", xy=(cdates[-1], rA[-1]), xytext=(dt.date(2026, 12, 13), 11.0), textcoords="data",
+ax.annotate(f"7-day mean\n{rA[-1]:.1f} on Dec 15", xy=(cdates[-1], rA[-1]), xytext=(dt.date(2026, 12, 13), 11.0), textcoords="data",
             ha="right", fontsize=9, color=gold, arrowprops=dict(arrowstyle="-", color=gold, lw=0.7))
 ax = axes[1]
-ax.annotate(f"7-day mean\n{rH[-1]:.1f} h on Dec 14", xy=(cdates[-1], rH[-1]), xytext=(dt.date(2026, 12, 13), 9.0), textcoords="data",
+ax.annotate(f"7-day mean\n{rH[-1]:.1f} h on Dec 15", xy=(cdates[-1], rH[-1]), xytext=(dt.date(2026, 12, 13), 9.0), textcoords="data",
             ha="right", fontsize=9, color=gold, arrowprops=dict(arrowstyle="-", color=gold, lw=0.7))
-axes[0].text(dt.date(2026, 12, 15), axes[0].get_ylim()[1] * 0.97, "Dec 15\npartial", ha="center", va="top", fontsize=8, color=mute)
+axes[0].text(dt.date(2026, 12, 16), axes[0].get_ylim()[1] * 0.97, "Dec 16\npartial", ha="center", va="top", fontsize=8, color=mute)
 
 fig.text(0.08, 0.93, "Kyiv air alerts, October 1–December 15, 2026", fontsize=19, ha="left")
 fig.text(0.08, 0.885, "Daily observations (grey bars) with trailing seven-day mean (gold line). Citywide Kyiv alerts; "
          "an alert is counted on the day it starts.", fontsize=9.5, color=mute, ha="left")
 fig.text(0.08, 0.855, "Hours are the union of alert intervals within each day.", fontsize=9.5, color=mute, ha="left")
-fig.text(0.08, 0.105, "Dec 13: verified zero (filled dots). Dec 15: open dot = partial day, no alert verified as of 08:12 Kyiv time; "
+fig.text(0.08, 0.105, "Dec 13: verified zero (filled dots). Dec 16: open dot = partial day, no alert verified as of 08:12 Kyiv time; "
          "excluded from the mean.", fontsize=8.5, color=mute)
-fig.text(0.08, 0.075, "Means use complete 7-day windows only: first point Oct 7, last point Dec 14. Dec 13–15 come from the alert audit in abdymok/40; "
+fig.text(0.08, 0.075, "Means use complete 7-day windows only: first point Oct 7, last point Dec 15. Dec 13–15 come from the alert audit in abdymok/40; "
          "Oct 1–Dec 12 from herewego.csv.", fontsize=8.5, color=mute)
 fig.text(0.08, 0.045, "Source: abdymok/interrupted herewego.csv; abdymok/40 alert audit.  Kyiv time.", fontsize=8.5, color=mute)
 for ext, kw in (("png", {"dpi": 200}), ("svg", {})):
-    fig.savefig(here / f"kyiv-air-alerts-oct1-dec15-2026.{ext}", facecolor=bg, **kw)
+    fig.savefig(here / f"kyiv-air-alerts-oct1-dec16-2026.{ext}", facecolor=bg, **kw)
 
 tot_a = sum(r["a"] for r in rows); tot_h = sum(r["h"] for r in rows)
 print("coverage", rows[0]["date"], rows[-1]["date"], len(rows), "days")
 print("total alerts", tot_a, "total hours", round(tot_h, 4))
-print("Oct 1-Dec 14 complete: alerts", int(A.sum()), "hours", round(H.sum(), 4))
+print("Oct 1-Dec 15 complete: alerts", int(A.sum()), "hours", round(H.sum(), 4))
 print("last 7d mean (Dec 8-14): alerts", round(rA[-1], 3), "hours", round(rH[-1], 3))
 print("min 7d mean alerts", round(np.nanmin(rA), 3), cdates[int(np.nanargmin(rA))], "hours", round(np.nanmin(rH), 3), cdates[int(np.nanargmin(rH))])
 print("max 7d mean alerts", round(np.nanmax(rA), 3), cdates[int(np.nanargmax(rA))], "hours", round(np.nanmax(rH), 3), cdates[int(np.nanargmax(rH))])
