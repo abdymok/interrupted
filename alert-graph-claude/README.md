@@ -18,6 +18,9 @@ First full week (Oct. 1-7): 7.7 alerts and 5.0 hours a day. Latest (Dec. 9-15): 
 
 ## Method
 
+- Red marks the Dec. 15 ballistic missile strike (at least 7 killed). Record:
+  https://abdymok.github.io/40/articles/critical-infrastructure-damage.html#2026-12-16-kyiv-ballistic-strike-seven-killed
+
 - An alert counts on the Kyiv calendar day it starts. Hours are the file's daily union of alert intervals.
 - Seven-day averages are trailing, use complete days only and start Oct. 7. Dec. 16 is excluded.
 - Status and source for Dec. 13-16 come from `../alert-graph/dec13-16_supplement.csv`.

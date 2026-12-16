@@ -14,6 +14,8 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 PARTIAL = pd.Timestamp("2026-12-16")
 INK, MUTED, BAR, GRID = "#1a1a1a", "#5c5c5c", "#b8b8b8", "#e6e6e6"
+RED = "#c4161c"  # reserved for the Dec. 15 strike marker
+STRIKE = pd.Timestamp("2026-12-15")
 
 d = pd.read_csv(HERE.parent / "herewego.csv", parse_dates=["date"]).set_index("date")
 assert d.index.equals(pd.date_range("2026-10-01", PARTIAL)), "missing or duplicate days"
@@ -72,6 +74,16 @@ for ax, daily, mean, title, top, step, fmt in panels:
                 xytext=(6, 0), textcoords="offset points", ha="left", va="center",
                 fontsize=10.5, linespacing=1.4, annotation_clip=False)
 
+# Dec. 15 ballistic missile strike. Marks the date, not an exact time.
+# Record: https://abdymok.github.io/40/articles/critical-infrastructure-damage.html#2026-12-16-kyiv-ballistic-strike-seven-killed
+for ax, daily, mean, title, top, step, fmt in panels:
+    ax.bar([STRIKE], [out.loc[STRIKE, daily]], width=0.72, color=RED, linewidth=0, zorder=2)
+    ax.plot([STRIKE, STRIKE], [out.loc[STRIKE, mean] + top * 0.035, top * 0.66],
+            color=RED, linewidth=1.6, zorder=4)
+    ax.annotate("Dec. 15 ballistic strike\nAt least 7 killed", (STRIKE, top * 0.68),
+                xytext=(5, 0), textcoords="offset points", ha="right", va="bottom",
+                color=RED, fontsize=10.5, linespacing=1.4)
+
 ax = axes[1]
 ticks = [pd.Timestamp(f"2026-{m}") for m in
          ("10-01", "10-15", "11-01", "11-15", "12-01", "12-16")]
@@ -91,7 +103,7 @@ fig.legend([h[i] for i in order], [l[i] for i in order], loc="upper left",
            bbox_to_anchor=(0.047, 0.908), ncol=3, frameon=False, fontsize=10.5)
 fig.text(0.055, 0.052, "*Dec. 16 is a partial day, cut off at 03:54, and is excluded from the averages. "
          "Averages begin Oct. 7, the first full seven-day window.", fontsize=9.5, color=MUTED)
-fig.text(0.055, 0.022, "Source: project dataset herewego.csv (abdymok/interrupted). "
+fig.text(0.055, 0.022, "Source: project dataset. "
          "An alert counts on the day it starts.", fontsize=9.5, color=MUTED)
 
 stem = HERE / "kyiv-air-alerts-oct1-dec16-2026"
