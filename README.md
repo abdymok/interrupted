@@ -1,13 +1,16 @@
 # Kyiv, Interrupted
 
-The Sound of the Sirens.
+## The Sound of the Sirens
 
-A measured score of Kyiv City air-alert intervals, October–December 2026.
+A measured record of Kyiv City air-alert interruptions, October–December 2026.
 
-The current daily series runs from October 1 through December 16, 2026. The latest partial-day entry includes only completed intervals through the 00:50 all-clear. A citywide alert sounding at the time of the Dec. 16 update is excluded until it ends.
+The landing page presents the interval-level score from 10 October through the 00:50 all-clear on 16 December: **408 intervals** and **13 days, 16 hours, 46 minutes and 9 seconds** by displayed endpoint differences. Four later completed intervals are recorded in alerts.in.ua history and cross-checked against the independent Kyiv city tracker.
 
-- [Open the air-alert graph and daily data](alert-graph/)
-- [Primary daily CSV](herewego.csv)
-- [Method and source notes](alert-graph/README.md)
+- [Open the measured score](index.html)
+- [Data and method](DATA.md)
+- [Source note and reconciliation](RECONCILIATION.md)
+- [Compact interval data](data/intervals.json)
+- [Daily alert count and duration graph](alert-graph/)
+- [Daily aggregate CSV](herewego.csv)
 
-The seven-day means use complete days only. The Dec. 16 partial day is excluded from the rolling means.
+The daily aggregate series and interval-level score are separate datasets with different counting conventions. They are not combined. The difference between the interval score and the separate ukraine@war working reconciliation remains unresolved and is documented in DATA.md.
