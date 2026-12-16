@@ -14,7 +14,7 @@ Daily alert starts and time under alert, with trailing seven-day means. The dail
 - Dec. 15: two alerts, 10:52–11:02 (9 minutes reported) and 21:19–22:11 (52 minutes), 61 minutes total.
 - Dec. 16: one alert, 00:11–00:50 (38 minutes reported); partial day at the 03:54 cut-off.
 
-The audit retains alerts.in.ua's reported durations when they differ by a minute from the displayed clock endpoints. The Dec. 15 and Dec. 16 intervals are also present in the independent Kyiv city tracker. The Dec. 16 reconciliation in `abdymok/40/method/index.html` was checked at 03:38 Kyiv time; the dataset's requested cut-off is 03:54.
+The audit retains interval-specific source durations when they differ by a minute from displayed endpoints. At 03:54, the alerts.in.ua SITREP confirms one Kyiv City alert on Dec. 16, totaling 38 minutes, and no active citywide Kyiv warning. Its Dec. 15 daily aggregate is 62 minutes, one minute above the two interval-specific durations (9 + 52 = 61 minutes); the dataset preserves the interval sum and records the discrepancy. The Dec. 15–16 intervals are also present in the independent Kyiv city tracker.
 
 ## Calculation
 
