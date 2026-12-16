@@ -1,5 +1,5 @@
 date,alerts_started,alert_duration_hours_union,status,source_note
 2026-12-13,0,0.0000,verified_zero,"abdymok/40 method/index.html alert audit: no Dec. 13 citywide alert; Dec. 12 11:35 all-clear remained latest event at Dec. 14 check."
 2026-12-14,1,0.5000,complete,"abdymok/40 method/index.html alert audit: Kyiv Digital citywide interval 11:55-12:25, 30 minutes."
-2026-12-15,2,1.0167,complete,"abdymok/40 method/index.html, Dec. 16 03:38 Kyiv reconciliation: 10:52-11:02 (9 minutes reported) and 21:19-22:11 (52 minutes); source-reported total 61 minutes. Independent Kyiv tracker confirms both intervals."
-2026-12-16,1,0.6333,partial,"abdymok/40 method/index.html, Dec. 16 03:38 Kyiv reconciliation: 00:11-00:50 (38 minutes reported). No later completed interval recorded by the 03:38 reconciliation; series cut off at 03:54 Kyiv time."
+2026-12-15,2,1.0167,complete,"abdymok/40 method/index.html, Dec. 16 03:38 Kyiv reconciliation: 10:52-11:02 (9 minutes reported) and 21:19-22:11 (52 minutes); interval-specific total 61 minutes. The alerts.in.ua 03:54 SITREP gives a daily aggregate of 1 h 2 min (62 minutes); retain the interval sum and disclose the one-minute difference."
+2026-12-16,1,0.6333,partial,"abdymok/40 method/index.html, Dec. 16 03:54 alerts.in.ua SITREP confirms one Kyiv City alert totaling 38 minutes and no active citywide Kyiv warning at the cut-off. Interval: 00:11-00:50 (38 minutes reported)."
