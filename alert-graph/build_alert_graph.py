@@ -2,8 +2,8 @@
 """Build the Kyiv air-alert graph, Oct 1 - Dec 16, 2026.
 
 Inputs (never modified):
-  ../herewego.csv              primary daily series (Oct 1 - Dec 12)
-  dec13-16_supplement.csv      Dec 13-16 from the abdymok/40 alert audit
+  ../herewego.csv              primary daily series (Oct 1 - Dec 16)
+  dec13-16_supplement.csv      Dec 13-16 provenance/status from the abdymok/40 alert audit
 Outputs (in this folder):
   kyiv_alerts_oct1-dec16_2026.csv, .png, .svg
 Rolling means are trailing 7-day means over complete days only: they start
@@ -18,12 +18,13 @@ import numpy as np
 
 here = pathlib.Path(__file__).resolve().parent
 rows = []
+audit = {r["date"]: r for r in csv.DictReader(open(here / "dec13-16_supplement.csv"))}
 for r in csv.DictReader(open(here.parent / "herewego.csv")):
-    rows.append(dict(date=dt.date.fromisoformat(r["date"]), a=int(r["alerts_started"]),
-                     h=float(r["alert_duration_hours_union"]), status="complete", src="herewego.csv"))
-for r in csv.DictReader(open(here / "dec13-16_supplement.csv")):
-    rows.append(dict(date=dt.date.fromisoformat(r["date"]), a=int(r["alerts_started"]),
-                     h=float(r["alert_duration_hours_union"]), status=r["status"], src="abdymok/40 audit"))
+    day = r["date"]
+    status = audit[day]["status"] if day in audit else "complete"
+    src = "abdymok/40 audit" if day in audit else "herewego.csv"
+    rows.append(dict(date=dt.date.fromisoformat(day), a=int(r["alerts_started"]),
+                     h=float(r["alert_duration_hours_union"]), status=status, src=src))
 rows.sort(key=lambda r: r["date"])
 d0, d1 = dt.date(2026, 10, 1), dt.date(2026, 12, 16)
 assert rows[0]["date"] == d0 and rows[-1]["date"] == d1
