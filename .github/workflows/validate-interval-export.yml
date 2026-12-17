@@ -6,6 +6,11 @@ on:
       - "data/intervals.json"
       - "data/intervals.csv"
       - "scripts/export_intervals_csv.py"
+      - "scripts/validate_score.py"
+      - "data/daily-score.csv"
+      - "score.svg"
+      - "herewego.csv"
+      - "alert-graph/**"
       - ".github/workflows/validate-interval-export.yml"
   push:
     branches:
@@ -31,3 +36,5 @@ jobs:
           python-version: "3.12"
       - name: Verify committed interval CSV
         run: python scripts/export_intervals_csv.py --check
+      - name: Validate score totals, daily roll-up and published graphs
+        run: python scripts/validate_score.py
