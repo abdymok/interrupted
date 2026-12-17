@@ -1,0 +1,33 @@
+name: Validate interval CSV export
+
+on:
+  pull_request:
+    paths:
+      - "data/intervals.json"
+      - "data/intervals.csv"
+      - "scripts/export_intervals_csv.py"
+      - ".github/workflows/validate-interval-export.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "data/intervals.json"
+      - "data/intervals.csv"
+      - "scripts/export_intervals_csv.py"
+      - ".github/workflows/validate-interval-export.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  interval-export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify committed interval CSV
+        run: python scripts/export_intervals_csv.py --check
