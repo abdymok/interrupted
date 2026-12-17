@@ -1,0 +1,10 @@
+existing_interval_no,city_start_local,city_end_local,city_endpoint_seconds,original_start_local,original_end_local,original_source,relationship,decision
+405,2026-12-14 11:55:24,2026-12-14 12:25:39,1815,2026-12-14 11:55,2026-12-14 12:25,alerts.in.ua Kyiv history,Same interval; city history confirms to the minute,Preserve original source attribution; retain city timestamps as corroboration
+406,2026-12-15 10:52:21,2026-12-15 11:02:02,581,2026-12-15 10:52,2026-12-15 11:02,alerts.in.ua Kyiv history,Same interval; city history confirms to the minute,Preserve original source attribution; retain city timestamps as corroboration
+407,2026-12-15 21:19:04,2026-12-15 22:11:23,3139,2026-12-15 21:19,2026-12-15 22:11,alerts.in.ua Kyiv history,Same interval; city history confirms to the minute,Preserve original source attribution; retain city timestamps as corroboration
+408,2026-12-16 00:11:56,2026-12-16 00:50:49,2333,2026-12-16 00:11,2026-12-16 00:50,alerts.in.ua Kyiv history,Same interval; city history confirms to the minute,Preserve original source attribution; retain city timestamps as corroboration
+,2026-12-16 04:07:13,2026-12-16 04:19:05,712,,,Kyiv city airAlertHistory,New completed interval after the existing score cutoff,Candidate for next score revision; not yet included in published 408
+,2026-12-16 12:19:08,2026-12-16 12:54:46,2138,,,Kyiv city airAlertHistory,New completed interval after the existing score cutoff,Candidate for next score revision; not yet included in published 408
+,2026-12-16 15:50:25,2026-12-16 16:17:46,1641,,,Kyiv city airAlertHistory,New completed interval after the existing score cutoff,Candidate for next score revision; not yet included in published 408
+,2026-12-16 22:49:31,2026-12-16 23:05:30,959,,,Kyiv city airAlertHistory,New completed interval after the existing score cutoff,Candidate for next score revision; not yet included in published 408
+,2026-12-17 04:04:06,2026-12-17 04:13:57,591,,,Kyiv city airAlertHistory,New completed interval after the existing score cutoff,Candidate for next score revision; not yet included in published 408
