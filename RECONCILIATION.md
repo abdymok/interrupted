@@ -10,10 +10,10 @@ The score covers 10 October–31 December 2026. It records Kyiv City only, not K
 
 The project credits four public sources:
 
-1. **alerts.in.ua** — interval-level history and API.
+1. **Kyiv Data Portal / Kyiv Digital** — the public `airAlert.json` interval dataset and `airAlertHistory` JSON resource, used for new collection.
 2. **Kyiv City Military Administration (KCSA)** — local official confirmation and corrections.
-3. **Kyiv Digital** — the city's published alert data.
-4. **Air Alert Stat** — a public comparison series that combines Kyiv Digital data with alerts.in.ua.
+3. **alerts.in.ua** — retained only as the historically attributed source for four earlier intervals, now corroborated by the city history feed.
+4. **Air Alert Stat** — a historical comparison reference only, not a source for new collection.
 
 The project also credits its own contemporaneous record-keeping. Its dated notes and snapshots are retained as part of the record's provenance.
 
@@ -29,7 +29,7 @@ The city source feeds have different structures and coverage. `airAlert.json` is
 
 ## Current working snapshot
 
-The score and compact interval file are now filtered to the agreed 10 October start. The supplied Kyiv Digital archive yields 404 intervals through 12 December 2026 at 11:35:51 Kyiv time. Four later completed intervals from alerts.in.ua, cross-checked against the independent Kyiv city tracker, extend the score to **408 intervals through 16 December at 00:50**. The endpoint-derived duration is **13 days, 16 hours, 46 minutes and 9 seconds**. These remain provisional, source-specific figures.
+The score and compact interval file are filtered to the agreed 10 October start. The supplied Kyiv Digital archive yields 404 intervals through 12 December 2026 at 11:35:51 Kyiv time. Four later completed intervals originally attributed to alerts.in.ua are corroborated by the city history feed to the minute. Five additional intervals are reconstructed from the public city history. The current score is **413 intervals through 17 December at 04:13:57**, with endpoint-derived duration **13 days, 18 hours, 26 minutes and 50 seconds**. These remain provisional, source-specific figures.
 
 The earlier 475-interval snapshot began on 1 October and included 71 intervals before the project's start. It is retained here only as a record of the exploratory stage. Its total must not be used as the project's measure.
 
@@ -40,11 +40,11 @@ The first unauthenticated retrieval of the public city feeds is preserved in the
 
 The Dec. 17 history confirms all 404 intervals in the existing Kyiv Digital base exactly to the second. It also corroborates the four later alerts.in.ua-attributed intervals to the minute. Their original source attribution remains unchanged. Five additional completed intervals occur after the current score cutoff: Dec. 16, 04:07:13–04:19:05; 12:19:08–12:54:46; 15:50:25–16:17:46; 22:49:31–23:05:30; and Dec. 17, 04:04:06–04:13:57. They total 1:40:41 by displayed endpoints. See [the nine-row reconciliation addendum](data/city-history-reconciliation-2026-12-17.csv).
 
-The published score remains 408 intervals through Dec. 16, 00:50 until the full score, daily aggregate, graph and validation are updated together. The five later intervals are identified candidates, not silently inserted into the current published totals.
+The score has now been regenerated as 413 intervals through Dec. 17, 04:13:57. The five later intervals are records 409–413, attributed to the public city `airAlertHistory` JSON resource. The daily aggregate graph through Dec. 16 has also been updated with the four Dec. 16 additions; the Dec. 17 interval is included in the score but falls outside that graph's date range.
 
 ## Publication standard
 
-The published score should state its coverage dates, Kyiv City scope, source acknowledgements and measurement cutoff. Its final count and duration must be calculated from the validated interval set for 10 October–31 December. The present graphic is a working visualisation of the filtered Kyiv Digital snapshot plus four later alerts.in.ua intervals. For the same period, the separate ukraine@war reconciliation records 472 completed alerts and 15 days, 15 hours, 9 minutes and 53 seconds. The difference of 64 intervals and 1 day, 22 hours, 23 minutes and 44 seconds remains unresolved; the two datasets must not be blended.
+The published score should state its coverage dates, Kyiv City scope, source acknowledgements and measurement cutoff. Its final count and duration must be calculated from the validated interval set for 10 October–31 December. The present graphic is a working visualisation of the filtered Kyiv Digital snapshot, four historically alerts.in.ua-attributed intervals corroborated by city history, and five later intervals reconstructed from the public city history. For the same period, the separate ukraine@war reconciliation records 472 completed alerts and 15 days, 15 hours, 9 minutes and 53 seconds. The difference of 64 intervals and 1 day, 22 hours, 23 minutes and 44 seconds remains unresolved; the two datasets must not be blended.
 
 No source series is treated as infallible. No source series is silently blended into another. The purpose is a clear, honest and auditable record.
 
