@@ -29,9 +29,13 @@ The later intervals retain both displayed endpoints and source-reported duration
 
 The earlier, unfiltered Kyiv Digital snapshot contained 475 intervals from 1 October through 12 December. Filtering out the 71 intervals that began before 10 October leaves the original 404-interval base. The earlier 475-interval total and its 16-day, 1-hour, 2-minute, 44-second duration must not be presented as the project's figures.
 
-## Difference from the ukraine@war working reconciliation
+## Comparison with the ukraine@war working reconciliation
 
-For the same period beginning 10 October and ending at the Dec. 16, 00:50 all-clear, the score records 408 intervals and 13 days, 16 hours, 46 minutes and 9 seconds by displayed endpoint differences. The separate ukraine@war working reconciliation records 472 completed alerts and 15 days, 15 hours, 9 minutes and 53 seconds by source-reported durations. The difference is 64 intervals and 1 day, 22 hours, 23 minutes and 44 seconds. This remains unresolved. The datasets are not blended or normalized.
+The earlier comparison incorrectly described the two totals as covering the same period. They do not. The interval score in this repository begins on 10 October and contains 408 intervals through the Dec. 16, 00:50 all-clear. The 40 project's 472-alert / 15 days, 15 hours, 9 minutes and 53 seconds total is retrospective from Oct. 1, so it includes the Oct. 1–9 baseline. The 64-interval and 1 day, 22 hours, 23 minutes and 44 seconds differences are therefore a start-date scope difference in the published aggregates, not evidence of 64 missing intervals during the common Oct. 10–Dec. 16 period. They are not a record-level reconciliation of the Oct. 1–9 baseline.
+
+The daily series in this repository totals 408 alert starts from Oct. 10 through Dec. 16, matching the interval score. The Oct. 1–9 interval-level reconstruction in the 40 notes remains incomplete. October's monthly aggregates also differ: the 40 working record reports 217 alerts and approximately 184 hours 23 minutes; Kyiv Digital's dataset reports 224 alerts and 194 hours 53 minutes 23 seconds by displayed endpoints. The seven-alert and duration differences remain localized to October, but their event-level identities and exact allocation are not established. Do not infer interval identities from monthly totals or blend the datasets.
+
+`data/intervals.csv` is the flat, reproducible export of the 408 records in `data/intervals.json`. It preserves source record class, local endpoints, endpoint span, and separately available source-reported durations. It does not add the missing Oct. 1–9 intervals.
 
 The Kyiv Digital archive included airAlert.json and airAlertHistory.json. The latter has an XML payload despite its .json filename. Its outer event items use state 1 for alert start and 0 for alert end, with a created_at timestamp. Nested cause labels are not separate events. The original archive and source-file hashes are retained in the working research notes.
 

@@ -10,6 +10,7 @@ The current score runs from 10 October through the 00:50 all-clear on 16 Decembe
 - [Data and method](DATA.md)
 - [Source note and reconciliation](RECONCILIATION.md)
 - [Compact interval data](data/intervals.json)
+- [Interval-level CSV export](data/intervals.csv) — 408 source-attributed intervals
 - [Exception ledger](data/exceptions.csv)
 
-The score is a working source-specific snapshot. The separate ukraine@war reconciliation records 472 completed alerts over the same period. The 64-interval difference remains unresolved and is not normalized.
+The score is a working source-specific snapshot. The 472-alert ukraine@war total is retrospective from Oct. 1, while this score begins Oct. 10; the apparent 64-alert difference is a start-date scope mismatch, not a same-period gap. The Oct. 1–9 event-level record and the seven-alert October aggregate difference remain unresolved. The datasets are not blended.
