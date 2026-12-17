@@ -10,10 +10,10 @@ Kyiv City only is included. Kyiv Oblast and nationwide alerts are excluded. Cros
 
 The project acknowledges four sources:
 
-- [alerts.in.ua](https://alerts.in.ua/) — interval-level alert history and API.
+- [Kyiv Data Portal — Kyiv air-alert dataset](https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi) — primary source for new collection: public `airAlert.json` and `airAlertHistory` JSON resources, retrieved without authentication.
 - Kyiv City Military Administration (KCSA) — local official confirmation and corrections.
-- [Kyiv Digital / Kyiv City open data](https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi) — the city's published alert history.
-- [Air Alert Stat](https://air-alert-stat.com/en/) — a public comparison series built from Kyiv Digital data and alerts.in.ua.
+- alerts.in.ua — retained only as the historically attributed source for four intervals added to the earlier 408-record score; those four are now corroborated by the city's history feed. No API token is used and the service is not an operational dependency.
+- Air Alert Stat — retained as a historical comparison reference only; it is not used for new collection.
 
 The project also credits its own contemporaneous record-keeping. Its notes and snapshots are part of the provenance of this work.
 
@@ -37,7 +37,16 @@ The daily series in this repository totals 408 alert starts from Oct. 10 through
 
 `data/intervals.csv` is the flat, reproducible export of the 408 records in `data/intervals.json`. It preserves source record class, local endpoints, endpoint span, and separately available source-reported durations. It does not add the missing Oct. 1–9 intervals.
 
-The Kyiv Digital archive included airAlert.json and airAlertHistory.json. The latter has an XML payload despite its .json filename. Its outer event items use state 1 for alert start and 0 for alert end, with a created_at timestamp. Nested cause labels are not separate events. The original archive and source-file hashes are retained in the working research notes.
+The earlier Kyiv Digital archive used in the original score included airAlert.json and an airAlertHistory.json file whose payload was XML despite its filename. The Dec. 17, 2026 public Kyiv Data Portal retrieval separately preserved the current `airAlert.json` and `airAlertHistory` JSON download. The latter contains an `items` array; each item uses state 1 for alert-on and 0 for alert-off, with a `created_at` timestamp. Consecutive same-state events occur (47 consecutive state-1 updates and six consecutive state-0 updates in the Dec. 17 snapshot), so this is a state-change log, not a ready-made interval list. The original raw responses, metadata and SHA-256 checksums are preserved in the [ukraine@war city-source archive](https://github.com/abdymok/40/tree/kyiv-city-alert-snapshots/data/kyiv-city-alert-snapshots).
+
+
+## Dec. 17, 2026 city-history reconciliation
+
+The first credential-free retrieval of the city's public `airAlertHistory` JSON resource contains 6,125 state-change items from Feb. 25, 2022, 07:19:07 through Dec. 17, 2026, 04:13:57. Its state counts are 3,083 alert-on and 3,042 alert-off records. The separate public `airAlert.json` contains 3,027 interval rows; its last downloaded interval ends Dec. 12 at 11:35:51 even though the portal's dataset period label runs through Dec. 14.
+
+For the existing score's common period, all 404 intervals in the original Kyiv Digital base match the Dec. 17 city history exactly to the second. The four later records originally attributed to alerts.in.ua match the city history to the minute; their original provenance is retained. The city history then supplies five completed intervals after the existing Dec. 16, 00:50 cutoff: Dec. 16 at 04:07:13–04:19:05, 12:19:08–12:54:46, 15:50:25–16:17:46 and 22:49:31–23:05:30; and Dec. 17 at 04:04:06–04:13:57. Their endpoint spans total 1 hour, 40 minutes and 41 seconds. The nine-item reconciliation is in [the city-history addendum](data/city-history-reconciliation-2026-12-17.csv).
+
+These five later intervals are candidates for the next score revision, not part of the published 408-interval graphic or the current daily aggregate. The public score is deliberately left unchanged until its compact JSON, CSV export, SVG, daily series and validation are updated together. No historical interval or source attribution is replaced.
 
 ## Counting and duration
 
