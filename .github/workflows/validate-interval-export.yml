@@ -19,6 +19,11 @@ on:
       - "data/intervals.json"
       - "data/intervals.csv"
       - "scripts/export_intervals_csv.py"
+      - "scripts/validate_score.py"
+      - "data/daily-score.csv"
+      - "score.svg"
+      - "herewego.csv"
+      - "alert-graph/**"
       - ".github/workflows/validate-interval-export.yml"
 
 permissions:
