@@ -75,4 +75,4 @@ date,alerts_started,alert_hours,alerts_7day_mean,hours_7day_mean,status,source
 2026-12-13,0,0.0000,3.571,2.011,verified_zero,abdymok/40 audit
 2026-12-14,1,0.5000,3.000,1.906,complete,abdymok/40 audit
 2026-12-15,2,1.0167,2.857,1.763,complete,abdymok/40 audit
-2026-12-16,1,0.6333,,,partial,abdymok/40 audit
+2026-12-16,5,2.1472,,,partial,Kyiv city history JSON + prior interval audit
