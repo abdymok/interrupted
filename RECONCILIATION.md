@@ -21,7 +21,7 @@ These sources are not four wholly independent measurements. Air Alert Stat expli
 
 ## Practical source policy
 
-Use the city's publicly accessible `airAlert.json` and `airAlertHistory` resources for new collection. The collector uses no API key, access token, registration, webhook or private credential. Use KCSA for local official confirmation and corrections. Retain alerts.in.ua and Air Alert Stat only where needed to explain the provenance of earlier records or historical comparisons; do not use them to extend the series.
+Use the city's publicly accessible `airAlert.json` and `airAlertHistory` resources for new collection. City-data requests are unauthenticated and use no city-service or third-party API token, registration or private credential. GitHub Actions uses its automatically issued short-lived repository token only to commit archived responses. Use KCSA for local official confirmation and corrections. Retain alerts.in.ua and Air Alert Stat only where needed to explain the provenance of earlier records or historical comparisons; do not use them to extend the series.
 
 Where the sources differ slightly in start/end times, split/continuous representation or daily totals, retain the best-supported interval and record a brief note only when the difference is material. Do not force the sources to agree and do not spend disproportionate time reconciling small discrepancies.
 
