@@ -21,17 +21,26 @@ These sources are not four wholly independent measurements. Air Alert Stat expli
 
 ## Practical source policy
 
-Use alerts.in.ua as the principal interval-level reference where its historical data are available. Use KCSA for local official confirmation and corrections. Use Kyiv Digital as a city-published cross-check and to fill gaps where appropriate. Use Air Alert Stat as a useful aggregate comparison.
+Use the city's publicly accessible `airAlert.json` and `airAlertHistory` resources for new collection. The collector uses no API key, access token, registration, webhook or private credential. Use KCSA for local official confirmation and corrections. Retain alerts.in.ua and Air Alert Stat only where needed to explain the provenance of earlier records or historical comparisons; do not use them to extend the series.
 
 Where the sources differ slightly in start/end times, split/continuous representation or daily totals, retain the best-supported interval and record a brief note only when the difference is material. Do not force the sources to agree and do not spend disproportionate time reconciling small discrepancies.
 
-The live alerts.in.ua history API has a rolling historical window, so it cannot by itself recover the whole October–December period once older dates fall outside that window. Preserve snapshots and contemporaneous notes for earlier periods. Do not imply that a later API request can reconstruct data it no longer serves.
+The city source feeds have different structures and coverage. `airAlert.json` is the published interval dataset and `airAlertHistory` is a state-change log; the latter contains consecutive same-state updates and must be parsed before interval reconstruction. Preserve every raw response and its retrieval metadata. Never assume that one feed is complete merely because it is current.
 
 ## Current working snapshot
 
 The score and compact interval file are now filtered to the agreed 10 October start. The supplied Kyiv Digital archive yields 404 intervals through 12 December 2026 at 11:35:51 Kyiv time. Four later completed intervals from alerts.in.ua, cross-checked against the independent Kyiv city tracker, extend the score to **408 intervals through 16 December at 00:50**. The endpoint-derived duration is **13 days, 16 hours, 46 minutes and 9 seconds**. These remain provisional, source-specific figures.
 
 The earlier 475-interval snapshot began on 1 October and included 71 intervals before the project's start. It is retained here only as a record of the exploratory stage. Its total must not be used as the project's measure.
+
+
+## Dec. 17, 2026 city-source reconciliation
+
+The first unauthenticated retrieval of the public city feeds is preserved in the [ukraine@war snapshot archive](https://github.com/abdymok/40/tree/kyiv-city-alert-snapshots/data/kyiv-city-alert-snapshots/2026/12/20261217T100317Z). It contains 3,027 `airAlert.json` interval rows, with the latest ending Dec. 12 at 11:35:51, and 6,125 `airAlertHistory` state-change items through Dec. 17 at 04:13:57. The history feed has 47 consecutive state-1 updates and six consecutive state-0 updates; do not count raw state-change items as alert intervals.
+
+The Dec. 17 history confirms all 404 intervals in the existing Kyiv Digital base exactly to the second. It also corroborates the four later alerts.in.ua-attributed intervals to the minute. Their original source attribution remains unchanged. Five additional completed intervals occur after the current score cutoff: Dec. 16, 04:07:13–04:19:05; 12:19:08–12:54:46; 15:50:25–16:17:46; 22:49:31–23:05:30; and Dec. 17, 04:04:06–04:13:57. They total 1:40:41 by displayed endpoints. See [the nine-row reconciliation addendum](data/city-history-reconciliation-2026-12-17.csv).
+
+The published score remains 408 intervals through Dec. 16, 00:50 until the full score, daily aggregate, graph and validation are updated together. The five later intervals are identified candidates, not silently inserted into the current published totals.
 
 ## Publication standard
 
