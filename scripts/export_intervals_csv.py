@@ -28,6 +28,14 @@ REPORTED_SECONDS = {
 }
 KYIV_DIGITAL_PAGE = "https://kyiv.digital/storage/air-alert/stats.html?en=true"
 KYIV_DATASET = "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75"
+CITY_HISTORY_INTERVALS = {
+    ("2026-12-16", "04:07:13", "2026-12-16", "04:19:05"),
+    ("2026-12-16", "12:19:08", "2026-12-16", "12:54:46"),
+    ("2026-12-16", "15:50:25", "2026-12-16", "16:17:46"),
+    ("2026-12-16", "22:49:31", "2026-12-16", "23:05:30"),
+    ("2026-12-17", "04:04:06", "2026-12-17", "04:13:57"),
+}
+CITY_HISTORY_REFERENCE = "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download"
 ALERTS_IN_UA = "https://alerts.in.ua/llm"
 FIELDS = [
     "interval_no", "source_record_uid", "source_file", "source_class",
@@ -61,6 +69,14 @@ def build_csv(data: dict) -> str:
         if uid_offset >= 0:
             uid = data["uid_base"] + uid_offset
             source_file, source_class, source_reference = "airAlert.json", "kyiv_digital_uid", KYIV_DIGITAL_PAGE
+        elif key in CITY_HISTORY_INTERVALS:
+            uid = ""
+            source_file, source_class, source_reference = (
+                "airAlertHistory (public JSON resource)",
+                "kyiv_city_history_json",
+                CITY_HISTORY_REFERENCE,
+            )
+            notes = "Reconstructed from ordered city history state=1 alert-on and next state=0 alert-off events; source timestamps retained to the second."
         elif reported is not None:
             uid = ""
             source_file, source_class, source_reference = "alerts.in.ua Kyiv history", "alerts_in_ua_history", ALERTS_IN_UA
