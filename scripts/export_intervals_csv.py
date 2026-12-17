@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Export the compact Kyiv interval records to a reviewable CSV.
+
+Run: python scripts/export_intervals_csv.py
+Check: python scripts/export_intervals_csv.py --check
+All timestamps remain Europe/Kyiv local wall-clock values without invented UTC offsets.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "data" / "intervals.json"
+OUTPUT = ROOT / "data" / "intervals.csv"
+
+# Source-reported durations explicitly documented for the four post-Dec. 12
+# alerts.in.ua additions. These are not substituted for endpoint spans.
+REPORTED_SECONDS = {
+    ("2026-12-14", "11:55:00", "2026-12-14", "12:25:00"): 30 * 60,
+    ("2026-12-15", "10:52:00", "2026-12-15", "11:02:00"): 9 * 60,
+    ("2026-12-15", "21:19:00", "2026-12-15", "22:11:00"): 52 * 60,
+    ("2026-12-16", "00:11:00", "2026-12-16", "00:50:00"): 38 * 60,
+}
+KYIV_DIGITAL_PAGE = "https://kyiv.digital/storage/air-alert/stats.html?en=true"
+KYIV_DATASET = "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75"
+ALERTS_IN_UA = "https://alerts.in.ua/llm"
+FIELDS = [
+    "interval_no", "source_record_uid", "source_file", "source_class",
+    "start_date_local", "start_time_local", "end_date_local", "end_time_local",
+    "start_local", "end_local", "endpoint_span_seconds", "endpoint_span_hms",
+    "source_reported_duration_seconds", "source_reported_duration_hms",
+    "reported_minus_endpoint_seconds", "duration_basis", "source_reference", "notes",
+]
+
+
+def hms(seconds: int) -> str:
+    hours, remainder = divmod(seconds, 3600)
+    minutes, secs = divmod(remainder, 60)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d}"
+
+
+def build_csv(data: dict) -> str:
+    base = date.fromisoformat(data["base_date"])
+    output = io.StringIO(newline="")
+    writer = csv.DictWriter(output, fieldnames=FIELDS, lineterminator="\n", quoting=csv.QUOTE_ALL)
+    writer.writeheader()
+    for number, record in enumerate(data["records"], 1):
+        uid_offset, start_day, start_seconds, end_day_offset, end_seconds = record
+        start_date = base + timedelta(days=start_day)
+        end_date = base + timedelta(days=start_day + end_day_offset)
+        start_time, end_time = hms(start_seconds), hms(end_seconds)
+        key = (start_date.isoformat(), start_time, end_date.isoformat(), end_time)
+        endpoint_span = end_day_offset * 86400 + end_seconds - start_seconds
+        reported = REPORTED_SECONDS.get(key)
+        notes = ""
+        if uid_offset >= 0:
+            uid = data["uid_base"] + uid_offset
+            source_file, source_class, source_reference = "airAlert.json", "kyiv_digital_uid", KYIV_DIGITAL_PAGE
+        elif reported is not None:
+            uid = ""
+            source_file, source_class, source_reference = "alerts.in.ua Kyiv history", "alerts_in_ua_history", ALERTS_IN_UA
+            if reported != endpoint_span:
+                notes = f"Source reports {reported // 60} minutes; displayed endpoints span {endpoint_span // 60} minutes."
+        else:
+            uid = ""
+            source_file, source_class, source_reference = "airAlertHistory.json (XML payload)", "kyiv_digital_history_without_uid", KYIV_DATASET
+        if start_date.isoformat() == "2026-10-25" and start_time.startswith(("03:", "04:")):
+            notes = (notes + " " if notes else "") + "Repeated-hour ambiguity on the 2026-10-25 clock change; source event order is preserved."
+        writer.writerow({
+            "interval_no": number, "source_record_uid": uid, "source_file": source_file,
+            "source_class": source_class, "start_date_local": start_date.isoformat(),
+            "start_time_local": start_time, "end_date_local": end_date.isoformat(),
+            "end_time_local": end_time, "start_local": f"{start_date.isoformat()} {start_time}",
+            "end_local": f"{end_date.isoformat()} {end_time}", "endpoint_span_seconds": endpoint_span,
+            "endpoint_span_hms": hms(endpoint_span),
+            "source_reported_duration_seconds": "" if reported is None else reported,
+            "source_reported_duration_hms": "" if reported is None else hms(reported),
+            "reported_minus_endpoint_seconds": "" if reported is None else reported - endpoint_span,
+            "duration_basis": "local displayed endpoint difference",
+            "source_reference": source_reference, "notes": notes,
+        })
+    return output.getvalue()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="fail if the committed CSV differs")
+    args = parser.parse_args()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    generated = build_csv(data)
+    if args.check:
+        existing = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
+        if existing != generated:
+            print("FAIL: data/intervals.csv is stale; run python scripts/export_intervals_csv.py")
+            return 1
+        print(f"PASS: {len(data['records'])} intervals; CSV matches data/intervals.json")
+        return 0
+    OUTPUT.write_text(generated, encoding="utf-8", newline="")
+    print(f"Wrote {len(data['records'])} intervals to data/intervals.csv")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
