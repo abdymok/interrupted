@@ -1,10 +1,10 @@
 {
   "base_date": "2026-10-10",
-  "days": 68,
+  "days": 69,
   "uid_base": 2553,
-  "encoding": "Each row [uid_offset_or_minus_one,start_day_index,start_seconds,end_day_offset,end_seconds]. End day is start_day_index + end_day_offset. If uid_offset is -1, no airAlert UID exists; records through Dec. 12 are derived from airAlertHistory and four later records are from alerts.in.ua Kyiv history. Times are local Europe/Kyiv clock time. See DATA.md for reported-duration differences and provenance.",
-  "source_snapshot": "Kyiv Digital archive through 2026-12-12 11:35:51 plus four later completed intervals from alerts.in.ua Kyiv history, independently cross-checked against the Kyiv city tracker",
-  "cutoff_local": "2026-12-16T00:50:00",
+  "encoding": "Each row [uid_offset_or_minus_one,start_day_index,start_seconds,end_day_offset,end_seconds]. End day is start_day_index + end_day_offset. Times are Europe/Kyiv local wall-clock values as supplied; no UTC offsets are invented. Existing source attribution is retained. Five final rows are reconstructed from ordered state=1/state=0 events in the public Kyiv city airAlertHistory JSON resource. See DATA.md.",
+  "source_snapshot": "Kyiv Data Portal public airAlertHistory JSON snapshot 20261217T100317Z. All 404 original Kyiv Digital-base intervals confirmed exactly to the second; four previously alerts.in.ua-attributed intervals corroborated to the minute; five further completed city-history intervals included through 2026-12-17 04:13:57.",
+  "cutoff_local": "2026-12-17T04:13:57",
   "project_start": "2026-10-10",
   "records": [
     [
@@ -2862,6 +2862,41 @@
       660,
       0,
       3000
+    ],
+    [
+      -1,
+      67,
+      14833,
+      0,
+      15545
+    ],
+    [
+      -1,
+      67,
+      44348,
+      0,
+      46486
+    ],
+    [
+      -1,
+      67,
+      57025,
+      0,
+      58666
+    ],
+    [
+      -1,
+      67,
+      82171,
+      0,
+      83130
+    ],
+    [
+      -1,
+      68,
+      14646,
+      0,
+      15237
     ]
   ],
   "later_intervals": [
@@ -2900,6 +2935,53 @@
       "endpoint_duration_minutes": 39,
       "source": "alerts.in.ua Kyiv history",
       "cross_check": "independent Kyiv city tracker"
+    }
+  ],
+  "city_history_additions": [
+    {
+      "interval_no": 409,
+      "start_local": "2026-12-16 04:07:13",
+      "end_local": "2026-12-16 04:19:05",
+      "endpoint_span_seconds": 712,
+      "source": "Kyiv Data Portal airAlertHistory public JSON",
+      "source_reference": "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download",
+      "reconstruction": "First state=1 event followed by next state=0 event after collapsing consecutive same-state updates; timestamps retained exactly as supplied."
+    },
+    {
+      "interval_no": 410,
+      "start_local": "2026-12-16 12:19:08",
+      "end_local": "2026-12-16 12:54:46",
+      "endpoint_span_seconds": 2138,
+      "source": "Kyiv Data Portal airAlertHistory public JSON",
+      "source_reference": "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download",
+      "reconstruction": "First state=1 event followed by next state=0 event after collapsing consecutive same-state updates; timestamps retained exactly as supplied."
+    },
+    {
+      "interval_no": 411,
+      "start_local": "2026-12-16 15:50:25",
+      "end_local": "2026-12-16 16:17:46",
+      "endpoint_span_seconds": 1641,
+      "source": "Kyiv Data Portal airAlertHistory public JSON",
+      "source_reference": "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download",
+      "reconstruction": "First state=1 event followed by next state=0 event after collapsing consecutive same-state updates; timestamps retained exactly as supplied."
+    },
+    {
+      "interval_no": 412,
+      "start_local": "2026-12-16 22:49:31",
+      "end_local": "2026-12-16 23:05:30",
+      "endpoint_span_seconds": 959,
+      "source": "Kyiv Data Portal airAlertHistory public JSON",
+      "source_reference": "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download",
+      "reconstruction": "First state=1 event followed by next state=0 event after collapsing consecutive same-state updates; timestamps retained exactly as supplied."
+    },
+    {
+      "interval_no": 413,
+      "start_local": "2026-12-17 04:04:06",
+      "end_local": "2026-12-17 04:13:57",
+      "endpoint_span_seconds": 591,
+      "source": "Kyiv Data Portal airAlertHistory public JSON",
+      "source_reference": "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download",
+      "reconstruction": "First state=1 event followed by next state=0 event after collapsing consecutive same-state updates; timestamps retained exactly as supplied."
     }
   ]
 }
