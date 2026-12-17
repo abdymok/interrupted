@@ -28,6 +28,14 @@ REPORTED_SECONDS = {
 }
 KYIV_DIGITAL_PAGE = "https://kyiv.digital/storage/air-alert/stats.html?en=true"
 KYIV_DATASET = "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75"
+CITY_HISTORY_INTERVALS = {
+    ("2026-12-16", "04:07:13", "2026-12-16", "04:19:05"),
+    ("2026-12-16", "12:19:08", "2026-12-16", "12:54:46"),
+    ("2026-12-16", "15:50:25", "2026-12-16", "16:17:46"),
+    ("2026-12-16", "22:49:31", "2026-12-16", "23:05:30"),
+    ("2026-12-17", "04:04:06", "2026-12-17", "04:13:57"),
+}
+CITY_HISTORY_REFERENCE = "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download"
 ALERTS_IN_UA = "https://alerts.in.ua/llm"
 FIELDS = [
     "interval_no", "source_record_uid", "source_file", "source_class",
@@ -47,58 +55,50 @@ def hms(seconds: int) -> str:
 def build_csv(data: dict) -> str:
     base = date.fromisoformat(data["base_date"])
     output = io.StringIO(newline="")
-    writer = csv.DictWriter(
-        output, fieldnames=FIELDS, lineterminator="\n", quoting=csv.QUOTE_ALL
-    )
+    writer = csv.DictWriter(output, fieldnames=FIELDS, lineterminator="\n", quoting=csv.QUOTE_ALL)
     writer.writeheader()
     for number, record in enumerate(data["records"], 1):
         uid_offset, start_day, start_seconds, end_day_offset, end_seconds = record
         start_date = base + timedelta(days=start_day)
         end_date = base + timedelta(days=start_day + end_day_offset)
-        start_time = hms(start_seconds)
-        end_time = hms(end_seconds)
+        start_time, end_time = hms(start_seconds), hms(end_seconds)
         key = (start_date.isoformat(), start_time, end_date.isoformat(), end_time)
         endpoint_span = end_day_offset * 86400 + end_seconds - start_seconds
         reported = REPORTED_SECONDS.get(key)
         notes = ""
         if uid_offset >= 0:
             uid = data["uid_base"] + uid_offset
-            source_file = "airAlert.json"
-            source_class = "kyiv_digital_uid"
-            source_reference = KYIV_DIGITAL_PAGE
+            source_file, source_class, source_reference = "airAlert.json", "kyiv_digital_uid", KYIV_DIGITAL_PAGE
+        elif key in CITY_HISTORY_INTERVALS:
+            uid = ""
+            source_file, source_class, source_reference = (
+                "airAlertHistory (public JSON resource)",
+                "kyiv_city_history_json",
+                CITY_HISTORY_REFERENCE,
+            )
+            notes = "Reconstructed from ordered city history state=1 alert-on and next state=0 alert-off events; source timestamps retained to the second."
         elif reported is not None:
             uid = ""
-            source_file = "alerts.in.ua Kyiv history"
-            source_class = "alerts_in_ua_history"
-            source_reference = ALERTS_IN_UA
+            source_file, source_class, source_reference = "alerts.in.ua Kyiv history", "alerts_in_ua_history", ALERTS_IN_UA
             if reported != endpoint_span:
                 notes = f"Source reports {reported // 60} minutes; displayed endpoints span {endpoint_span // 60} minutes."
         else:
             uid = ""
-            source_file = "airAlertHistory.json (XML payload)"
-            source_class = "kyiv_digital_history_without_uid"
-            source_reference = KYIV_DATASET
+            source_file, source_class, source_reference = "airAlertHistory.json (XML payload)", "kyiv_digital_history_without_uid", KYIV_DATASET
         if start_date.isoformat() == "2026-10-25" and start_time.startswith(("03:", "04:")):
             notes = (notes + " " if notes else "") + "Repeated-hour ambiguity on the 2026-10-25 clock change; source event order is preserved."
         writer.writerow({
-            "interval_no": number,
-            "source_record_uid": uid,
-            "source_file": source_file,
-            "source_class": source_class,
-            "start_date_local": start_date.isoformat(),
-            "start_time_local": start_time,
-            "end_date_local": end_date.isoformat(),
-            "end_time_local": end_time,
-            "start_local": f"{start_date.isoformat()} {start_time}",
-            "end_local": f"{end_date.isoformat()} {end_time}",
-            "endpoint_span_seconds": endpoint_span,
+            "interval_no": number, "source_record_uid": uid, "source_file": source_file,
+            "source_class": source_class, "start_date_local": start_date.isoformat(),
+            "start_time_local": start_time, "end_date_local": end_date.isoformat(),
+            "end_time_local": end_time, "start_local": f"{start_date.isoformat()} {start_time}",
+            "end_local": f"{end_date.isoformat()} {end_time}", "endpoint_span_seconds": endpoint_span,
             "endpoint_span_hms": hms(endpoint_span),
             "source_reported_duration_seconds": "" if reported is None else reported,
             "source_reported_duration_hms": "" if reported is None else hms(reported),
             "reported_minus_endpoint_seconds": "" if reported is None else reported - endpoint_span,
             "duration_basis": "local displayed endpoint difference",
-            "source_reference": source_reference,
-            "notes": notes,
+            "source_reference": source_reference, "notes": notes,
         })
     return output.getvalue()
 
