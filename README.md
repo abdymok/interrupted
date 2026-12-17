@@ -4,7 +4,7 @@
 
 A measured record of Kyiv City air-alert interruptions, October–December 2026.
 
-The landing page presents the interval-level score from 10 October through the 00:50 all-clear on 16 December: **408 intervals** and **13 days, 16 hours, 46 minutes and 9 seconds** by displayed endpoint differences. Four later completed intervals are recorded in alerts.in.ua history and cross-checked against the independent Kyiv city tracker.
+The landing page currently presents the interval-level score from 10 October through the 00:50 all-clear on 16 December: **408 intervals** and **13 days, 16 hours, 46 minutes and 9 seconds** by displayed endpoint differences. A Dec. 17 retrieval of the city's public JSON history corroborates all 408 intervals (404 exact to the second; four to the minute) and identifies five further completed intervals for the next score revision. Those five are documented separately and are not yet included in the published graphic.
 
 - [Open the measured score](index.html)
 - [Data and method](DATA.md)
