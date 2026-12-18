@@ -6,15 +6,18 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_COUNT = 413
-EXPECTED_SECONDS = 1_189_610
-EXPECTED_CUTOFF = "2026-12-17T04:13:57"
+EXPECTED_COUNT = 416
+EXPECTED_SECONDS = 1_193_480
+EXPECTED_CUTOFF = "2026-12-18T10:18:57"
 EXPECTED_ADDITIONS = [
     ("2026-12-16 04:07:13", "2026-12-16 04:19:05"),
     ("2026-12-16 12:19:08", "2026-12-16 12:54:46"),
     ("2026-12-16 15:50:25", "2026-12-16 16:17:46"),
     ("2026-12-16 22:49:31", "2026-12-16 23:05:30"),
     ("2026-12-17 04:04:06", "2026-12-17 04:13:57"),
+    ("2026-12-18 06:11:30", "2026-12-18 06:25:05"),
+    ("2026-12-18 07:44:00", "2026-12-18 08:18:38"),
+    ("2026-12-18 10:02:40", "2026-12-18 10:18:57"),
 ]
 
 def fail(message: str) -> None:
@@ -35,7 +38,7 @@ def main() -> int:
         rows = list(csv.DictReader(f))
     if len(rows) != EXPECTED_COUNT:
         fail(f"expected {EXPECTED_COUNT} CSV rows, found {len(rows)}")
-    tail = rows[-5:]
+    tail = rows[-8:]
     observed = [(r["start_local"], r["end_local"]) for r in tail]
     if observed != EXPECTED_ADDITIONS:
         fail("final five CSV rows do not match the city-history additions")
@@ -44,33 +47,33 @@ def main() -> int:
 
     with (ROOT / "data/daily-score.csv").open(encoding="utf-8", newline="") as f:
         daily = list(csv.DictReader(f))
-    if len(daily) != 69:
-        fail(f"expected 69 daily score rows, found {len(daily)}")
+    if len(daily) != 70:
+        fail(f"expected 70 daily score rows, found {len(daily)}")
     if sum(int(r["intervals_started"]) for r in daily) != EXPECTED_COUNT:
-        fail("daily start counts do not sum to 413")
+        fail("daily start counts do not sum to 416")
     if sum(int(r["endpoint_seconds_of_intervals_starting"]) for r in daily) != EXPECTED_SECONDS:
         fail("daily endpoint seconds do not sum to score duration")
     if int(daily[-1]["cumulative_intervals"]) != EXPECTED_COUNT:
         fail("daily cumulative interval count is stale")
 
     svg = (ROOT / "score.svg").read_text(encoding="utf-8")
-    for needle in ("413", "13d 18h 26m 50s", "2026-12-17 04:04:06–04:13:57"):
+    for needle in ("416", "13d 19h 31m 20s", "2026-12-18 10:02:40–10:18:57"):
         if needle not in svg:
             fail(f"score.svg missing {needle!r}")
 
     with (ROOT / "herewego.csv").open(encoding="utf-8", newline="") as f:
         aggregate = {r["date"]: r for r in csv.DictReader(f)}
-    row = aggregate.get("2026-12-16")
-    if not row or row["alerts_started"] != "5" or row["alert_duration_hours_union"] != "2.1472":
-        fail("daily aggregate Dec. 16 row is stale")
+    row = aggregate.get("2026-12-18")
+    if not row or row["alerts_started"] != "3" or row["alert_duration_hours_union"] != "1.0750":
+        fail("daily aggregate Dec. 18 row is stale")
 
     with (ROOT / "alert-graph/kyiv_alerts_oct1-dec16_2026.csv").open(encoding="utf-8", newline="") as f:
         graph = {r["date"]: r for r in csv.DictReader(f)}
-    row = graph.get("2026-12-16")
-    if not row or row["alerts_started"] != "5" or row["alert_hours"] != "2.1472":
-        fail("daily graph Dec. 16 row is stale")
+    row = graph.get("2026-12-18")
+    if not row or row["alerts_started"] != "3" or row["alert_hours"] != "1.0750" or row["status"] != "partial":
+        fail("daily graph Dec. 18 partial-day row is stale")
 
-    print("PASS: 413 intervals; 13d 18h 26m 50s; five city-history additions; daily score and Dec. 16 aggregate reconcile.")
+    print("PASS: 416 intervals; 13d 19h 31m 20s; eight city-history additions; daily score and Dec. 18 aggregate reconcile.")
     return 0
 
 if __name__ == "__main__":
