@@ -1,10 +1,10 @@
 {
   "base_date": "2026-10-10",
-  "days": 69,
+  "days": 70,
   "uid_base": 2553,
-  "encoding": "Each row [uid_offset_or_minus_one,start_day_index,start_seconds,end_day_offset,end_seconds]. End day is start_day_index + end_day_offset. Times are Europe/Kyiv local wall-clock values as supplied; no UTC offsets are invented. Existing source attribution is retained. Five final rows are reconstructed from ordered state=1/state=0 events in the public Kyiv city airAlertHistory JSON resource. See DATA.md.",
-  "source_snapshot": "Kyiv Data Portal public airAlertHistory JSON snapshot 20261217T100317Z. All 404 original Kyiv Digital-base intervals confirmed exactly to the second; four previously alerts.in.ua-attributed intervals corroborated to the minute; five further completed city-history intervals included through 2026-12-17 04:13:57.",
-  "cutoff_local": "2026-12-17T04:13:57",
+  "encoding": "Each row [uid_offset_or_minus_one,start_day_index,start_seconds,end_day_offset,end_seconds]. End day is start_day_index + end_day_offset. Times are Europe/Kyiv local wall-clock values as supplied; no UTC offsets are invented. Existing source attribution is retained. Eight final rows are reconstructed from ordered state=1/state=0 events in the public Kyiv city airAlertHistory JSON resource. See DATA.md.",
+  "source_snapshot": "Kyiv Data Portal public airAlertHistory JSON snapshot through the 2026-12-18 10:18:57 Kyiv-time all-clear. All 404 original Kyiv Digital-base intervals remain confirmed; four earlier alerts.in.ua-attributed intervals retain their attribution; eight further completed intervals are reconstructed from the public city history.",
+  "cutoff_local": "2026-12-18T10:18:57",
   "project_start": "2026-10-10",
   "records": [
     [
@@ -2897,6 +2897,27 @@
       14646,
       0,
       15237
+    ],
+    [
+      -1,
+      69,
+      22290,
+      0,
+      23105
+    ],
+    [
+      -1,
+      69,
+      27840,
+      0,
+      29918
+    ],
+    [
+      -1,
+      69,
+      36160,
+      0,
+      37137
     ]
   ],
   "later_intervals": [
@@ -2979,6 +3000,33 @@
       "start_local": "2026-12-17 04:04:06",
       "end_local": "2026-12-17 04:13:57",
       "endpoint_span_seconds": 591,
+      "source": "Kyiv Data Portal airAlertHistory public JSON",
+      "source_reference": "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download",
+      "reconstruction": "First state=1 event followed by next state=0 event after collapsing consecutive same-state updates; timestamps retained exactly as supplied."
+    },
+    {
+      "interval_no": 414,
+      "start_local": "2026-12-18 06:11:30",
+      "end_local": "2026-12-18 06:25:05",
+      "endpoint_span_seconds": 815,
+      "source": "Kyiv Data Portal airAlertHistory public JSON",
+      "source_reference": "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download",
+      "reconstruction": "First state=1 event followed by next state=0 event after collapsing consecutive same-state updates; timestamps retained exactly as supplied."
+    },
+    {
+      "interval_no": 415,
+      "start_local": "2026-12-18 07:44:00",
+      "end_local": "2026-12-18 08:18:38",
+      "endpoint_span_seconds": 2078,
+      "source": "Kyiv Data Portal airAlertHistory public JSON",
+      "source_reference": "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download",
+      "reconstruction": "First state=1 event followed by next state=0 event after collapsing consecutive same-state updates; timestamps retained exactly as supplied."
+    },
+    {
+      "interval_no": 416,
+      "start_local": "2026-12-18 10:02:40",
+      "end_local": "2026-12-18 10:18:57",
+      "endpoint_span_seconds": 977,
       "source": "Kyiv Data Portal airAlertHistory public JSON",
       "source_reference": "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download",
       "reconstruction": "First state=1 event followed by next state=0 event after collapsing consecutive same-state updates; timestamps retained exactly as supplied."

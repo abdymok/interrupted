@@ -14,7 +14,9 @@ on:
       - ".github/workflows/validate-interval-export.yml"
   push:
     branches:
+      - main
       - measured-score-2026-12-12
+      - publish-413-score-2026-12-17
     paths:
       - "data/intervals.json"
       - "data/intervals.csv"
