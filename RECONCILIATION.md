@@ -53,4 +53,4 @@ The score remains a working record, not a certified registry or final quarter to
 
 ## Dec. 18, 2026 city-source update
 
-The score adds three completed intervals from the public Kyiv city `airAlertHistory` JSON resource: 06:11:30–06:25:05 (13m 35s), 07:44:00–08:18:38 (34m 38s), and 10:02:40–10:18:57 (16m 17s). The added endpoint duration is 1h 4m 30s. The updated score contains 416 intervals and 13d 19h 31m 20s through the 10:18:57 Kyiv-time all-clear. The Dec. 18 daily aggregate is partial and excludes any later alert. No earlier source attribution has been rewritten.
+The score adds three completed intervals from the public Kyiv city `airAlertHistory` JSON resource: 06:11:30–06:25:05 (13m 35s), 07:44:00–08:18:38 (34m 38s), and 10:02:40–10:18:57 (16m 17s). The added endpoint duration is 1h 4m 30s. The updated score contains 416 intervals and 13d 19h 31m 20s through the 10:18:57 Kyiv-time all-clear. The Dec. 18 daily aggregate is partial and excludes any later alert. No earlier source attribution has been rewritten. The three additions are itemised in [the Dec. 18 city-history reconciliation](data/city-history-reconciliation-2026-12-18.csv).
