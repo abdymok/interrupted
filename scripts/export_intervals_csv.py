@@ -34,6 +34,9 @@ CITY_HISTORY_INTERVALS = {
     ("2026-12-16", "15:50:25", "2026-12-16", "16:17:46"),
     ("2026-12-16", "22:49:31", "2026-12-16", "23:05:30"),
     ("2026-12-17", "04:04:06", "2026-12-17", "04:13:57"),
+    ("2026-12-18", "06:11:30", "2026-12-18", "06:25:05"),
+    ("2026-12-18", "07:44:00", "2026-12-18", "08:18:38"),
+    ("2026-12-18", "10:02:40", "2026-12-18", "10:18:57"),
 }
 CITY_HISTORY_REFERENCE = "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download"
 ALERTS_IN_UA = "https://alerts.in.ua/llm"
