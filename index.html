@@ -30,9 +30,9 @@ figure{margin:0}
 .scroll-note{display:none}
 @media(max-width:600px){
 main{padding:10px 14px 36px}
-figure{margin-right:-14px;margin-left:-14px;overflow-x:auto;overscroll-behavior-x:contain}
-.score{width:820px;max-width:none}
-.scroll-note{display:block;margin:7px 14px 0;color:#666;font: .78rem/1.4 Georgia,"Times New Roman",serif}
+figure{margin:0}
+.score{width:100%;max-width:100%;height:auto;display:block}
+.scroll-note{display:none}
 .context{margin-top:20px}
 .context p{font-size:1rem}
 }
@@ -40,8 +40,11 @@ figure{margin-right:-14px;margin-left:-14px;overflow-x:auto;overscroll-behavior-
 </head>
 <body>
 <main>
-<figure aria-label="Scrollable air-alert score">
+<figure aria-label="Air-alert score">
+<picture>
+<source media="(max-width: 600px)" srcset="score-mobile.svg">
 <img class="score" src="score.svg" alt="A day-by-day score of 416 Kyiv City air-alert intervals from 10 October to 18 December 2026. Red segments mark alert intervals against a 24-hour timeline.">
+</picture>
 </figure>
 <p class="scroll-note">Swipe horizontally to read the full daily timeline.</p>
 <section class="context" aria-label="About this record">
