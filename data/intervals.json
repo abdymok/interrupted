@@ -1,10 +1,10 @@
 {
   "base_date": "2026-10-10",
-  "days": 70,
+  "days": 71,
   "uid_base": 2553,
   "encoding": "Each row [uid_offset_or_minus_one,start_day_index,start_seconds,end_day_offset,end_seconds]. End day is start_day_index + end_day_offset. Times are Europe/Kyiv local wall-clock values as supplied; no UTC offsets are invented. Existing source attribution is retained. Eight final rows are reconstructed from ordered state=1/state=0 events in the public Kyiv city airAlertHistory JSON resource. See DATA.md.",
-  "source_snapshot": "Kyiv Data Portal public airAlertHistory JSON snapshot through the 2026-12-18 10:18:57 Kyiv-time all-clear. All 404 original Kyiv Digital-base intervals remain confirmed; four earlier alerts.in.ua-attributed intervals retain their attribution; eight further completed intervals are reconstructed from the public city history.",
-  "cutoff_local": "2026-12-18T10:18:57",
+  "source_snapshot": "Kyiv city-history snapshot through the Dec. 18 10:18:57 all-clear, plus two later completed Kyiv City intervals reported by alerts.in.ua and cross-checked against independent Kyiv trackers: 15:24–15:38 (one tracker reports 15:39) and 23:03–23:48.",
+  "cutoff_local": "2026-12-18T23:48:00",
   "project_start": "2026-10-10",
   "records": [
     [
@@ -2918,6 +2918,20 @@
       36160,
       0,
       37137
+    ],
+    [
+      -1,
+      70,
+      55440,
+      0,
+      56280
+    ],
+    [
+      -1,
+      70,
+      82980,
+      0,
+      85680
     ]
   ],
   "later_intervals": [
@@ -2956,6 +2970,24 @@
       "endpoint_duration_minutes": 39,
       "source": "alerts.in.ua Kyiv history",
       "cross_check": "independent Kyiv city tracker"
+    },
+    {
+      "date": "2026-12-18",
+      "start": "15:24",
+      "end": "15:38",
+      "source_reported_duration_minutes": 14,
+      "endpoint_duration_minutes": 14,
+      "source": "alerts.in.ua Kyiv history",
+      "cross_check": "Independent tracker reports 15:39; alerts.in.ua endpoint retained."
+    },
+    {
+      "date": "2026-12-18",
+      "start": "23:03",
+      "end": "23:48",
+      "source_reported_duration_minutes": 45,
+      "endpoint_duration_minutes": 45,
+      "source": "alerts.in.ua Kyiv history",
+      "cross_check": "Independent Kyiv alert trackers."
     }
   ],
   "city_history_additions": [
