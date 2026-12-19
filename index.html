@@ -20,6 +20,10 @@ body{margin:0;background:#fff;color:#171717;font-family:Georgia,"Times New Roman
 main{width:min(100%,1360px);margin:0 auto;padding:22px clamp(14px,4vw,48px) 48px}
 figure{margin:0}
 .score{display:block;width:100%;height:auto}
+.daily-chart{max-width:1120px;margin:30px auto 0}
+.daily-chart img{width:100%;height:auto;display:block}
+.chart-credit{margin-top:7px;text-align:right;font:12px/1.4 Arial,sans-serif;color:#777}
+.chart-credit .at{color:#c00}
 .zoom-trigger{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:left;color:inherit}
 .zoom-hint{display:block;margin:7px 0 0;text-align:center;font:12px/1.4 Arial,sans-serif;color:#777}
 #score-zoom{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:rgba(12,12,12,.96);color:#fff}
@@ -51,6 +55,10 @@ figure{margin:0}
 <source media="(max-width: 600px)" srcset="score-mobile.svg">
 <img class="score" src="score.svg" alt="A day-by-day score of 418 Kyiv City air-alert intervals from 10 October to 19 December 2026. Red segments mark alert intervals against a 24-hour timeline.">
 </picture>
+</figure>
+<figure class="daily-chart" aria-label="Daily air alerts and time under alert">
+<img src="images/daily-alerts-oct10-dec19-2026.svg" alt="Daily Kyiv air-alert starts and hours under alert from October 10 to December 19, with seven-day moving-average lines." loading="lazy" style="display:block;width:100%;height:auto">
+<figcaption class="chart-credit">c/o ukraine<span class="at">@</span>war</figcaption>
 </figure>
 <p class="scroll-note">Swipe horizontally to read the full daily timeline.</p>
 <section class="context" aria-label="About this record">
