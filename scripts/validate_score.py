@@ -38,12 +38,17 @@ def main() -> int:
         rows = list(csv.DictReader(f))
     if len(rows) != EXPECTED_COUNT:
         fail(f"expected {EXPECTED_COUNT} CSV rows, found {len(rows)}")
-    tail = rows[-8:]
-    observed = [(r["start_local"], r["end_local"]) for r in tail]
+    city_tail = rows[-10:-2]
+    observed = [(r["start_local"], r["end_local"]) for r in city_tail]
     if observed != EXPECTED_ADDITIONS:
-        fail("final five CSV rows do not match the city-history additions")
-    if any(r["source_class"] != "kyiv_city_history_json" for r in tail):
-        fail("new rows do not retain the city-history source class")
+        fail("eight city-history rows do not match the documented additions")
+    if any(r["source_class"] != "kyiv_city_history_json" for r in city_tail):
+        fail("city-history rows do not retain their source class")
+    latest = rows[-2:]
+    if [(r["start_local"], r["end_local"]) for r in latest] != [("2026-12-18 15:24:00", "2026-12-18 15:38:00"), ("2026-12-18 23:03:00", "2026-12-18 23:48:00")]:
+        fail("latest alerts.in.ua additions are stale")
+    if any(r["source_class"] != "alerts_in_ua_history" for r in latest):
+        fail("latest rows do not retain alerts.in.ua attribution")
 
     with (ROOT / "data/daily-score.csv").open(encoding="utf-8", newline="") as f:
         daily = list(csv.DictReader(f))
