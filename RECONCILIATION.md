@@ -54,3 +54,8 @@ The score remains a working record, not a certified registry or final quarter to
 ## Dec. 18, 2026 city-source update
 
 The score adds three completed intervals from the public Kyiv city `airAlertHistory` JSON resource: 06:11:30–06:25:05 (13m 35s), 07:44:00–08:18:38 (34m 38s), and 10:02:40–10:18:57 (16m 17s). The added endpoint duration is 1h 4m 30s. The updated score contains 416 intervals and 13d 19h 31m 20s through the 10:18:57 Kyiv-time all-clear. The Dec. 18 daily aggregate is partial and excludes any later alert. No earlier source attribution has been rewritten. The three additions are itemised in [the Dec. 18 city-history reconciliation](data/city-history-reconciliation-2026-12-18.csv).
+
+
+## Dec. 19, 2026 update
+
+Two completed Kyiv City alerts on Dec. 18 are added from alerts.in.ua Kyiv history: 15:24–15:38 and 23:03–23:48. Their displayed endpoint durations add 59 minutes. Independent trackers corroborate both alerts; one reports the first all-clear at 15:39, one minute later than alerts.in.ua. We retain the alerts.in.ua endpoint and record the discrepancy. The Dec. 18 public Kyiv Digital snapshot ended with the 10:18:57 all-clear, so these two later intervals retain alerts.in.ua attribution rather than being presented as city-history reconstructions. The total is 418 intervals and 13d 20h 30m 20s through the Dec. 18 23:48 all-clear.
