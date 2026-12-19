@@ -21,9 +21,9 @@ These sources have different coverage, update schedules and counting conventions
 
 ## Current working snapshot
 
-The score contains **416 intervals** from the agreed project start of **10 October 2026** through the **10:18:57 all-clear on 18 December 2026**. The original base contains 404 intervals from the Kyiv Digital archive through 12 December at 11:35:51. Four later completed intervals originally attributed to alerts.in.ua remain attributed to that source and are corroborated by the city's current history feed to the minute. Eight further completed intervals, from Dec. 16, 17 and 18, are reconstructed from the public city `airAlertHistory` JSON resource. No completed citywide interval is recorded on Dec. 13.
+The score contains **418 intervals** from the agreed project start of **10 October 2026** through the **23:48 all-clear on 18 December 2026**. The original base contains 404 intervals from the Kyiv Digital archive through 12 December at 11:35:51. Four later completed intervals originally attributed to alerts.in.ua remain attributed to that source and are corroborated by the city's current history feed to the minute. Eight further completed intervals, from Dec. 16, 17 and 18, are reconstructed from the public city `airAlertHistory` JSON resource. No completed citywide interval is recorded on Dec. 13.
 
-Summing displayed endpoint differences gives **13 days, 19 hours, 31 minutes and 20 seconds** under alert. The elapsed measurement window is **69 days, 10 hours, 18 minutes and 57 seconds**, including the 25-hour day on Oct. 25. Time under alert is **19.90%** of the elapsed window. The 416-interval set has 11 intervals crossing midnight and no overlapping intervals. Thirty-three city-history-derived intervals have no matching `airAlert.json` UID; they remain explicitly identified by source class in the CSV.
+Summing displayed endpoint differences gives **13 days, 20 hours, 30 minutes and 20 seconds** under alert. The elapsed measurement window is **69 days, 10 hours, 18 minutes and 57 seconds**, including the 25-hour day on Oct. 25. Time under alert is **19.90%** of the elapsed window. The 416-interval set has 11 intervals crossing midnight and no overlapping intervals. Thirty-three city-history-derived intervals have no matching `airAlert.json` UID; they remain explicitly identified by source class in the CSV.
 
 The later intervals retain both displayed endpoints and source-reported durations. For Dec. 15, 10:52–11:02, the source reports 9 minutes while the displayed endpoints span 10. For Dec. 16, 00:11–00:50, the source reports 38 minutes while the displayed endpoints span 39. The score uses endpoint differences for its cumulative duration and bar lengths. The source-reported values are retained in the interval notes.
 
@@ -60,9 +60,14 @@ Kyiv's clocks moved back on 25 October, repeating the local 03:00 hour. The Kyiv
 
 ## Status
 
-This is a working, source-specific snapshot through 18 December 2026, 10:18:57 Kyiv time. The four earlier alerts.in.ua-attributed intervals are corroborated by the city history feed to the minute; the eight new intervals are reconstructed from the public city JSON. The separate ukraine@war reconciliation remains independent and is not blended into this score.
+This is a working, source-specific snapshot through 18 December 2026, 23:48 Kyiv time; the page coverage label is through December 19. The four earlier alerts.in.ua-attributed intervals are corroborated by the city history feed to the minute; the eight new intervals are reconstructed from the public city JSON. The separate ukraine@war reconciliation remains independent and is not blended into this score.
 
 
 ## 18 December 2026 city-source update
 
 Three additional completed intervals were added from the public Kyiv city `airAlertHistory` JSON resource: 06:11:30–06:25:05, 07:44:00–08:18:38 and 10:02:40–10:18:57. They add 3 intervals and 1 hour, 4 minutes and 30 seconds by displayed endpoints. The updated score contains **416 intervals** and **13 days, 19 hours, 31 minutes and 20 seconds** through the 10:18:57 all-clear. The Dec. 18 daily aggregate remains partial; no alert active after that cutoff is included. The three additions are itemised in [the Dec. 18 city-history reconciliation](data/city-history-reconciliation-2026-12-18.csv). Existing source attribution and the 25 October repeated-hour caveat are unchanged.
+
+
+## 19 December 2026 update
+
+Two further completed Kyiv City intervals on Dec. 18 are added from alerts.in.ua Kyiv history: 15:24–15:38 (14 minutes) and 23:03–23:48 (45 minutes). They add 59 minutes by displayed endpoints, bringing the score to **418 intervals** and **13 days, 20 hours, 30 minutes and 20 seconds** through the 23:48 all-clear. One independent tracker lists the first interval's all-clear at 15:39; the alerts.in.ua endpoint is retained and the one-minute discrepancy documented. The Dec. 19 coverage label denotes the latest update date; no alert after the Dec. 18 23:48 all-clear is included.
