@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_COUNT = 416
-EXPECTED_SECONDS = 1_193_480
-EXPECTED_CUTOFF = "2026-12-18T10:18:57"
+EXPECTED_COUNT = 418
+EXPECTED_SECONDS = 1_197_020
+EXPECTED_CUTOFF = "2026-12-18T23:48:00"
 EXPECTED_ADDITIONS = [
     ("2026-12-16 04:07:13", "2026-12-16 04:19:05"),
     ("2026-12-16 12:19:08", "2026-12-16 12:54:46"),
@@ -47,7 +47,7 @@ def main() -> int:
 
     with (ROOT / "data/daily-score.csv").open(encoding="utf-8", newline="") as f:
         daily = list(csv.DictReader(f))
-    if len(daily) != 70:
+    if len(daily) != 71:
         fail(f"expected 70 daily score rows, found {len(daily)}")
     if sum(int(r["intervals_started"]) for r in daily) != EXPECTED_COUNT:
         fail("daily start counts do not sum to 416")
@@ -57,23 +57,23 @@ def main() -> int:
         fail("daily cumulative interval count is stale")
 
     svg = (ROOT / "score.svg").read_text(encoding="utf-8")
-    for needle in ("416", "13d 19h 31m 20s", "2026-12-18 10:02:40–10:18:57"):
+    for needle in ("418", "13d 20h 30m 20s", "2026-12-18 23:03–23:48"):
         if needle not in svg:
             fail(f"score.svg missing {needle!r}")
 
     with (ROOT / "herewego.csv").open(encoding="utf-8", newline="") as f:
         aggregate = {r["date"]: r for r in csv.DictReader(f)}
     row = aggregate.get("2026-12-18")
-    if not row or row["alerts_started"] != "3" or row["alert_duration_hours_union"] != "1.0750":
+    if not row or row["alerts_started"] != "5" or row["alert_duration_hours_union"] != "2.0583":
         fail("daily aggregate Dec. 18 row is stale")
 
     with (ROOT / "alert-graph/kyiv_alerts_oct1-dec16_2026.csv").open(encoding="utf-8", newline="") as f:
         graph = {r["date"]: r for r in csv.DictReader(f)}
     row = graph.get("2026-12-18")
-    if not row or row["alerts_started"] != "3" or row["alert_hours"] != "1.0750" or row["status"] != "partial":
+    if not row or row["alerts_started"] != "5" or row["alert_hours"] != "2.0583" or row["status"] != "partial":
         fail("daily graph Dec. 18 partial-day row is stale")
 
-    print("PASS: 416 intervals; 13d 19h 31m 20s; eight city-history additions; daily score and Dec. 18 aggregate reconcile.")
+    print("PASS: 418 intervals; 13d 20h 30m 20s; eight city-history and two alerts.in.ua additions; daily score and Dec. 18 aggregate reconcile.")
     return 0
 
 if __name__ == "__main__":
