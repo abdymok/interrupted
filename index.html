@@ -20,6 +20,12 @@ body{margin:0;background:#fff;color:#171717;font-family:Georgia,"Times New Roman
 main{width:min(100%,1360px);margin:0 auto;padding:22px clamp(14px,4vw,48px) 48px}
 figure{margin:0}
 .score{display:block;width:100%;height:auto}
+.zoom-trigger{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:left;color:inherit}
+.zoom-hint{display:block;margin:7px 0 0;text-align:center;font:12px/1.4 Arial,sans-serif;color:#777}
+#score-zoom{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:rgba(12,12,12,.96);color:#fff}
+#score-zoom::backdrop{background:rgba(12,12,12,.96)}
+#score-zoom img{display:block;width:100%;height:100%;object-fit:contain}
+#score-zoom button{position:fixed;top:env(safe-area-inset-top,12px);right:14px;z-index:2;border:1px solid #aaa;border-radius:22px;background:#222;color:#fff;padding:9px 14px;font:14px Arial,sans-serif}
 .context{max-width:920px;margin:30px auto 0;padding-top:18px;border-top:1px solid #222}
 .context p{font-size:1rem;line-height:1.65;margin:0 0 14px}
 .context h2{font-size:1.05rem;font-weight:400;letter-spacing:.04em;text-transform:uppercase;margin:24px 0 9px}
@@ -30,9 +36,9 @@ figure{margin:0}
 .scroll-note{display:none}
 @media(max-width:600px){
 main{padding:10px 14px 36px}
-figure{margin-right:-14px;margin-left:-14px;overflow-x:auto;overscroll-behavior-x:contain}
-.score{width:820px;max-width:none}
-.scroll-note{display:block;margin:7px 14px 0;color:#666;font: .78rem/1.4 Georgia,"Times New Roman",serif}
+figure{margin:0}
+.score{width:100%;max-width:100%;height:auto;display:block}
+.scroll-note{display:none}
 .context{margin-top:20px}
 .context p{font-size:1rem}
 }
@@ -40,16 +46,19 @@ figure{margin-right:-14px;margin-left:-14px;overflow-x:auto;overscroll-behavior-
 </head>
 <body>
 <main>
-<figure aria-label="Scrollable air-alert score">
-<img class="score" src="score.svg" alt="A day-by-day score of 416 Kyiv City air-alert intervals from 10 October to 18 December 2026. Red segments mark alert intervals against a 24-hour timeline.">
+<figure aria-label="Air-alert score">
+<picture>
+<source media="(max-width: 600px)" srcset="score-mobile.svg">
+<img class="score" src="score.svg" alt="A day-by-day score of 425 Kyiv City air-alert intervals from 10 October to 20 December 2026. Red segments mark alert intervals against a 24-hour timeline.">
+</picture>
 </figure>
 <p class="scroll-note">Swipe horizontally to read the full daily timeline.</p>
 <section class="context" aria-label="About this record">
 <p><em>Kyiv, Interrupted</em> is a measured record of the interruptions caused by air alerts in Kyiv City. Each horizontal line represents one day. Red marks show the intervals during which an alert was in force. An alert that crosses midnight continues into the next day's line but is counted only once.</p>
-<p>The project began keeping its own record on 10 October 2026. The score now contains 416 completed intervals through the 10:18:57 all-clear on 18 December 2026. The 404-interval Kyiv Digital base is confirmed by the city's public history feed exactly to the second; four later intervals retain their original alerts.in.ua attribution and are corroborated by the city feed to the minute; eight additional intervals are reconstructed from the city's public JSON history. No historical source attribution has been rewritten.</p>
+<p>The latest preserved city-history snapshot was retrieved on 20 December at 10:07:05 UTC and contains state changes through 09:39:13 Kyiv time. No later tracker-only reports are included without city confirmation. The project began keeping its own record on 10 October 2026. The score contains 425 completed intervals through the 09:39:13 all-clear on 20 December 2026; the page was updated on December 21. The 404-interval Kyiv Digital base is confirmed by the city's public history feed exactly to the second; four earlier intervals retain their original alerts.in.ua attribution and are corroborated by the city feed to the minute; fifteen further intervals are reconstructed from the city's public JSON history; and two later intervals retain alerts.in.ua attribution. For the 15:24 alert, alerts.in.ua reports the all-clear at 15:38 while one independent tracker reports 15:39; the alerts.in.ua endpoint is retained.</p>
 <p class="status">The repeated 03:00 hour on 25 October, when clocks moved back, cannot be resolved from the source's local timestamps alone. The original times and event order are preserved. Two earlier intervals have source-reported durations one minute shorter than their displayed endpoint differences. Both values are retained in the data.</p>
 <h2>Sources and method</h2>
-<p>Primary source for new collection: <a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi">Kyiv city open data</a>. KCSA provides local official confirmation and corrections. alerts.in.ua and Air Alert Stat remain cited only where needed to explain the provenance of earlier records or historical comparisons; neither is an operational dependency. The project also credits its own contemporaneous record-keeping. These sources have different coverage and counting conventions. Their totals are not forced into agreement.</p>
+<p>Primary source for new collection: <a href="https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi">Kyiv city open data</a>. KCSA provides local official confirmation and corrections. alerts.in.ua is retained for the provenance of six intervals, including the two latest Dec. 18 additions; Air Alert Stat is a historical comparison reference. Neither is an automated collection dependency. The project also credits its own contemporaneous record-keeping. These sources have different coverage and counting conventions. Their totals are not forced into agreement.</p>
 <nav class="links" aria-label="Project documentation">
 <a class="project-link" href="https://abdymok.github.io/">ukraine<span class="at">@</span>war</a>
 <a href="DATA.md">Data and method</a>
