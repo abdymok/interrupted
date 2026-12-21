@@ -42,11 +42,11 @@ The earlier Kyiv Digital archive used in the original score included airAlert.js
 
 ## Dec. 17, 2026 city-history reconciliation
 
-The first unauthenticated retrieval of the city's public `airAlertHistory` JSON resource contains 6,125 state-change items from Feb. 25, 2022, 07:19:07 through Dec. 17, 2026, 04:13:57. Its state counts are 3,083 alert-on and 3,042 alert-off records. The separate public `airAlert.json` contains 3,027 interval rows; its last downloaded interval ends Dec. 12 at 11:35:51 even though the portal's dataset period label runs through Dec. 14.
+The first unauthenticated retrieval of the city's public `airAlertHistory` JSON resource contains 6,125 state-change items from Feb. 25, 2022, 07:19:07 through Dec. 20, 2026, 09:39:13. Its state counts are 3,083 alert-on and 3,042 alert-off records. The separate public `airAlert.json` contains 3,027 interval rows; its last downloaded interval ends Dec. 12 at 11:35:51 even though the portal's dataset period label runs through Dec. 14.
 
 For the existing score's common period, all 404 intervals in the original Kyiv Digital base match the Dec. 17 city history exactly to the second. The four later records originally attributed to alerts.in.ua match the city history to the minute; their original provenance is retained. The city history then supplies five completed intervals after the existing Dec. 16, 00:50 cutoff: Dec. 16 at 04:07:13–04:19:05, 12:19:08–12:54:46, 15:50:25–16:17:46 and 22:49:31–23:05:30; and Dec. 17 at 04:04:06–04:13:57. Their endpoint spans total 1 hour, 40 minutes and 41 seconds. The nine-item reconciliation is in [the city-history addendum](data/city-history-reconciliation-2026-12-17.csv).
 
-The eight city-history intervals remain records 409–416, followed by two alerts.in.ua-attributed intervals, records 417–418. Their original city timestamps are retained to the second and their source class is `kyiv_city_history_json`. The four Dec. 16 additions, the Dec. 17 interval and the three Dec. 18 intervals are reflected in the separate daily aggregate graph through Dec. 18. The earlier 408 records and their original source attribution are unchanged.
+The original eight city-history intervals remain records 409–416; two alerts.in.ua-attributed intervals remain records 417–418; seven further city-history intervals are records 419–425. Their original city timestamps are retained to the second and their source class is `kyiv_city_history_json`. The four Dec. 16 additions, the Dec. 17 interval and the three Dec. 18 intervals are reflected in the separate daily aggregate graph through Dec. 18. The earlier 408 records and their original source attribution are unchanged.
 
 ## Counting and duration
 
@@ -71,3 +71,18 @@ Three additional completed intervals were added from the public Kyiv city `airAl
 ## 19 December 2026 update
 
 Two further completed Kyiv City intervals on Dec. 18 are added from alerts.in.ua Kyiv history: 15:24–15:38 (14 minutes) and 23:03–23:48 (45 minutes). They add 59 minutes by displayed endpoints, bringing the score to **418 intervals** and **13 days, 20 hours, 30 minutes and 20 seconds** through the 23:48 all-clear. One independent tracker lists the first interval's all-clear at 15:39; the alerts.in.ua endpoint is retained and the one-minute discrepancy documented. The Dec. 19 coverage label denotes the latest update date; no alert after the Dec. 18 23:48 all-clear is included.
+
+
+## 21 December 2026 city-history reconciliation
+
+A preserved Kyiv City open-data snapshot retrieved at 2026-12-20 10:07:05 UTC contains 6,125 `airAlertHistory` state-change items through 09:39:13 Kyiv time on Dec. 20. Reconstructing the next state=1 alert-on event and following state=0 alert-off event, after collapsing consecutive same-state updates, adds seven completed intervals after the previous Dec. 18 23:48 cutoff:
+
+- Dec. 19, 07:25:34–07:47:29 (21m 55s)
+- Dec. 19, 15:15:21–15:50:44 (35m 23s)
+- Dec. 19, 23:51:39–Dec. 20, 00:48:22 (56m 43s)
+- Dec. 20, 01:49:56–03:16:51 (1h 26m 55s)
+- Dec. 20, 04:49:25–05:19:43 (30m 18s)
+- Dec. 20, 05:40:27–06:10:04 (29m 37s)
+- Dec. 20, 09:04:27–09:39:13 (34m 46s)
+
+The seven intervals add 4h 55m 37s. The score now contains **425 intervals** and **14 days, 1 hour, 25 minutes and 57 seconds** through the Dec. 20 09:39:13 all-clear. The source snapshot and the seven-row [Dec. 20 reconciliation addendum](data/city-history-reconciliation-2026-12-20.csv) are preserved. Reports after 09:39:13 are not added unless confirmed by the city history.
