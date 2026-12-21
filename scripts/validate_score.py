@@ -70,7 +70,7 @@ def main() -> int:
     if len(daily) != 72:
         fail(f"expected 72 daily score rows, found {len(daily)}")
     if sum(int(r["intervals_started"]) for r in daily) != EXPECTED_COUNT:
-        fail("daily start counts do not sum to 416")
+        fail("daily start counts do not sum to 425")
     if sum(int(r["endpoint_seconds_of_intervals_starting"]) for r in daily) != EXPECTED_SECONDS:
         fail("daily endpoint seconds do not sum to score duration")
     if int(daily[-1]["cumulative_intervals"]) != EXPECTED_COUNT:
