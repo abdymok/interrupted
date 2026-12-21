@@ -31,7 +31,7 @@ The earlier, unfiltered Kyiv Digital snapshot contained 475 intervals from 1 Oct
 
 ## Comparison with the ukraine@war working reconciliation
 
-An earlier comparison in these notes used a 408-interval score through Dec. 16, 00:50 and a 472-alert ukraine@war aggregate beginning Oct. 1. Those are historical checkpoints, not the current score. The current interval score covers 10 October through Dec. 18 at 23:48 and contains 418 intervals. The ukraine@war series has a different start date, cutoff and record-level methodology. No exact event-level reconciliation has been established. Do not infer missing records from the aggregate difference or blend the datasets.
+An earlier comparison in these notes used a 408-interval score through Dec. 16, 00:50 and a 472-alert ukraine@war aggregate beginning Oct. 1. Those are historical checkpoints, not the current score. The current interval score covers 10 October through Dec. 20 at 09:39:13 and contains 425 intervals. The ukraine@war series has a different start date, cutoff and record-level methodology. No exact event-level reconciliation has been established. Do not infer missing records from the aggregate difference or blend the datasets.
 
 The separate daily aggregate in this repository covers Oct. 1–Dec. 18 and now totals 487 starts. Its Oct. 10–Dec. 19 subtotal is 418; the 416th interval in the score starts on Dec. 18 and is included in that graph's date range. The daily graph retains its own duration convention: for Dec. 16 it uses the earlier interval's 38 source-reported minutes plus the exact endpoint spans of the four newly added city-history intervals, for 2.1472 hours. The score instead uses displayed endpoint differences for all five Dec. 16 intervals, retaining the one-minute difference for the earlier alert. The two presentations are intentionally not forced into identical duration totals. The Oct. 1–9 interval-level reconstruction in the 40 notes remains incomplete. Do not infer interval identities from monthly totals or blend the datasets.
 
@@ -60,7 +60,7 @@ Kyiv's clocks moved back on 25 October, repeating the local 03:00 hour. The Kyiv
 
 ## Status
 
-This is a working, source-specific snapshot through 18 December 2026, 23:48 Kyiv time; the page coverage label is through December 19. The four earlier alerts.in.ua-attributed intervals are corroborated by the city history feed to the minute; the eight new intervals are reconstructed from the public city JSON. The separate ukraine@war reconciliation remains independent and is not blended into this score.
+This is a working, source-specific snapshot through 20 December 2026, 09:39:13 Kyiv time; the page was updated on December 21. The four earlier alerts.in.ua-attributed intervals are corroborated by the city history feed to the minute; 15 completed intervals are reconstructed from the public city JSON; the two Dec. 18 tracker-attributed intervals retain their original provenance. No tracker-only report after the city-history cutoff is included without city confirmation. The separate ukraine@war reconciliation remains independent and is not blended into this score.
 
 
 ## 18 December 2026 city-source update
