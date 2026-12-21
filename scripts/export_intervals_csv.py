@@ -25,6 +25,8 @@ REPORTED_SECONDS = {
     ("2026-12-15", "10:52:00", "2026-12-15", "11:02:00"): 9 * 60,
     ("2026-12-15", "21:19:00", "2026-12-15", "22:11:00"): 52 * 60,
     ("2026-12-16", "00:11:00", "2026-12-16", "00:50:00"): 38 * 60,
+    ("2026-12-18", "15:24:00", "2026-12-18", "15:38:00"): 14 * 60,
+    ("2026-12-18", "23:03:00", "2026-12-18", "23:48:00"): 45 * 60,
 }
 KYIV_DIGITAL_PAGE = "https://kyiv.digital/storage/air-alert/stats.html?en=true"
 KYIV_DATASET = "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/5e4fb8a8-f0c8-4a12-885f-192d1f0dba75"
@@ -37,6 +39,13 @@ CITY_HISTORY_INTERVALS = {
     ("2026-12-18", "06:11:30", "2026-12-18", "06:25:05"),
     ("2026-12-18", "07:44:00", "2026-12-18", "08:18:38"),
     ("2026-12-18", "10:02:40", "2026-12-18", "10:18:57"),
+    ("2026-12-19", "07:25:34", "2026-12-19", "07:47:29"),
+    ("2026-12-19", "15:15:21", "2026-12-19", "15:50:44"),
+    ("2026-12-19", "23:51:39", "2026-12-20", "00:48:22"),
+    ("2026-12-20", "01:49:56", "2026-12-20", "03:16:51"),
+    ("2026-12-20", "04:49:25", "2026-12-20", "05:19:43"),
+    ("2026-12-20", "05:40:27", "2026-12-20", "06:10:04"),
+    ("2026-12-20", "09:04:27", "2026-12-20", "09:39:13"),
 }
 CITY_HISTORY_REFERENCE = "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi/resource/cbf3758e-031c-42b0-a477-e731cd79b261/data/download"
 ALERTS_IN_UA = "https://alerts.in.ua/llm"
@@ -83,6 +92,10 @@ def build_csv(data: dict) -> str:
         elif reported is not None:
             uid = ""
             source_file, source_class, source_reference = "alerts.in.ua Kyiv history", "alerts_in_ua_history", ALERTS_IN_UA
+            if start_date.isoformat() == "2026-12-18" and start_time == "15:24:00":
+                notes = "Independent Kyiv tracker reports all-clear at 15:39; alerts.in.ua endpoint retained."
+            elif start_date.isoformat() == "2026-12-18" and start_time == "23:03:00":
+                notes = "Cross-checked against independent Kyiv alert trackers."
             if reported != endpoint_span:
                 notes = f"Source reports {reported // 60} minutes; displayed endpoints span {endpoint_span // 60} minutes."
         else:
