@@ -80,7 +80,7 @@ def main() -> int:
     classes = {}
     for row in rows:
         classes[row["source_class"]] = classes.get(row["source_class"], 0) + 1
-    if classes.get("kyiv_digital_uid") != 404:
+    if classes.get("kyiv_digital_uid") != 379 or classes.get("kyiv_digital_history_without_uid") != 25:
         fail("original 404 Kyiv Digital interval attribution changed")
     if classes.get("alerts_in_ua_history") != 6:
         fail("six historically alerts.in.ua-attributed rows are not preserved")
