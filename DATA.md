@@ -85,7 +85,7 @@ A preserved Kyiv City open-data snapshot retrieved at 2026-12-20 10:07:05 UTC co
 - Dec. 20, 05:40:27–06:10:04 (29m 37s)
 - Dec. 20, 09:04:27–09:39:13 (34m 46s)
 
-The seven intervals add 4h 55m 37s. The score now contains **425 intervals** and **14 days, 1 hour, 25 minutes and 57 seconds** through the Dec. 20 09:39:13 all-clear. The source snapshot and the seven-row [Dec. 20 reconciliation addendum](data/city-history-reconciliation-2026-12-20.csv) are preserved. Reports after 09:39:13 are not added unless confirmed by the city history.
+The seven intervals added 4h 55m 37s. At that historical Dec. 20 checkpoint, the score contained **425 intervals** and **14 days, 1 hour, 25 minutes and 57 seconds** through the 09:39:13 all-clear. The later Dec. 23 update brings the current score to 440 intervals. The source snapshot and the seven-row [Dec. 20 reconciliation addendum](data/city-history-reconciliation-2026-12-20.csv) are preserved. Reports after 09:39:13 are not added unless confirmed by the city history.
 
 
 
