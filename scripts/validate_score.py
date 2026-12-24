@@ -70,6 +70,8 @@ def main() -> int:
     total = sum(r[3] * 86400 + r[4] - r[2] for r in records)
     if total != EXPECTED_SECONDS:
         fail(f"endpoint duration expected {EXPECTED_SECONDS}s, found {total}s")
+    if sum(1 for r in records if r[3] > 0) != 13:
+        fail("expected 13 intervals crossing midnight")
 
     with (ROOT / "data/intervals.csv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
