@@ -10,7 +10,7 @@ The landing page presents the interval-level score from 10 October through the 1
 - [Data and method](DATA.md)
 - [Source note and reconciliation](RECONCILIATION.md)
 - [Compact interval data](data/intervals.json)
-- [Interval-level CSV export](data/intervals.csv) — 440 source-attributed intervals
+- [Interval-level CSV export](data/intervals.csv) — 487 source-attributed intervals
 - [Daily score roll-up](data/daily-score.csv) — starts and cumulative endpoint duration by start date
 - [Daily alert count and duration graph](alert-graph/)
 - [Daily aggregate CSV](herewego.csv)
